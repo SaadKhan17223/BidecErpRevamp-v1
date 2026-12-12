@@ -1027,6 +1027,8 @@ export interface Media {
    */
   credit?: string | null;
   kind?: ('image' | 'video' | '3d-model' | '3d-poster') | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1861,6 +1863,8 @@ export interface CaseStudy {
 export interface PrivateDocument {
   id: number;
   description: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -3805,6 +3809,8 @@ export interface MediaSelect<T extends boolean = true> {
   caption?: T;
   credit?: T;
   kind?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -3877,6 +3883,8 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface PrivateDocumentsSelect<T extends boolean = true> {
   description?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

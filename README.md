@@ -4,7 +4,7 @@ Corporate website and content management system for BidecERP.
 
 One Next.js 16 application serves the public site, the CMS admin at `/admin` and the APIs, backed by PostgreSQL 16. Content is managed in [Payload CMS 3](https://payloadcms.com), which runs inside the same app.
 
-| Status | Phase 9 of 10 complete: everything above plus responsive and performance hardening, a Content Security Policy and full English/Arabic interface labels. Final QA and deployment documentation remain. |
+| Status | All 10 phases complete. Deployed on Vercel (staging, `noindex`) from this repository; see [docs/launch-checklist.md](docs/launch-checklist.md) for what remains before bidecerp.com points here. |
 | --- | --- |
 
 ## Quick start
@@ -39,6 +39,8 @@ pnpm content:pages                # every internal page (drafts)
 | `pnpm content:pages` | Write every internal page (drafts). Do not re-run once editors are working in the CMS. |
 | `pnpm build:models` | Regenerate the optimised 3D model(s) in `public/models`. |
 | `pnpm test` | Unit tests plus integration tests against `TEST_DATABASE_URL` (default `bidecerp_test`). |
+| `pnpm bootstrap` | First-run setup on an empty database (admin + content); only when `BOOTSTRAP=true`. Runs in the Vercel build. |
+| `pnpm vercel-build` | What Vercel runs: migrate, bootstrap, build. |
 | `pnpm ci` | Type-check, lint, test and build — what CI runs. |
 
 ## Layout
@@ -57,13 +59,17 @@ src/
   app/(payload)/ CMS admin and REST API
   app/api/enquiry, app/next/preview
   proxy.ts       trailing-slash canonicalisation and CMS redirects
-scripts/seed.ts
+scripts/        seed, content, bootstrap, 3D model build
 tests/unit, tests/int
 docs/
 ```
 
 ## Documentation
 
+- [docs/deployment.md](docs/deployment.md) — Vercel and VPS deployment, domains, rollback, backups
+- [docs/cms-guide.md](docs/cms-guide.md) — how editors and publishers use the CMS
+- [docs/qa-report.md](docs/qa-report.md) — final QA results and known limitations
+- [docs/launch-checklist.md](docs/launch-checklist.md) — everything to do before and after go-live
 - [docs/environment.md](docs/environment.md) — every environment variable
 - [docs/cms-permissions.md](docs/cms-permissions.md) — roles, publishing workflow, verification rules
 - [docs/architecture.md](docs/architecture.md) — technical decisions and how requests flow

@@ -10,6 +10,13 @@ const bool = z
   .optional()
   .transform((v) => v === 'true' || v === '1')
 
+// On Vercel, fall back to the project's production domain when the public URL
+// is not set explicitly, and accept the database URL under Vercel/Neon's names.
+if (!process.env.NEXT_PUBLIC_SERVER_URL && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  process.env.NEXT_PUBLIC_SERVER_URL = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+}
+if (!process.env.DATABASE_URL && process.env.POSTGRES_URL) process.env.DATABASE_URL = process.env.POSTGRES_URL
+
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   NEXT_PUBLIC_SERVER_URL: z.url().default('http://localhost:3000'),
@@ -31,6 +38,11 @@ const schema = z.object({
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
   EMAIL_FROM: z.string().default('website@bidecerp.com'),
+  BLOB_READ_WRITE_TOKEN: z.string().optional(),
+  VERCEL_URL: z.string().optional(),
+  VERCEL_BRANCH_URL: z.string().optional(),
+  /** Search engines may index the site only when this is true (set at launch on the real domain). */
+  SITE_INDEXABLE: bool,
 })
 
 const parsed = schema.safeParse(process.env)
@@ -49,3 +61,12 @@ if (parsed.data.NODE_ENV === 'production' && !parsed.data.IP_HASH_SALT) {
 }
 
 export const env = parsed.data
+
+/** Origins allowed to call the CMS and the enquiry endpoint: the public URL plus this deployment's own Vercel URLs. */
+export const allowedOrigins = [
+  ...new Set([
+    new URL(env.NEXT_PUBLIC_SERVER_URL).origin,
+    ...(env.VERCEL_URL ? [`https://${env.VERCEL_URL}`] : []),
+    ...(env.VERCEL_BRANCH_URL ? [`https://${env.VERCEL_BRANCH_URL}`] : []),
+  ]),
+]

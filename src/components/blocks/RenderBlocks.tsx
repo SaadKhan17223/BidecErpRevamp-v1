@@ -1,7 +1,9 @@
 import { Section } from '@/components/ui/Section'
 import type { Locale } from '@/i18n/config'
 
-import { CaseStudySection, CollectionSection, RelatedSection } from './collections'
+import { getCollectionList } from '@/lib/cms'
+
+import { CaseStudySection, CollectionSection, RelatedSection, relatedItems } from './collections'
 import { HeroSection, ModuleExplorerSection, SceneSection } from './experience'
 import {
   ComparisonSection,
@@ -27,8 +29,13 @@ const DARK_BY_DEFAULT = new Set(['module-explorer', 'cta'])
  * automatic number (01, 02 …) and an automatic surface that alternates light
  * and light-alternate, unless the editor picks one.
  */
-export function RenderBlocks({ blocks, locale, preview }: { blocks: LayoutBlock[] | null | undefined; locale: Locale; preview: boolean }) {
-  const visible = (blocks ?? []).filter((b) => !b.hidden)
+export async function RenderBlocks({ blocks, locale, preview }: { blocks: LayoutBlock[] | null | undefined; locale: Locale; preview: boolean }) {
+  // Blocks that list CMS content are left out entirely (not rendered as an
+  // empty band, and not numbered) while nothing they list is published.
+  // Preview keeps them so editors see the "nothing published yet" notice.
+  const shown = (blocks ?? []).filter((b) => !b.hidden)
+  const empty = preview ? shown.map(() => false) : await Promise.all(shown.map((b) => isEmpty(b, locale)))
+  const visible = shown.filter((_, i) => !empty[i])
 
   // Plan numbers and surfaces first (plain loop), then render.
   const plan: Array<{ block: LayoutBlock; ctx: BlockContext; isHero: boolean; first: boolean }> = []
@@ -84,5 +91,15 @@ function renderBlock(block: LayoutBlock, ctx: BlockContext, first: boolean) {
     case 'comparison': return <ComparisonSection block={block} ctx={ctx} />
     case 'collection': return <CollectionSection block={block} ctx={ctx} />
     default: return null
+  }
+}
+
+async function isEmpty(block: LayoutBlock, locale: Locale): Promise<boolean> {
+  switch (block.blockType) {
+    case 'collection': return (await getCollectionList(block.source, locale, block.limit ?? 12)).length === 0
+    case 'case-study-showcase': return (await getCollectionList('case-studies', locale, 24)).length === 0
+    case 'module-explorer': return (await getCollectionList('real-estate-modules', locale, 24)).length === 0
+    case 'related': return relatedItems(block, locale).length === 0
+    default: return false
   }
 }

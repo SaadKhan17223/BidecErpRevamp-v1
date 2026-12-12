@@ -2,6 +2,7 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { ar } from '@payloadcms/translations/languages/ar'
 import { en } from '@payloadcms/translations/languages/en'
 import path from 'path'
@@ -12,7 +13,7 @@ import { fileURLToPath } from 'url'
 import { can } from './access'
 import { CONTENT_COLLECTIONS } from './collections/content'
 import { SYSTEM_COLLECTIONS } from './collections/system'
-import { env } from './env'
+import { allowedOrigins, env } from './env'
 import { GLOBALS } from './globals'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -29,6 +30,26 @@ if (env.S3_BUCKET) {
         forcePathStyle: Boolean(env.S3_ENDPOINT),
         credentials: { accessKeyId: env.S3_ACCESS_KEY_ID!, secretAccessKey: env.S3_SECRET_ACCESS_KEY! },
       },
+    }),
+  )
+}
+
+// Vercel Blob (the default on Vercel). The token is added automatically when a
+// Blob store is connected to the project. Blob stores are public: private
+// documents get unguessable names and are still served through Payload's
+// access control, but use S3 with signed URLs for anything truly confidential.
+if (!env.S3_BUCKET) {
+  plugins.push(
+    vercelBlobStorage({
+      enabled: Boolean(env.BLOB_READ_WRITE_TOKEN),
+      // Keep the database schema identical whether or not a token is present.
+      alwaysInsertFields: true,
+      collections: { media: { prefix: 'media' }, 'private-documents': { prefix: 'private' } },
+      token: env.BLOB_READ_WRITE_TOKEN ?? '',
+      addRandomSuffix: true,
+      // Uploads go straight from the browser to Blob, avoiding the 4.5 MB
+      // request limit on Vercel functions.
+      clientUploads: true,
     }),
   )
 }
@@ -67,8 +88,8 @@ export default buildConfig({
         transportOptions: { host: env.SMTP_HOST, port: env.SMTP_PORT, secure: env.SMTP_PORT === 465, auth: { user: env.SMTP_USER, pass: env.SMTP_PASS } },
       })
     : undefined,
-  cors: [env.NEXT_PUBLIC_SERVER_URL],
-  csrf: [env.NEXT_PUBLIC_SERVER_URL],
+  cors: allowedOrigins,
+  csrf: allowedOrigins,
   graphQL: { disable: true },
   sharp,
   plugins,

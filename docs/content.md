@@ -1,6 +1,6 @@
 # Content status and sources
 
-Everything below is in the CMS as a **draft**. Nothing is published. Publishing is a Publisher's decision, and the items marked "verification required" cannot be published until a Publisher records evidence.
+The scripts write everything below as **drafts**. On the first Vercel deploy, `scripts/bootstrap.ts` publishes the areas that need no verification (homepage, services, Odoo, industries, Real Estate ERP overview, about, contact, thank-you). Everything marked "verification required" or "legal review required" stays a draft until a Publisher records evidence or the text is approved.
 
 | Area | Pages | Source of the text | Before publishing |
 | --- | --- | --- | --- |

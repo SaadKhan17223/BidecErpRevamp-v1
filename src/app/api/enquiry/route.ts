@@ -2,14 +2,14 @@ import configPromise from '@payload-config'
 import { NextResponse, type NextRequest } from 'next/server'
 import { getPayload } from 'payload'
 
-import { env } from '@/env'
+import { allowedOrigins, env } from '@/env'
 import { submitEnquiry } from '@/lib/enquiry/submit'
 
 const MAX_BYTES = 20_000
 
 export async function POST(req: NextRequest) {
   const origin = req.headers.get('origin')
-  if (origin && origin !== new URL(env.NEXT_PUBLIC_SERVER_URL).origin) {
+  if (origin && !allowedOrigins.includes(origin)) {
     return NextResponse.json({ ok: false, message: 'Cross-origin submissions are not accepted.' }, { status: 403 })
   }
   const length = Number(req.headers.get('content-length') ?? 0)

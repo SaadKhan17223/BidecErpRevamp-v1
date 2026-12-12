@@ -5,13 +5,18 @@ import { fileURLToPath } from 'url'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
+const https = (process.env.NEXT_PUBLIC_SERVER_URL ?? '').startsWith('https:') || Boolean(process.env.VERCEL)
+// Until launch (SITE_INDEXABLE=true on the real domain) every response asks search engines not to index it.
+const indexable = process.env.SITE_INDEXABLE === 'true' || process.env.SITE_INDEXABLE === '1'
+
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
+  ...(indexable ? [] : [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]),
   // HSTS only means something over HTTPS; sending it on http://localhost makes browsers add an internal redirect.
-  ...((process.env.NEXT_PUBLIC_SERVER_URL ?? '').startsWith('https:') ? [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' }] : []),
+  ...(https ? [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' }] : []),
 ]
 
 /**
@@ -35,7 +40,7 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'self'",
-  ...((process.env.NEXT_PUBLIC_SERVER_URL ?? '').startsWith('https:') ? ['upgrade-insecure-requests'] : []),
+  ...(https ? ['upgrade-insecure-requests'] : []),
 ].join('; ')
 
 const nextConfig: NextConfig = {

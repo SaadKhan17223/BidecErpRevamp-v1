@@ -200,13 +200,17 @@ export async function CaseStudySection({ block, ctx }: { block: BlockOf<'case-st
   )
 }
 
-export function RelatedSection({ block, ctx }: { block: BlockOf<'related'>; ctx: BlockContext }) {
-  const items = (block.items ?? []).flatMap((ref) => {
+export function relatedItems(block: BlockOf<'related'>, locale: BlockContext['locale']) {
+  return (block.items ?? []).flatMap((ref) => {
     const doc = ref.value
     if (!doc || typeof doc !== 'object' || !isRoutable(ref.relationTo)) return []
-    const link = resolveLink({ type: 'internal', reference: ref }, ctx.locale)
+    const link = resolveLink({ type: 'internal', reference: ref }, locale)
     return link ? [{ id: `${ref.relationTo}-${(doc as { id: number }).id}`, title: link.label, href: link.href, description: (doc as { summary?: string }).summary }] : []
   })
+}
+
+export function RelatedSection({ block, ctx }: { block: BlockOf<'related'>; ctx: BlockContext }) {
+  const items = relatedItems(block, ctx.locale)
   if (!items.length) return null
   return (
     <>
