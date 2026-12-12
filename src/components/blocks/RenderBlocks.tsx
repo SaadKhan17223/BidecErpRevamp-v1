@@ -1,0 +1,88 @@
+import { Section } from '@/components/ui/Section'
+import type { Locale } from '@/i18n/config'
+
+import { CaseStudySection, CollectionSection, RelatedSection } from './collections'
+import { HeroSection, ModuleExplorerSection, SceneSection } from './experience'
+import {
+  ComparisonSection,
+  CtaSection,
+  FaqSection,
+  FeatureListSection,
+  FullImageSection,
+  ImageTextSection,
+  LogoStripSection,
+  ProcessSection,
+  RichTextSection,
+  StatisticsSection,
+  TestimonialsSection,
+  VideoSection,
+} from './simple'
+import type { BlockContext, LayoutBlock, Tone } from './types'
+
+/** Blocks that default to the dark cinematic surface. */
+const DARK_BY_DEFAULT = new Set(['module-explorer', 'cta'])
+
+/**
+ * Renders a page-builder layout. Each block becomes one section with an
+ * automatic number (01, 02 …) and an automatic surface that alternates light
+ * and light-alternate, unless the editor picks one.
+ */
+export function RenderBlocks({ blocks, locale, preview }: { blocks: LayoutBlock[] | null | undefined; locale: Locale; preview: boolean }) {
+  const visible = (blocks ?? []).filter((b) => !b.hidden)
+
+  // Plan numbers and surfaces first (plain loop), then render.
+  const plan: Array<{ block: LayoutBlock; ctx: BlockContext; isHero: boolean; first: boolean }> = []
+  let number = 0
+  let alternate = false
+  visible.forEach((block, i) => {
+    const isHero = block.blockType === 'hero'
+    if (!isHero) number++
+    let tone: Tone
+    if (block.tone && block.tone !== 'auto') tone = block.tone
+    else if (DARK_BY_DEFAULT.has(block.blockType)) tone = 'dark'
+    else if (isHero) tone = 'light'
+    else {
+      tone = alternate ? 'alt' : 'light'
+      alternate = !alternate
+    }
+    plan.push({ block, isHero, first: i === 0, ctx: { locale, preview, tone, index: String(number).padStart(2, '0'), headingId: `s-${block.id ?? i}` } })
+  })
+
+  return (
+    <>
+      {plan.map(({ block, ctx, isHero, first }) => {
+        const content = renderBlock(block, ctx, first)
+        if (!content) return null
+        return (
+          <Section key={ctx.headingId} id={block.anchor ?? undefined} tone={ctx.tone} guides={isHero || block.blockType === 'feature-list'} labelledBy={ctx.headingId} compact={isHero} className={isHero ? 'overflow-x-clip py-0! pt-8! pb-16! lg:pb-0!' : undefined}>
+            {content}
+          </Section>
+        )
+      })}
+    </>
+  )
+}
+
+function renderBlock(block: LayoutBlock, ctx: BlockContext, first: boolean) {
+  switch (block.blockType) {
+    case 'hero': return <HeroSection block={block} ctx={ctx} first={first} />
+    case 'rich-text': return <RichTextSection block={block} ctx={ctx} />
+    case 'image-text': return <ImageTextSection block={block} ctx={ctx} />
+    case 'full-image': return <FullImageSection block={block} ctx={ctx} />
+    case 'video': return <VideoSection block={block} ctx={ctx} />
+    case 'scene': return <SceneSection block={block} ctx={ctx} />
+    case 'feature-list': return <FeatureListSection block={block} ctx={ctx} />
+    case 'statistics': return <StatisticsSection block={block} ctx={ctx} />
+    case 'process': return <ProcessSection block={block} ctx={ctx} />
+    case 'case-study-showcase': return <CaseStudySection block={block} ctx={ctx} />
+    case 'testimonials': return <TestimonialsSection block={block} ctx={ctx} />
+    case 'faq': return <FaqSection block={block} ctx={ctx} />
+    case 'cta': return <CtaSection block={block} ctx={ctx} />
+    case 'related': return <RelatedSection block={block} ctx={ctx} />
+    case 'logo-strip': return <LogoStripSection block={block} ctx={ctx} />
+    case 'module-explorer': return <ModuleExplorerSection block={block} ctx={ctx} />
+    case 'comparison': return <ComparisonSection block={block} ctx={ctx} />
+    case 'collection': return <CollectionSection block={block} ctx={ctx} />
+    default: return null
+  }
+}
