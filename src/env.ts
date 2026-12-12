@@ -16,6 +16,10 @@ if (!process.env.NEXT_PUBLIC_SERVER_URL && process.env.VERCEL_PROJECT_PRODUCTION
   process.env.NEXT_PUBLIC_SERVER_URL = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
 }
 if (!process.env.DATABASE_URL && process.env.POSTGRES_URL) process.env.DATABASE_URL = process.env.POSTGRES_URL
+// node-postgres already treats sslmode=require as verify-full and warns about it; say so explicitly.
+if (process.env.DATABASE_URL?.includes('sslmode=require')) {
+  process.env.DATABASE_URL = process.env.DATABASE_URL.replace('sslmode=require', 'sslmode=verify-full')
+}
 
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),

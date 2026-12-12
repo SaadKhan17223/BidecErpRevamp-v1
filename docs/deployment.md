@@ -19,7 +19,7 @@ Repository: `SaadKhan17223/BidecErpRevamp-v1` → Vercel project `bidecerp-revam
 | Service | Why | Variables it adds |
 | --- | --- | --- |
 | **Neon Postgres** | The CMS database | `DATABASE_URL` (plus `POSTGRES_URL` etc.) |
-| **Vercel Blob** (public) | Image and file uploads; Vercel functions have no persistent disk | `BLOB_READ_WRITE_TOKEN` |
+| **Vercel Blob** (public) | Image and file uploads; Vercel functions have no persistent disk | `BLOB_READ_WRITE_TOKEN` — tick **Add a read-write token env var to this connection** when connecting the store. New connections default to OIDC only (`BLOB_STORE_ID`), which Payload's storage adapter and browser uploads cannot use. |
 
 When connecting Neon, enable **preview branches** if offered, so preview deployments (which also run migrations) get their own copy of the database instead of touching production.
 
