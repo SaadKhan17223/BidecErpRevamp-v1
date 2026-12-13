@@ -40,6 +40,28 @@ Pages are built from sections ("blocks"): hero, text, image and text, full image
 - Sections that list content (services, modules, case studies …) disappear by themselves while nothing in them is published, and reappear when something is.
 - There are no "raw HTML" blocks by design: everything stays on-brand, accessible and safe.
 
+### Homepage showcase blocks
+
+The homepage is built from nine **showcase** blocks. Each fills exactly one or two screens on the live site and draws its picture from its own fields, so there are no screenshots to keep up to date:
+
+| Block | What you edit |
+| --- | --- |
+| Showcase hero | Headline, one paragraph, two buttons, a grey fact line; the drawn Real Estate ERP window (sidebar, tabs, booking rows) and the small result card |
+| Statement (lights up on scroll) | One sentence of 12 to 40 words; the words in *Strong* turn green as the visitor scrolls |
+| Product window | Heading, paragraph and link; the list of bookings and the open booking with its handover checklist |
+| Feature cards (2 x 2) | Up to four cards: title (a verb and an object), one sentence, a link, and a picture: a checklist, notifications or a diagram |
+| Real Estate lifecycle (3D) | Three to six tabs; each picks a stage of the 3D development site, with one paragraph, the modules involved and a link |
+| Steps with a timeline | Up to eight steps, plus an optional diagram |
+| Linked list from a collection | Lists published industries (or services, Odoo services) automatically |
+| Text beside a diagram | Heading, paragraph, up to three facts, a link and a diagram |
+| Questions | Three to eight questions, every answer open |
+
+Rows in the drawn windows are examples of what the product shows: never put real customer names in them.
+
+**Diagrams** are a small JSON spec. Change the words in `label` and `sub`; keep the structure. Layouts: `hub` (a centre and its spokes), `fanin` (sources into one target), `timeline` (steps in turn). Icons: `ui:<name>` for a line icon (database, server, landmark, receipt, package, box, cpu, users, search, layers, list-checks, rocket, check, file-text), or a real product's icon that a developer has added to the site (Odoo, Excel). Ask a developer before adding a new product icon.
+
+Motion is built in and cannot be switched off per block: the hero arrives once on load, buttons and linked cards answer the pointer, the statement lights up and the industries section changes ground as it arrives. Nothing else moves with the scroll.
+
 ### Images
 
 - Upload under **Media**. Always fill **Alt text**: describe what the picture shows (leave it as `""` only for purely decorative images). Add **Credit** for anything not owned by BidecERP.

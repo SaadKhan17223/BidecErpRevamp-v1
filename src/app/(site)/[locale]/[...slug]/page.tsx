@@ -80,7 +80,12 @@ const LABEL: Record<RoutableCollection, string> = {
   articles: 'Insights',
 }
 
-export default async function CatchAll({ params }: Params) {
+/** Inner pages keep their own (Tailwind) layout inside .doc, out of the kit's one-section-per-screen rules. */
+export default async function CatchAll(props: Params) {
+  return <div className="doc">{await CatchAllInner(props)}</div>
+}
+
+async function CatchAllInner({ params }: Params) {
   const { locale, slug } = await params
   if (!isLocale(locale)) notFound()
   const [hit, preview] = await Promise.all([load(locale, slug), isPreview()])

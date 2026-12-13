@@ -18,6 +18,7 @@
 import { getPayload, type Payload } from 'payload'
 
 import config from '../src/payload.config'
+import { CLOSING_CTA } from '../src/content/home-kit'
 
 type Coll = 'pages' | 'services' | 'platforms' | 'odoo-services' | 'real-estate-modules' | 'industries'
 type Item = { title: string; description?: string }
@@ -766,7 +767,7 @@ export async function writePages(payload: Payload, log: (m: string) => void = co
     slug: 'site-settings',
     overrideAccess: true,
     context: { disableRevalidate: true },
-    data: { closingCta: { eyebrow: 'Consultation', heading: 'Let’s talk about how your business runs.', body: 'Tell us what you want to change. We will come back with an honest view of what an ERP should, and should not, do for you.', link: contact } } as never,
+    data: { closingCta: { eyebrow: 'Consultation', ...CLOSING_CTA, link: { ...contact, label: 'Book a consultation' } } } as never,
   })
   log('Phase 6 content written (all drafts).')
 }

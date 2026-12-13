@@ -129,7 +129,7 @@ export function Tags({ items, tone = 'light' }: { items: string[]; tone?: Tone }
 /** A checked list of plain items, in two columns on wide screens. */
 export function CheckList({ items }: { items: string[] }) {
   return (
-    <ul className="grid gap-x-8 border-t border-rule-strong md:grid-cols-2">
+    <ul className="[display:grid] gap-x-8 border-t border-rule-strong md:grid-cols-2">
       {items.map((t, i) => (
         <li key={`${t}-${i}`} className="flex gap-4 border-b border-rule-strong py-4">
           <span aria-hidden="true" className="mt-2 h-px w-4 shrink-0 bg-accent-ink" />
@@ -142,7 +142,7 @@ export function CheckList({ items }: { items: string[] }) {
 
 export function Callouts({ items }: { items: Array<{ title: string; description?: string | null }> }) {
   return (
-    <ol className="grid gap-x-8 gap-y-10 md:grid-cols-2">
+    <ol className="[display:grid] gap-x-8 gap-y-10 md:grid-cols-2">
       {items.map((p, i) => (
         <Reveal as="li" key={`${p.title}-${i}`} delay={(i % 2) * 80}>
           <Callout index={String(i + 1)} title={p.title}>

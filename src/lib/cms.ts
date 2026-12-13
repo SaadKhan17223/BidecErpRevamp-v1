@@ -80,8 +80,10 @@ export const resolveLinks = (links: Array<CMSLink | null | undefined> | null | u
 /* ------------------------------------------------------------ documents */
 
 
+/** Cache entries are scoped to the deployment, so content written by a build's migrations is never served stale. */
+const BUILD = process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_GIT_COMMIT_SHA || 'local'
 const cached = <T,>(key: string[], tags: string[], preview: boolean, read: () => Promise<T>) =>
-  preview ? read() : unstable_cache(read, key, { tags })()
+  preview ? read() : unstable_cache(read, [BUILD, ...key], { tags })()
 
 /** A page by slug. Visitors get the published version; preview gets the latest draft. */
 export async function getPage(slug: string, locale: Locale): Promise<Page | null> {

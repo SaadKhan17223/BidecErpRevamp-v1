@@ -13,6 +13,7 @@ export default function NotFound() {
   const locale = isLocale(params?.locale) ? params.locale : 'en'
   const L = labels(locale)
   return (
+    <div className="doc">
     <section className="surface-light relative py-[var(--spacing-section)]">
       <div aria-hidden="true" className="drafting-guides" />
       <div className="container-page relative">
@@ -24,5 +25,6 @@ export default function NotFound() {
         </div>
       </div>
     </section>
+    </div>
   )
 }

@@ -2,13 +2,11 @@ import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 
-import Script from 'next/script'
-
 import '@/styles/globals.css'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
+import { ActionBar } from '@/components/layout/ActionBar'
 import { PreviewBar } from '@/components/layout/PreviewBar'
-import { RevealObserver } from '@/components/ui/RevealObserver'
 import { fontVariables } from '@/fonts'
 import { dirOf, isLocale, LOCALES } from '@/i18n/config'
 import { ui } from '@/i18n/ui'
@@ -16,19 +14,22 @@ import { getGlobal, isPreview } from '@/lib/cms'
 import { serverURL } from '@/lib/paths'
 import { graph, organizationLd, websiteLd } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { KitRuntime } from '@/components/kit/KitRuntime'
 
 /**
- * Runs before first paint:
- *  - marks JS-capable browsers (scroll reveal applies only then)
- *  - the opening sequence plays once per browser session; any key, click,
- *    scroll or touch ends it, and it is marked done after 2.6 s regardless
+ * Design kit (tasteskill) wiring. The brand tokens go through the kit's own
+ * `start.mjs brand` (the client's colours and Manrope), the fonts stay
+ * self-hosted through next/font. Head scripts, in the kit's order:
+ *  - m-enter: the hero's words wait for motion.js (700 ms fallback)
+ *  - mo-js:   the dealt moments' guard (2.5 s fallback)
  */
-const BOOT = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('bidec:opening')){d.classList.add('opening-skip');return}sessionStorage.setItem('bidec:opening','1')}catch(e){d.classList.add('opening-skip');return}var ev=['keydown','pointerdown','wheel','touchstart'];function end(){d.classList.add('opening-done');ev.forEach(function(e){removeEventListener(e,end)})}ev.forEach(function(e){addEventListener(e,end,{passive:true})});setTimeout(end,2600)})()`
+const KIT_TOKENS = `:root{--p-bg:#f7f7f2;--p-surface:#ecede8;--p-ink:#202522;--p-muted:#5f6764;--p-accent:#66907c;--p-accent-ink:#111111;--p-action:#66907c;--p-action-ink:#111111;--p-inv-bg:#202522;--p-inv-surface:#2c312e;--p-inv-ink:#f7f7f2;--p-inv-muted:#9ea09c;--p-inv-accent:#729b88;--p-inv-accent-ink:#111111;--p-inv-action:#729b88;--p-inv-action-ink:#111111;--font-display:var(--font-manrope),system-ui,sans-serif;--font-text:var(--font-manrope),system-ui,sans-serif;--font-mono:var(--font-plex-mono),ui-monospace,Menlo,monospace;--display-weight:500;--display-tracking:-0.035em;--display-tracking-xl:-0.045em;--ly-scale:0.97}@media (max-width:639px){:root{--ly-scale:0.86}}`
+const HEAD = `document.documentElement.classList.add('m-enter','mo-js');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500)`
 
 export const dynamicParams = false
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }))
 
-export const viewport: Viewport = { themeColor: '#171d1a', colorScheme: 'light' }
+export const viewport: Viewport = { themeColor: '#f7f7f2', colorScheme: 'light', viewportFit: 'cover' }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -54,24 +55,44 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const t = ui(locale)
 
   return (
-    <html lang={locale} dir={dirOf(locale)} className={fontVariables} suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={dirOf(locale)}
+      className={fontVariables}
+      data-type="software"
+      data-radius="soft"
+      data-ground="sage"
+      data-buttons="solid"
+      data-motion=""
+      suppressHydrationWarning
+    >
       <head>
-        <Script id="boot" strategy="beforeInteractive">
-          {BOOT}
-        </Script>
+        <meta name="site-kind" content="software" />
+        <meta name="page-type" content="software" />
+        <link rel="stylesheet" href="/assets/motion/motion.css" />
+        {/* the UI fragments' own CSS, so a fragment is drawn before its script runs */}
+        <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
+        <link rel="stylesheet" href="/assets/ui/checklist/fragment.css" />
+        <link rel="stylesheet" href="/assets/ui/notify/fragment.css" />
+        <link rel="stylesheet" href="/assets/ui/files/fragment.css" />
+        <link rel="stylesheet" href="/assets/ui/toggles/fragment.css" />
+        <style dangerouslySetInnerHTML={{ __html: KIT_TOKENS }} />
+        <script dangerouslySetInnerHTML={{ __html: HEAD }} />
+        {/* the grounds' page tokens before the first paint, as the kit requires (plain, not deferred) */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/assets/backgrounds/backgrounds.js" />
+        <link rel="modulepreload" href="/assets/moments/moments.js" />
+        <link rel="modulepreload" href="/assets/moments/lib.js" />
       </head>
-      <body className="flex min-h-dvh flex-col">
-        <a href="#main" className="sr-only z-[80] bg-champagne px-4 py-3 font-display font-semibold text-ink focus:not-sr-only focus:fixed focus:start-4 focus:top-4">
-          {t.skipToContent}
-        </a>
-        {preview && <PreviewBar t={t} />}
+      <body>
         <Header locale={locale} />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-          {children}
-        </main>
+        {preview && <PreviewBar t={t} />}
+        <main id="top">{children}</main>
         <Footer locale={locale} />
+        {/* the phone bar: system.js shows it once the hero's button has scrolled away */}
+        {settings.closingCta?.link && <ActionBar locale={locale} />}
         <JsonLd data={graph(organizationLd(settings), websiteLd(settings, locale))} />
-        <RevealObserver />
+        <KitRuntime />
       </body>
     </html>
   )

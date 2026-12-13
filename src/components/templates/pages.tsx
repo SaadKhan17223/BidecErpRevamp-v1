@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
 import { EnquiryForm, type EnquiryFormText } from '@/components/forms/EnquiryForm'

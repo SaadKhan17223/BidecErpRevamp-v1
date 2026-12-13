@@ -6,7 +6,7 @@ import { cx } from '@/lib/cx'
 export function Callout({ index, title, children, tone = 'light' }: { index: string; title: string; children?: ReactNode; tone?: 'light' | 'dark' }) {
   return (
     <div className="relative ps-10">
-      <span aria-hidden="true" className={cx('absolute start-0 top-1 grid size-6 place-items-center rounded-full border font-mono text-[0.6875rem]', tone === 'light' ? 'border-ink text-ink' : 'border-champagne text-champagne')}>
+      <span aria-hidden="true" className={cx('absolute start-0 top-1 [display:grid] size-6 place-items-center rounded-full border font-mono text-[0.6875rem]', tone === 'light' ? 'border-ink text-ink' : 'border-champagne text-champagne')}>
         {index}
       </span>
       <span aria-hidden="true" className={cx('absolute start-3 top-8 bottom-0 w-px', tone === 'light' ? 'bg-rule-strong' : 'bg-rule-dark')} />

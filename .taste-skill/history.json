@@ -1,0 +1,21 @@
+{
+  "moments": [
+    {
+      "id": "word-highlight",
+      "at": "2026-12-13T12:05:19.216Z",
+      "seed": "67de836f"
+    },
+    {
+      "id": "line-carries-colour",
+      "at": "2026-12-13T12:05:19.216Z",
+      "seed": "67de836f"
+    }
+  ],
+  "palettes": [],
+  "types": [],
+  "dealt": [
+    "geist",
+    "urbanist",
+    "reddit"
+  ]
+}

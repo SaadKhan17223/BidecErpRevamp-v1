@@ -1,6 +1,9 @@
 import * as migration_20261212_152404_initial from './20261212_152404_initial';
 import * as migration_20261212_154720_closing_cta from './20261212_154720_closing_cta';
 import * as migration_20261212_170037_vercel_blob from './20261212_170037_vercel_blob';
+import * as migration_20261213_121755_kit_blocks from './20261213_121755_kit_blocks';
+import * as migration_20261213_125133_kit_panels from './20261213_125133_kit_panels';
+import * as migration_20261213_125200_home_showcase from './20261213_125200_home_showcase';
 
 export const migrations = [
   {
@@ -16,6 +19,21 @@ export const migrations = [
   {
     up: migration_20261212_170037_vercel_blob.up,
     down: migration_20261212_170037_vercel_blob.down,
-    name: '20261212_170037_vercel_blob'
+    name: '20261212_170037_vercel_blob',
+  },
+  {
+    up: migration_20261213_121755_kit_blocks.up,
+    down: migration_20261213_121755_kit_blocks.down,
+    name: '20261213_121755_kit_blocks',
+  },
+  {
+    up: migration_20261213_125133_kit_panels.up,
+    down: migration_20261213_125133_kit_panels.down,
+    name: '20261213_125133_kit_panels'
+  },
+  {
+    up: migration_20261213_125200_home_showcase.up,
+    down: migration_20261213_125200_home_showcase.down,
+    name: '20261213_125200_home_showcase',
   },
 ];

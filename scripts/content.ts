@@ -14,6 +14,7 @@
 import { getPayload, type Payload } from 'payload'
 
 import config from '../src/payload.config'
+import { homeKitLayout } from '../src/content/home-kit'
 
 type Routable = 'pages' | 'services' | 'platforms' | 'odoo-services' | 'real-estate-modules' | 'industries'
 
@@ -77,15 +78,6 @@ const SUMMARIES: Record<Exclude<Routable, 'pages'>, Record<string, string>> = {
   },
 }
 
-const rich = (...paragraphs: string[]) => ({
-  root: {
-    type: 'root', version: 1, direction: 'ltr', format: '', indent: 0,
-    children: paragraphs.map((text) => ({
-      type: 'paragraph', version: 1, direction: 'ltr', format: '', indent: 0, textFormat: 0, textStyle: '',
-      children: [{ type: 'text', version: 1, text, format: 0, style: '', mode: 'normal', detail: 0 }],
-    })),
-  },
-})
 
 async function idOf(payload: Payload, collection: Routable, slug: string) {
   const res = await payload.find({ collection, where: { slug: { equals: slug } }, limit: 1, depth: 0, draft: true, overrideAccess: true })
@@ -104,139 +96,6 @@ export async function writeContent(payload: Payload, log: (m: string) => void = 
     }
   }
 
-  const page = (slug: string) => idOf(payload, 'pages', slug).then((value) => ({ type: 'internal' as const, reference: { relationTo: 'pages' as const, value } }))
-  const contact = await page('contact-us')
-  const services = await page('services')
-
-  const layout = [
-    {
-      blockType: 'hero',
-      eyebrow: 'ERP consulting and Real Estate ERP',
-      heading: 'Complex Operations. One Connected Intelligence.',
-      summary: 'Transform the way your business operates with intelligent ERP solutions, connected systems and technology designed around your business.',
-      primaryCta: { ...contact, label: 'Book a Consultation' },
-      secondaryCta: { ...services, label: 'Explore Our Solutions' },
-      scene: 'hero-sculpture',
-    },
-    {
-      blockType: 'feature-list',
-      eyebrow: 'Business challenges',
-      heading: 'Most operational problems start where systems stop talking to each other.',
-      intro: 'When each department runs its own tools, the same data is keyed in twice, reports disagree and decisions wait.',
-      layout: 'annotated',
-      items: [
-        { title: 'Disconnected departments', description: 'Finance, sales, projects and operations each keep their own version of the truth.' },
-        { title: 'Manual re-entry', description: 'Teams retype the same orders, invoices and timesheets from one system into another.' },
-        { title: 'Reports nobody trusts', description: 'Figures differ depending on which spreadsheet they came from.' },
-        { title: 'A slow month-end', description: 'Closing the books means chasing data instead of reviewing it.' },
-        { title: 'Little visibility on projects', description: 'Cost, progress and cash flow are only known after the fact.' },
-        { title: 'Systems that cannot grow', description: 'Legacy software and workarounds struggle with new entities, sites and volumes.' },
-      ],
-    },
-    {
-      blockType: 'scene',
-      scene: 'fragmented-connected',
-      eyebrow: 'From fragmented to connected',
-      heading: 'One structure instead of many islands.',
-      intro: 'An ERP replaces disconnected tools with one system that every department works in. This is how we get there.',
-      steps: [
-        { title: 'Map how the business really runs', description: 'Processes, data and the handovers between departments are documented before anything is configured.' },
-        { title: 'Design one architecture', description: 'Modules, integrations and data ownership are planned as a single structure.' },
-        { title: 'Align every department to it', description: 'Finance, sales, projects and operations are set up on shared records.' },
-        { title: 'Connect the data flows', description: 'Information entered once reaches every team that needs it.' },
-      ],
-      textAlternative: 'Illustration: seven separate department floors, scattered and misaligned, move into one aligned stack as you scroll; data pathways then connect every floor.',
-    },
-    {
-      blockType: 'collection',
-      source: 'services',
-      layout: 'index',
-      eyebrow: 'Services',
-      heading: 'ERP services across the whole lifecycle.',
-      intro: 'From the first requirements workshop to support long after go-live.',
-      limit: 12,
-      link: { ...services, label: 'All services' },
-    },
-    {
-      blockType: 'collection',
-      source: 'platforms',
-      layout: 'rail',
-      eyebrow: 'ERP platforms',
-      heading: 'The right platform for the way you operate.',
-      intro: 'We work across leading ERP platforms and recommend the one that fits your size, industry and plans.',
-      limit: 12,
-      link: { ...(await page('erp-platforms')), label: 'Compare platforms' },
-    },
-    {
-      blockType: 'module-explorer',
-      eyebrow: 'Real Estate ERP',
-      heading: 'One system for the whole development lifecycle.',
-      intro: 'BidecERP’s Real Estate ERP brings construction, sales, leasing and finance together for property developers. Select a module to see where it sits in a project.',
-    },
-    {
-      blockType: 'collection',
-      source: 'industries',
-      layout: 'split',
-      eyebrow: 'Industries',
-      heading: 'Shaped around the way your industry works.',
-      limit: 12,
-      link: { ...(await page('industries')), label: 'All industries' },
-    },
-    {
-      blockType: 'case-study-showcase',
-      eyebrow: 'Case studies',
-      heading: 'Projects in the field.',
-      intro: 'Selected client projects, described with their permission.',
-      mode: 'latest',
-      limit: 3,
-      link: { ...(await page('case-studies')), label: 'All case studies' },
-    },
-    {
-      blockType: 'process',
-      eyebrow: 'Our approach',
-      heading: 'A structured path from discovery to support.',
-      intro: 'Every project follows the same stages, sized to the scope of the work.',
-      steps: [
-        { title: 'Discovery', description: 'Goals, scope and constraints agreed with your team.' },
-        { title: 'Analysis', description: 'Current processes and data mapped department by department.' },
-        { title: 'Architecture', description: 'Platform, modules and integrations designed as one system.' },
-        { title: 'Configuration', description: 'The ERP set up, and extended only where needed.' },
-        { title: 'Migration', description: 'Data cleaned, moved and reconciled.' },
-        { title: 'Testing', description: 'Processes tested end to end with your users.' },
-        { title: 'Training', description: 'Each role prepared for its day-to-day work.' },
-        { title: 'Go-live and support', description: 'Launch, stabilise and keep improving.' },
-      ],
-    },
-    {
-      blockType: 'rich-text',
-      eyebrow: 'About BidecERP',
-      heading: 'ERP specialists for growing businesses.',
-      width: 'wide',
-      content: rich(
-        'BidecERP is an ERP company based in Saudi Arabia. We implement and support leading ERP platforms, and we build our own Real Estate ERP for property developers.',
-        'Our work starts with how your business actually operates, not with a software demo.',
-      ),
-      cta: { ...(await page('about-us')), label: 'About BidecERP' },
-    },
-    {
-      blockType: 'collection',
-      source: 'articles',
-      layout: 'articles',
-      eyebrow: 'Insights',
-      heading: 'Notes on ERP in practice.',
-      limit: 5,
-      link: { ...(await page('blog')), label: 'All insights' },
-    },
-    {
-      blockType: 'cta',
-      eyebrow: 'Consultation',
-      heading: 'Let’s map how your business could run on one system.',
-      body: 'Tell us about your operations. We will come back with an honest view of what an ERP should, and should not, do for you.',
-      primaryCta: { ...contact, label: 'Book a Consultation' },
-      secondaryCta: { ...services, label: 'Explore Our Solutions' },
-    },
-  ]
-
   await payload.update({
     collection: 'pages',
     id: await idOf(payload, 'pages', 'home'),
@@ -250,7 +109,7 @@ export async function writeContent(payload: Payload, log: (m: string) => void = 
         title: 'BidecERP — ERP consulting, implementation and Real Estate ERP',
         description: 'ERP consulting, implementation, integration and support across leading platforms, and a Real Estate ERP for property developers in Saudi Arabia.',
       },
-      layout,
+      layout: await homeKitLayout(async (collection, slug) => ({ type: 'internal' as const, reference: { relationTo: collection, value: await idOf(payload, collection as never, slug) } })),
       contentPlaceholders: [
         { note: 'About section: add founding year, team size and office details once BidecERP confirms them.' },
         { note: 'Case studies stay hidden on the live site until at least one is verified and published.' },

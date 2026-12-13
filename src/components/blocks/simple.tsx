@@ -71,7 +71,7 @@ export function FeatureListSection({ block, ctx }: { block: BlockOf<'feature-lis
       {block.layout === 'annotated' ? (
         <div className="relative mt-16">
           <FracturedPlan className={cx('pointer-events-none absolute inset-0 hidden h-full w-full md:block', ctx.tone === 'dark' ? 'text-paper/10' : 'text-ink/10')} />
-          <ol className="relative grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="relative [display:grid] gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {items.map((item, i) => (
               <Reveal as="li" key={item.id ?? i} delay={(i % 3) * 90}>
                 <Callout index={String(i + 1)} title={item.title} tone={dark(ctx)}>
@@ -82,7 +82,7 @@ export function FeatureListSection({ block, ctx }: { block: BlockOf<'feature-lis
           </ol>
         </div>
       ) : block.layout === 'columns' ? (
-        <ul className="mt-16 grid gap-px bg-rule-strong md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-16 [display:grid] gap-px bg-rule-strong md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => (
             <li key={item.id ?? i} className={cx('p-8', ctx.tone === 'alt' ? 'bg-canvas-alt' : ctx.tone === 'dark' ? 'bg-cinema' : 'bg-canvas')}>
               <h3 className="text-h4">{item.title}</h3>
@@ -117,7 +117,7 @@ export function StatisticsSection({ block, ctx }: { block: BlockOf<'statistics'>
   return (
     <>
       <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={block.eyebrow ?? ''} title={block.heading} tone={dark(ctx)} />
-      <div className="mt-16 grid gap-12 md:grid-cols-3">
+      <div className="mt-16 [display:grid] gap-12 md:grid-cols-3">
         {items.map((s, i) => (
           <Statistic key={s.id ?? i} value={s.value} label={s.label} source={s.source} sourceLabel={ui(ctx.locale).source} tone={dark(ctx)} />
         ))}
@@ -133,7 +133,7 @@ export function ProcessSection({ block, ctx }: { block: BlockOf<'process'>; ctx:
   return (
     <>
       <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={block.eyebrow ?? ''} title={block.heading} intro={block.intro} tone={t} />
-      <ol className="relative mt-20 grid gap-y-12 md:grid-cols-2 md:gap-x-8 lg:grid-cols-4 xl:[grid-template-columns:repeat(var(--steps),minmax(0,1fr))]" style={{ '--steps': steps.length } as React.CSSProperties}>
+      <ol className="relative mt-20 [display:grid] gap-y-12 md:grid-cols-2 md:gap-x-8 lg:grid-cols-4 xl:[grid-template-columns:repeat(var(--steps),minmax(0,1fr))]" style={{ '--steps': steps.length } as React.CSSProperties}>
         <span aria-hidden="true" className={cx('absolute inset-x-0 top-[0.4375rem] hidden h-px xl:block', t === 'light' ? 'bg-ink' : 'bg-paper')} />
         {steps.map((step, i) => (
           <Reveal as="li" key={step.id ?? i} delay={i * 70} className="relative ps-8 xl:ps-0 xl:pt-10">

@@ -1,4 +1,27 @@
+/* The design kit (tasteskill) sits in its own cascade layer: above Tailwind's
+   preflight, below Tailwind's components and utilities, so pages built from
+   kit markup get the kit, and Tailwind-built inner pages keep their own styles.
+   motion.css, the fragments' CSS and the moments' CSS load as plain files. */
+@layer theme, base, kit, components, utilities;
 @import 'tailwindcss';
+/* Kit markup uses the kit's grid classes (start-7, span-6...): keep Tailwind from turning them into utilities. */
+@source not '../components/kit';
+@source not '../../public';
+/* the kit's 12-column .grid must not be overridden by Tailwind's display utility of the same name */
+@source not inline('grid');
+@source not inline('start-{5,6,7,8,9,10}');
+@source not '../../.taste-skill';
+@source not '../../shots';
+@source not '../components/layout/Header.tsx';
+@source not '../components/layout/Footer.tsx';
+@import '../../public/assets/system.css' layer(kit);
+@import '../../public/assets/ui/base.css' layer(kit);
+@import '../../public/assets/ui/cards.css' layer(kit);
+@import '../../public/assets/backgrounds/backgrounds.css' layer(kit);
+@import '../../public/assets/layout/layout.css' layer(kit);
+@import '../../public/assets/icons/icon.css' layer(kit);
+@import '../../public/assets/diagrams/diagram.css' layer(kit);
+@import './kit-page.css';
 
 /* ==========================================================================
    BidecERP design system — "Architecture of Intelligence"
@@ -140,11 +163,10 @@
 
 @layer components {
   /* Page frame */
+  /* Inner pages share the kit's content edges: the same lines as the header and footer (.wrap). */
   .container-page {
-    width: 100%;
-    max-width: var(--container-page);
+    width: min(100% - 2 * var(--gut, 24px), 1280px);
     margin-inline: auto;
-    padding-inline: var(--spacing-gutter);
   }
 
   /* 12-column drafting grid */
@@ -198,59 +220,10 @@
   .prose-cms ul > li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0.8em; width: 0.75em; height: 1px; background: currentColor; }
 }
 
+/* Inner pages: their own layout under the kit's fixed header. */
+@layer components {
+  .doc { padding-top: var(--nav, 72px); }
+}
+
 @utility text-balance { text-wrap: balance; }
 
-/* Scroll reveal. Hidden state applies only once JS has marked <html>, and
-   never with reduced motion, so content is never lost. */
-@media (prefers-reduced-motion: no-preference) {
-  html.js [data-reveal] {
-    opacity: 0;
-    transform: translateY(1.25rem);
-    transition:
-      opacity var(--duration-slow) var(--ease-architect) var(--reveal-delay, 0ms),
-      transform var(--duration-slow) var(--ease-architect) var(--reveal-delay, 0ms);
-  }
-  html.js [data-reveal].is-revealed {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Opening sequence (see components/experience/Opening.tsx)
-   -------------------------------------------------------------------------- */
-.opening {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  background: var(--color-cinema);
-  pointer-events: none; /* never blocks the page beneath */
-  animation: opening-lift 700ms var(--ease-settle) 1700ms forwards;
-}
-.opening__grid { position: absolute; inset: 0; width: 100%; height: 100%; }
-.opening__grid line {
-  stroke: var(--color-paper);
-  stroke-opacity: 0.12;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1600;
-  stroke-dashoffset: 1600;
-  animation: opening-draw 900ms var(--ease-architect) forwards;
-}
-.opening__mark { position: relative; width: min(60vw, 360px); }
-.opening__mark img { clip-path: inset(0 100% 0 0); animation: opening-reveal 800ms var(--ease-architect) 450ms forwards; }
-:root:lang(ar) .opening__mark img { clip-path: inset(0 0 0 100%); }
-.opening__rule {
-  position: absolute; inset-inline: 0; bottom: -1.25rem; height: 1px;
-  background: var(--color-champagne); transform: scaleX(0); transform-origin: left;
-  animation: opening-rule 500ms var(--ease-architect) 1100ms forwards;
-}
-html.opening-done .opening { animation: opening-lift 300ms var(--ease-settle) forwards; }
-html.opening-skip .opening { display: none; }
-@keyframes opening-draw { to { stroke-dashoffset: 0; } }
-@keyframes opening-reveal { to { clip-path: inset(0 0 0 0); } }
-@keyframes opening-rule { to { transform: scaleX(1); } }
-@keyframes opening-lift { to { opacity: 0; visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .opening { display: none; } }

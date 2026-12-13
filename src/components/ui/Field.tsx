@@ -3,7 +3,7 @@ import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 
 import { cx } from '@/lib/cx'
 
 const control =
-  'block w-full rounded-[var(--radius-hair)] border border-ink-soft bg-canvas px-4 py-3 text-body text-ink placeholder:text-ink-muted transition-colors duration-[var(--duration-quick)] hover:border-ink focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 aria-[invalid=true]:border-[#9b3b2f]'
+  'block w-full rounded-[var(--radius-hair)] border border-ink-soft bg-canvas px-4 py-3 text-body text-ink placeholder:text-ink-muted transition-colors duration-[var(--duration-quick)] hover:border-ink focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 aria-[invalid=true]:border-[#9b3b2f]'
 
 /**
  * Label, hint and error wiring for any form control. The control receives

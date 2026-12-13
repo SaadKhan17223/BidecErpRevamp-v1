@@ -80,7 +80,7 @@ export function EnquiryForm({ text, thankYouHref, kind = 'consultation', locale,
   )
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-6 md:grid-cols-2" aria-describedby={message ? 'enq-summary' : undefined}>
+    <form onSubmit={onSubmit} noValidate className="[display:grid] gap-6 md:grid-cols-2" aria-describedby={message ? 'enq-summary' : undefined}>
       <div ref={summary} id="enq-summary" tabIndex={-1} role="alert" className={message ? 'border-s-2 border-[#9b3b2f] bg-[#9b3b2f0d] p-4 text-small text-ink md:col-span-2' : 'sr-only'}>
         {message}
       </div>

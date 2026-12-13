@@ -20,6 +20,7 @@ import {
   VideoSection,
 } from './simple'
 import type { BlockContext, LayoutBlock, Tone } from './types'
+import { isKitBlock, KitBlock } from '@/components/kit/KitBlock'
 
 /** Blocks that default to the dark cinematic surface. */
 const DARK_BY_DEFAULT = new Set(['module-explorer', 'cta'])
@@ -42,10 +43,14 @@ export async function RenderBlocks({ blocks, locale, preview }: { blocks: Layout
   let number = 0
   let alternate = false
   visible.forEach((block, i) => {
+    if (isKitBlock(block)) {
+      plan.push({ block, isHero: false, first: i === 0, ctx: { locale, preview, tone: 'light', index: '', headingId: `s-${block.id ?? i}` } })
+      return
+    }
     const isHero = block.blockType === 'hero'
     if (!isHero) number++
     let tone: Tone
-    if (block.tone && block.tone !== 'auto') tone = block.tone
+    if ('tone' in block && block.tone && block.tone !== 'auto') tone = block.tone
     else if (DARK_BY_DEFAULT.has(block.blockType)) tone = 'dark'
     else if (isHero) tone = 'light'
     else {
@@ -58,6 +63,7 @@ export async function RenderBlocks({ blocks, locale, preview }: { blocks: Layout
   return (
     <>
       {plan.map(({ block, ctx, isHero, first }) => {
+        if (isKitBlock(block)) return <KitBlock key={ctx.headingId} block={block} locale={locale} preview={preview} />
         const content = renderBlock(block, ctx, first)
         if (!content) return null
         return (
@@ -100,6 +106,7 @@ async function isEmpty(block: LayoutBlock, locale: Locale): Promise<boolean> {
     case 'case-study-showcase': return (await getCollectionList('case-studies', locale, 24)).length === 0
     case 'module-explorer': return (await getCollectionList('real-estate-modules', locale, 24)).length === 0
     case 'related': return relatedItems(block, locale).length === 0
+    case 'kit-list': return (await getCollectionList(block.source, locale, block.limit ?? 10)).length === 0
     default: return false
   }
 }

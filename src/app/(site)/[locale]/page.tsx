@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
 import { PlaceholderNotice } from '@/components/ui/Editorial'
-import { Opening } from '@/components/experience/Opening'
 import { isLocale } from '@/i18n/config'
 import { ui } from '@/i18n/ui'
 import { getGlobal, getPage, isPreview } from '@/lib/cms'
@@ -28,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   })
 }
 
-/** Homepage: the opening sequence, then the CMS page-builder layout of the "home" page. */
+/** Homepage: the CMS page-builder layout of the "home" page (the showcase sections). */
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
@@ -37,7 +36,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const notes = preview ? (page.contentPlaceholders ?? []).map((n) => n.note) : []
   return (
     <>
-      <Opening />
       {notes.length > 0 && (
         <div className="container-page pt-6">
           <PlaceholderNotice heading={ui(locale).missingContent} notes={notes} />

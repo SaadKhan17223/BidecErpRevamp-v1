@@ -1,0 +1,7 @@
+[
+  { "check": "copy-headline", "target": "h1#hero-h", "reason": "the brief (the client's master prompt) fixes this hero headline word for word; the sub-line names the category: ERP implementation and Real Estate ERP" },
+  { "check": "hero-lines", "target": "section.hero h1", "reason": "the brief's fixed headline set in the client's brand face (Manrope) takes four lines in the collage column at 1440; three at every other width" },
+  { "check": "shader-lint", "target": "common", "reason": "three.js's own shader chunk include (#include <common>) resolved by its preprocessor before compiling; not a GLSL name" },
+  { "check": "shader-lint", "target": "sampler3D", "reason": "three.js's WebGL2 (GLSL ES 3.00) shaders, where sampler3D is a type, not a reserved word" },
+  { "check": "shader-lint", "target": "sampler2DShadow", "reason": "three.js's WebGL2 (GLSL ES 3.00) shaders, where sampler2DShadow is a type, not a reserved word" }
+]

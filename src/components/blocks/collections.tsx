@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 
 import { ArrowLink } from '@/components/ui/ArrowLink'
 import { PlaceholderNotice, Tag } from '@/components/ui/Editorial'
@@ -97,7 +97,7 @@ function Split({ items, tone }: { items: ListItem[]; tone: 'light' | 'dark' }) {
     <ol className="mt-16 columns-1 gap-x-8 md:columns-2">
       {items.map((item, i) => (
         <Reveal as="li" key={item.id} delay={(i % 4) * 60} className="break-inside-avoid">
-          <Link href={item.href} className={cx('group grid grid-cols-[2.5rem_1fr] items-baseline border-b py-5', tone === 'light' ? 'border-rule-strong' : 'border-rule-dark')}>
+          <Link href={item.href} className={cx('group [display:grid] grid-cols-[2.5rem_1fr] items-baseline border-b py-5', tone === 'light' ? 'border-rule-strong' : 'border-rule-dark')}>
             <span aria-hidden="true" className={cx('label', tone === 'light' ? 'text-accent-ink' : 'text-accent')}>{String(i + 1).padStart(2, '0')}</span>
             <span>
               <span className="flex items-center justify-between gap-4 font-display text-h3 font-semibold">
@@ -116,7 +116,7 @@ function Split({ items, tone }: { items: ListItem[]; tone: 'light' | 'dark' }) {
 function Articles({ items, tone }: { items: ListItem[]; tone: 'light' | 'dark' }) {
   const [lead, ...rest] = items
   return (
-    <div className="mt-16 grid gap-12 lg:grid-cols-12">
+    <div className="mt-16 [display:grid] gap-12 lg:grid-cols-12">
       <Link href={lead.href} className="group lg:col-span-7">
         {lead.meta && <p className="label text-ink-muted">{lead.meta}</p>}
         <h3 className="mt-4 text-h2 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-8">{lead.title}</h3>
@@ -154,7 +154,7 @@ export async function CaseStudySection({ block, ctx }: { block: BlockOf<'case-st
     <>
       <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={block.eyebrow ?? ''} title={block.heading} intro={block.intro} tone={t} />
       {!items.length && <Empty ctx={ctx} what="verified case studies" />}
-      <ol className="mt-16 grid gap-px bg-rule-strong md:grid-cols-2 xl:grid-cols-3">
+      <ol className="mt-16 [display:grid] gap-px bg-rule-strong md:grid-cols-2 xl:grid-cols-3">
         {items.map((cs, i) => {
           const d = cs.extra as { metrics?: Array<{ value: string; label: string }>; platforms?: unknown[]; industry?: unknown; verification?: { status?: string } }
           const platforms = (d.platforms ?? []).flatMap((p) => (p && typeof p === 'object' && 'title' in p ? [String((p as { title: string }).title)] : []))

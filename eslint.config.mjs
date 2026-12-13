@@ -10,7 +10,7 @@ const config = [
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     },
   },
-  { ignores: ['.next/', 'src/payload-types.ts', 'src/migrations/', 'src/app/(payload)/', 'next-env.d.ts'] },
+  { ignores: ['.next/', 'src/payload-types.ts', 'src/migrations/', 'src/app/(payload)/', 'next-env.d.ts', 'public/assets/', '.taste-skill/', 'shots/'] },
 ]
 
 export default config

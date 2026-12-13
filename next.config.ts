@@ -51,7 +51,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   // Inline the (small) stylesheet into the HTML so it does not block first paint.
-  experimental: { inlineCss: true },
+  experimental: { inlineCss: false },
   images: {
     formats: ['image/avif', 'image/webp'],
     localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/brand/**' }],

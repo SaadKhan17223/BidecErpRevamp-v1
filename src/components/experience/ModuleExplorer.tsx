@@ -1,7 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { LazyMotion, m as Motion, useReducedMotion } from 'motion/react'
 
 // Animation features load on demand, keeping Motion's core out of every page's bundle.
@@ -83,7 +83,7 @@ export function ModuleExplorer({ modules, labels }: { modules: ExplorerModule[];
           {modules.map((m, i) => (
             <div key={m.id} role="tabpanel" id={`${base}-panel-${i}`} aria-labelledby={`${base}-tab-${i}`} hidden={i !== active} tabIndex={0}>
               {/* Content is always in the HTML (crawlable); only the active panel animates in. */}
-              <Motion.div key={i === active ? `on-${m.id}` : m.id} initial={i === active && !reduce ? { opacity: 0, y: 12 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+              <Motion.div key={i === active ? `on-${m.id}` : m.id} initial={i === active && !reduce ? { opacity: 0, y: 12 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="[display:grid] gap-6 md:grid-cols-[1fr_auto] md:items-end">
                     <div>
                       <p className="label text-champagne">
                         {labels.stage}: {labels.stages[m.stage] ?? m.stage}

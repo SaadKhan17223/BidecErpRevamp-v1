@@ -1,49 +1,46 @@
-# Opening sequence, 3D and motion
+# Motion, 3D and transitions
 
-Everything here is progressive enhancement. The page's content is server-rendered HTML; scenes add depth but never carry words, never block access and never decide the Core Web Vitals.
+The public site's motion follows the design kit (tasteskill 2.5, copied into `public/assets`). Every page moves in three places and nothing else moves:
 
-## Opening sequence
+1. **The hero's entrance**, once on load: the h1 rises line by line out of word masks, then the lead, buttons and fact line fade up 12px; the product window settles from .98. About 1.1 s, ease-out, transform and opacity only (`assets/motion/motion.js`, triggered by `data-enter` on the hero and the `m-enter` class set in the layout's head).
+2. **The dealt moments**, each in its own section and scrubbed to the scrollbar (they run back on the way up):
+   - `word-highlight` in the statement section: the sentence rests at half ink and turns to ink word by word, the strong phrase to the accent;
+   - `line-carries-colour` in the industries section: the section's new ground is uncovered by a one-pixel accent line climbing through an inset panel; each block fades in whole once the line has passed it.
+3. **The hover and press layer** on every button, link and linked card: buttons step 1px on hover and press 1px with scale .985, linked cards lift 2px, arrows move 3px, underlines draw left to right (`assets/motion/motion.css`).
 
-`src/components/experience/Opening.tsx` + the boot script in the locale layout.
+Tech-page extras the kit allows for a software company, one each:
 
-- CSS-only: drafting grid draws, the supplied white logo is revealed (clip-path, never altered), a champagne rule underlines it, the overlay lifts. 2.4 s maximum.
-- Once per browser session (`sessionStorage`). Any key, click, scroll or touch ends it at once.
-- `pointer-events: none`: clicks reach the page beneath; the HTML is fully rendered underneath from the first byte.
-- Hidden for `prefers-reduced-motion`.
+- **One 3D effect:** the Real Estate lifecycle frame. The development-site model (`public/models/development-site.glb`, 26 KB) builds up to the stage of the selected tab and the camera settles on it. Click or arrow keys only, never scroll. Its drawn poster stays underneath, so a failed WebGL context still shows a picture.
+- **Card loops** (one per card group, 2.5–4 s, restart when the pointer enters, pause disc on each): the hero's result card, the product window's open booking, the first service card, the sign-off checklist.
+- **Diagram cards** (`assets/diagrams`): the migration fan-in and the Odoo hub, held still.
 
-## Scenes
+Never: scroll reveals, parallax, scroll-jacking, carousels, timed tabs, an intro or loader. The earlier opening sequence and the scroll-reveal observer were removed for this reason.
 
-| Scene | Where | What it shows | Drawn fallback |
-| --- | --- | --- | --- |
-| `HeroSculpture` | Home hero | Six department floors rise into one structure on columns, joined by data pathways; camera moves from plan view to elevation; pointer parallax | `HeroPoster` |
-| `Fragmented` | Home, "From fragmented to connected" | Seven scattered, misaligned slabs align into one stack as you scroll; pathways then draw in | `FragmentedPoster` |
-| `Lifecycle` | Home, Real Estate ERP explorer | GLB development site built up by stage; selecting a module moves the camera to its stage | `LifecyclePoster` |
+## Page transitions
 
-The platforms constellation and service-specific scenes follow with their pages in Phase 6.
+Every internal link is a normal document navigation (`src/components/ui/Link.tsx`), and the browser's cross-document view transition (`@view-transition { navigation: auto }`) cross-fades one page into the next in browsers that support it (Chrome, Edge, Safari 18.2+). Reduced motion turns it off. This keeps the kit's scripts starting cleanly on every page.
 
-## Model pipeline
+## Reduced motion, no script, phones
 
-`pnpm build:models` generates `public/models/development-site.glb` from parameters (`scripts/build-models.ts`): named parts per lifecycle stage, welded, deduplicated, quantised and meshopt-compressed. Current size: 26 KB (budget 150 KB, enforced by `tests/unit/model.spec.ts`).
+Under `prefers-reduced-motion` everything shows its finished state: the hero stands as written, moments show their end frame, loops hold, the 3D frame shows its drawn poster. Without JavaScript the page reads completely. Phones run the hero entrance and the two moments; card loops hold their finished picture; the 3D frame waits for the first touch.
 
-## Performance rules (enforced in code)
+## Where it lives
 
-- **Quality tiers** (`quality.ts`): `poster` for reduced motion, no WebGL2, Save-Data or under 2 GB memory; `lite` for small screens or modest hardware (fewer pulses, pixel ratio ≤ 1.25); `full` otherwise.
-- **Lazy loading**: three.js and React Three Fiber live in `CanvasHost`, imported only when a scene approaches the viewport (hero: immediately after hydration).
-- **Paused off-screen**: rendering stops when a scene leaves the viewport or the tab is hidden.
-- **No layout shift**: every scene has a fixed aspect box with its SVG poster in place before WebGL loads.
-- **Scroll**: GSAP ScrollTrigger maps scroll to scene progress; the scene eases toward it so fast scrolling stays smooth. Layout uses CSS `position: sticky`, not JS pinning.
+| Piece | Code |
+| --- | --- |
+| Kit runtime (system, motion, layout, diagrams) | `public/assets/*`, started after hydration by `src/components/kit/KitRuntime.tsx` |
+| Kit stylesheets | imported into the `kit` cascade layer in `src/styles/globals.css`; page CSS for the showcase visuals in `src/styles/kit-page.css` |
+| Showcase sections | `src/components/kit/KitBlock.tsx` (one component per CMS block) |
+| 3D lifecycle | `src/components/kit/KitLifecycle.tsx` → `src/components/experience/LifecycleScene.tsx` |
 
-## Measured (production build, 12 Dec 2026)
+## Checks
 
-| Device profile | LCP | CLS | INP | LCP element |
-| --- | --- | --- | --- | --- |
-| Mobile 390 px, 4× CPU slowdown, 1.6 Mbps, 150 ms latency | 0.94–0.96 s | 0–0.001 | 56 ms | Hero headline |
-| Desktop 1366 px, unthrottled | 0.18 s | 0 | < 16 ms | Hero headline |
+The kit's own checkers run against a production build (see `docs/qa-report.md`):
 
-Lab measurements with Playwright + Chrome; field data will come from analytics after launch.
+```bash
+node ~/.taste-skill-kit/assets/layout/check.mjs --url http://localhost:3000/ --sizes 1440x900,1024x768,820x1180,768x1024,390x844
+node ~/.taste-skill-kit/scripts/consistency.mjs http://localhost:3000/ --page software
+node ~/.taste-skill-kit/scripts/gate.mjs http://localhost:3000/
+```
 
-## Accessibility
-
-- Canvases are `aria-hidden`; each scene's meaning is in nearby HTML (headings, steps, module panels, and a text alternative for the scroll story).
-- The module explorer is a WAI-ARIA tablist (arrow keys, Home, End); every module's panel is in the HTML.
-- Scroll story steps keep AA contrast in every state; the active step is marked with `aria-current="step"` and a drawn rule.
+Accepted exceptions are listed with their reasons in `.taste-skill/waivers.json`.

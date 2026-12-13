@@ -204,6 +204,15 @@ export interface Page {
         | LogoStripBlock
         | ModuleExplorerBlock
         | ComparisonBlock
+        | KitHeroBlock
+        | KitStatementBlock
+        | KitAppBlock
+        | KitFeaturesBlock
+        | KitLifecycleBlock
+        | KitStepsBlock
+        | KitListBlock
+        | KitSplitBlock
+        | KitFaqBlock
       )[]
     | null;
   /**
@@ -399,6 +408,15 @@ export interface Service {
         | LogoStripBlock
         | ModuleExplorerBlock
         | ComparisonBlock
+        | KitHeroBlock
+        | KitStatementBlock
+        | KitAppBlock
+        | KitFeaturesBlock
+        | KitLifecycleBlock
+        | KitStepsBlock
+        | KitListBlock
+        | KitSplitBlock
+        | KitFaqBlock
       )[]
     | null;
   platforms?: (number | Platform)[] | null;
@@ -678,6 +696,15 @@ export interface Platform {
         | LogoStripBlock
         | ModuleExplorerBlock
         | ComparisonBlock
+        | KitHeroBlock
+        | KitStatementBlock
+        | KitAppBlock
+        | KitFeaturesBlock
+        | KitLifecycleBlock
+        | KitStepsBlock
+        | KitListBlock
+        | KitSplitBlock
+        | KitFaqBlock
       )[]
     | null;
   services?: (number | Service)[] | null;
@@ -890,6 +917,15 @@ export interface OdooService {
         | LogoStripBlock
         | ModuleExplorerBlock
         | ComparisonBlock
+        | KitHeroBlock
+        | KitStatementBlock
+        | KitAppBlock
+        | KitFeaturesBlock
+        | KitLifecycleBlock
+        | KitStepsBlock
+        | KitListBlock
+        | KitSplitBlock
+        | KitFaqBlock
       )[]
     | null;
   industries?: (number | Industry)[] | null;
@@ -1190,6 +1226,15 @@ export interface RealEstateModule {
         | LogoStripBlock
         | ModuleExplorerBlock
         | ComparisonBlock
+        | KitHeroBlock
+        | KitStatementBlock
+        | KitAppBlock
+        | KitFeaturesBlock
+        | KitLifecycleBlock
+        | KitStepsBlock
+        | KitListBlock
+        | KitSplitBlock
+        | KitFaqBlock
       )[]
     | null;
   dependsOn?: (number | RealEstateModule)[] | null;
@@ -1600,6 +1645,15 @@ export interface Industry {
         | LogoStripBlock
         | ModuleExplorerBlock
         | ComparisonBlock
+        | KitHeroBlock
+        | KitStatementBlock
+        | KitAppBlock
+        | KitFeaturesBlock
+        | KitLifecycleBlock
+        | KitStepsBlock
+        | KitListBlock
+        | KitSplitBlock
+        | KitFaqBlock
       )[]
     | null;
   platforms?: (number | Platform)[] | null;
@@ -2372,6 +2426,818 @@ export interface ComparisonBlock {
   blockType: 'comparison';
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitHeroBlock".
+ */
+export interface KitHeroBlock {
+  heading: string;
+  /**
+   * 15 to 30 words: what BidecERP does and for whom.
+   */
+  lead?: string | null;
+  primaryCta?: {
+    type?: ('internal' | 'external') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: number | Service;
+        } | null)
+      | ({
+          relationTo: 'platforms';
+          value: number | Platform;
+        } | null)
+      | ({
+          relationTo: 'odoo-services';
+          value: number | OdooService;
+        } | null)
+      | ({
+          relationTo: 'real-estate-modules';
+          value: number | RealEstateModule;
+        } | null)
+      | ({
+          relationTo: 'industries';
+          value: number | Industry;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: number | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'articles';
+          value: number | Article;
+        } | null);
+    url?: string | null;
+    /**
+     * Optional for internal pages: defaults to the page title.
+     */
+    label?: string | null;
+  };
+  secondaryCta?: {
+    type?: ('internal' | 'external') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: number | Service;
+        } | null)
+      | ({
+          relationTo: 'platforms';
+          value: number | Platform;
+        } | null)
+      | ({
+          relationTo: 'odoo-services';
+          value: number | OdooService;
+        } | null)
+      | ({
+          relationTo: 'real-estate-modules';
+          value: number | RealEstateModule;
+        } | null)
+      | ({
+          relationTo: 'industries';
+          value: number | Industry;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: number | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'articles';
+          value: number | Article;
+        } | null);
+    url?: string | null;
+    /**
+     * Optional for internal pages: defaults to the page title.
+     */
+    label?: string | null;
+  };
+  /**
+   * One small grey fact line under the buttons.
+   */
+  proof?: string | null;
+  window?: {
+    /**
+     * Breadcrumb, e.g. "Real Estate ERP".
+     */
+    app?: string | null;
+    /**
+     * The open view, e.g. "Bookings".
+     */
+    view?: string | null;
+    /**
+     * The window's button, e.g. "New booking".
+     */
+    action?: string | null;
+    sidebar?:
+      | {
+          label: string;
+          count?: string | null;
+          active?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    tabs?:
+      | {
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    rows?:
+      | {
+          /**
+           * The record, e.g. "Tower B · 1204". No real customer names.
+           */
+          who: string;
+          /**
+           * Its detail, e.g. "Cash purchase · SAR 1,240,000".
+           */
+          sub?: string | null;
+          value?: string | null;
+          /**
+           * The chip, e.g. "Booked".
+           */
+          status: string;
+          state?: ('open' | 'work' | 'done') | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  card?: {
+    title?: string | null;
+    /**
+     * The chip that appears last, e.g. "Posted".
+     */
+    status?: string | null;
+    lines?:
+      | {
+          text: string;
+          /**
+           * The words in the line set in bold.
+           */
+          strong?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Hide this block on the live site without deleting it.
+   */
+  hidden?: boolean | null;
+  /**
+   * Optional in-page anchor id, e.g. "services".
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'kit-hero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitStatementBlock".
+ */
+export interface KitStatementBlock {
+  label?: string | null;
+  /**
+   * One statement of 12 to 40 words.
+   */
+  text: string;
+  /**
+   * Words inside the statement that turn to the accent colour.
+   */
+  strong?: string | null;
+  /**
+   * Hide this block on the live site without deleting it.
+   */
+  hidden?: boolean | null;
+  /**
+   * Optional in-page anchor id, e.g. "services".
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'kit-statement';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitAppBlock".
+ */
+export interface KitAppBlock {
+  heading: string;
+  paragraph?: string | null;
+  link?: {
+    type?: ('internal' | 'external') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: number | Service;
+        } | null)
+      | ({
+          relationTo: 'platforms';
+          value: number | Platform;
+        } | null)
+      | ({
+          relationTo: 'odoo-services';
+          value: number | OdooService;
+        } | null)
+      | ({
+          relationTo: 'real-estate-modules';
+          value: number | RealEstateModule;
+        } | null)
+      | ({
+          relationTo: 'industries';
+          value: number | Industry;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: number | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'articles';
+          value: number | Article;
+        } | null);
+    url?: string | null;
+    /**
+     * Optional for internal pages: defaults to the page title.
+     */
+    label?: string | null;
+  };
+  list?: {
+    /**
+     * Breadcrumb, e.g. "Real Estate ERP".
+     */
+    app?: string | null;
+    /**
+     * The open view, e.g. "Bookings".
+     */
+    view?: string | null;
+    /**
+     * The window's button, e.g. "New booking".
+     */
+    action?: string | null;
+    sidebar?:
+      | {
+          label: string;
+          count?: string | null;
+          active?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    tabs?:
+      | {
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    rows?:
+      | {
+          /**
+           * The record, e.g. "Tower B · 1204". No real customer names.
+           */
+          who: string;
+          /**
+           * Its detail, e.g. "Cash purchase · SAR 1,240,000".
+           */
+          sub?: string | null;
+          value?: string | null;
+          /**
+           * The chip, e.g. "Booked".
+           */
+          status: string;
+          state?: ('open' | 'work' | 'done') | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  open?: {
+    title?: string | null;
+    meta?: string | null;
+    fields?:
+      | {
+          label: string;
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+    stepsTitle?: string | null;
+    steps?:
+      | {
+          label: string;
+          meta?: string | null;
+          state?: ('open' | 'work' | 'done') | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Hide this block on the live site without deleting it.
+   */
+  hidden?: boolean | null;
+  /**
+   * Optional in-page anchor id, e.g. "services".
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'kit-app';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitFeaturesBlock".
+ */
+export interface KitFeaturesBlock {
+  heading: string;
+  /**
+   * A second sentence of the heading, set in grey.
+   */
+  muted?: string | null;
+  link?: {
+    type?: ('internal' | 'external') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: number | Service;
+        } | null)
+      | ({
+          relationTo: 'platforms';
+          value: number | Platform;
+        } | null)
+      | ({
+          relationTo: 'odoo-services';
+          value: number | OdooService;
+        } | null)
+      | ({
+          relationTo: 'real-estate-modules';
+          value: number | RealEstateModule;
+        } | null)
+      | ({
+          relationTo: 'industries';
+          value: number | Industry;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: number | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'articles';
+          value: number | Article;
+        } | null);
+    url?: string | null;
+    /**
+     * Optional for internal pages: defaults to the page title.
+     */
+    label?: string | null;
+  };
+  cards?:
+    | {
+        /**
+         * A verb and an object, e.g. "Writes the requirements first".
+         */
+        title: string;
+        body: string;
+        link?: {
+          type?: ('internal' | 'external') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: number | Service;
+              } | null)
+            | ({
+                relationTo: 'platforms';
+                value: number | Platform;
+              } | null)
+            | ({
+                relationTo: 'odoo-services';
+                value: number | OdooService;
+              } | null)
+            | ({
+                relationTo: 'real-estate-modules';
+                value: number | RealEstateModule;
+              } | null)
+            | ({
+                relationTo: 'industries';
+                value: number | Industry;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: number | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'articles';
+                value: number | Article;
+              } | null);
+          url?: string | null;
+          /**
+           * Optional for internal pages: defaults to the page title.
+           */
+          label?: string | null;
+        };
+        visual?: ('checklist' | 'notify' | 'diagram') | null;
+        /**
+         * Checklist rows or notifications.
+         */
+        items?:
+          | {
+              label: string;
+              meta?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Diagram spec (layout, labels, icons). See docs/cms-guide.md.
+         */
+        diagram?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Hide this block on the live site without deleting it.
+   */
+  hidden?: boolean | null;
+  /**
+   * Optional in-page anchor id, e.g. "services".
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'kit-features';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitLifecycleBlock".
+ */
+export interface KitLifecycleBlock {
+  heading: string;
+  muted?: string | null;
+  tabs?:
+    | {
+        /**
+         * A verb and an object, 2 or 3 words.
+         */
+        label: string;
+        stage: 'land-and-planning' | 'design' | 'construction' | 'sales' | 'handover' | 'operations' | 'cross-cutting';
+        body: string;
+        /**
+         * The modules involved, comma separated.
+         */
+        modules?: string | null;
+        link?: {
+          type?: ('internal' | 'external') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: number | Service;
+              } | null)
+            | ({
+                relationTo: 'platforms';
+                value: number | Platform;
+              } | null)
+            | ({
+                relationTo: 'odoo-services';
+                value: number | OdooService;
+              } | null)
+            | ({
+                relationTo: 'real-estate-modules';
+                value: number | RealEstateModule;
+              } | null)
+            | ({
+                relationTo: 'industries';
+                value: number | Industry;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: number | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'articles';
+                value: number | Article;
+              } | null);
+          url?: string | null;
+          /**
+           * Optional for internal pages: defaults to the page title.
+           */
+          label?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Hide this block on the live site without deleting it.
+   */
+  hidden?: boolean | null;
+  /**
+   * Optional in-page anchor id, e.g. "services".
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'kit-lifecycle';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitStepsBlock".
+ */
+export interface KitStepsBlock {
+  heading: string;
+  muted?: string | null;
+  steps?:
+    | {
+        title: string;
+        body?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The checklist beside the text: its title.
+   */
+  panelTitle?: string | null;
+  panelItems?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional diagram beside the steps (used when there is no checklist).
+   */
+  diagram?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Hide this block on the live site without deleting it.
+   */
+  hidden?: boolean | null;
+  /**
+   * Optional in-page anchor id, e.g. "services".
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'kit-steps';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitListBlock".
+ */
+export interface KitListBlock {
+  heading: string;
+  muted?: string | null;
+  source: 'industries' | 'services' | 'odoo-services';
+  limit?: number | null;
+  link?: {
+    type?: ('internal' | 'external') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: number | Service;
+        } | null)
+      | ({
+          relationTo: 'platforms';
+          value: number | Platform;
+        } | null)
+      | ({
+          relationTo: 'odoo-services';
+          value: number | OdooService;
+        } | null)
+      | ({
+          relationTo: 'real-estate-modules';
+          value: number | RealEstateModule;
+        } | null)
+      | ({
+          relationTo: 'industries';
+          value: number | Industry;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: number | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'articles';
+          value: number | Article;
+        } | null);
+    url?: string | null;
+    /**
+     * Optional for internal pages: defaults to the page title.
+     */
+    label?: string | null;
+  };
+  /**
+   * Change the ground with the climbing accent line as the section arrives.
+   */
+  transition?: boolean | null;
+  /**
+   * Hide this block on the live site without deleting it.
+   */
+  hidden?: boolean | null;
+  /**
+   * Optional in-page anchor id, e.g. "services".
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'kit-list';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitSplitBlock".
+ */
+export interface KitSplitBlock {
+  heading: string;
+  paragraph?: string | null;
+  facts?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  link?: {
+    type?: ('internal' | 'external') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: number | Service;
+        } | null)
+      | ({
+          relationTo: 'platforms';
+          value: number | Platform;
+        } | null)
+      | ({
+          relationTo: 'odoo-services';
+          value: number | OdooService;
+        } | null)
+      | ({
+          relationTo: 'real-estate-modules';
+          value: number | RealEstateModule;
+        } | null)
+      | ({
+          relationTo: 'industries';
+          value: number | Industry;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: number | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'articles';
+          value: number | Article;
+        } | null);
+    url?: string | null;
+    /**
+     * Optional for internal pages: defaults to the page title.
+     */
+    label?: string | null;
+  };
+  diagram:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Hide this block on the live site without deleting it.
+   */
+  hidden?: boolean | null;
+  /**
+   * Optional in-page anchor id, e.g. "services".
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'kit-split';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitFaqBlock".
+ */
+export interface KitFaqBlock {
+  heading: string;
+  muted?: string | null;
+  link?: {
+    type?: ('internal' | 'external') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: number | Service;
+        } | null)
+      | ({
+          relationTo: 'platforms';
+          value: number | Platform;
+        } | null)
+      | ({
+          relationTo: 'odoo-services';
+          value: number | OdooService;
+        } | null)
+      | ({
+          relationTo: 'real-estate-modules';
+          value: number | RealEstateModule;
+        } | null)
+      | ({
+          relationTo: 'industries';
+          value: number | Industry;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: number | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'articles';
+          value: number | Article;
+        } | null);
+    url?: string | null;
+    /**
+     * Optional for internal pages: defaults to the page title.
+     */
+    label?: string | null;
+  };
+  items?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The checklist beside the text: its title.
+   */
+  panelTitle?: string | null;
+  panelItems?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Hide this block on the live site without deleting it.
+   */
+  hidden?: boolean | null;
+  /**
+   * Optional in-page anchor id, e.g. "services".
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'kit-faq';
+}
+/**
  * Real people only, with their permission. Must be verified before publishing.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2744,6 +3610,15 @@ export interface PagesSelect<T extends boolean = true> {
         'logo-strip'?: T | LogoStripBlockSelect<T>;
         'module-explorer'?: T | ModuleExplorerBlockSelect<T>;
         comparison?: T | ComparisonBlockSelect<T>;
+        'kit-hero'?: T | KitHeroBlockSelect<T>;
+        'kit-statement'?: T | KitStatementBlockSelect<T>;
+        'kit-app'?: T | KitAppBlockSelect<T>;
+        'kit-features'?: T | KitFeaturesBlockSelect<T>;
+        'kit-lifecycle'?: T | KitLifecycleBlockSelect<T>;
+        'kit-steps'?: T | KitStepsBlockSelect<T>;
+        'kit-list'?: T | KitListBlockSelect<T>;
+        'kit-split'?: T | KitSplitBlockSelect<T>;
+        'kit-faq'?: T | KitFaqBlockSelect<T>;
       };
   seo?:
     | T
@@ -3173,6 +4048,358 @@ export interface ComparisonBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitHeroBlock_select".
+ */
+export interface KitHeroBlockSelect<T extends boolean = true> {
+  heading?: T;
+  lead?: T;
+  primaryCta?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  secondaryCta?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  proof?: T;
+  window?:
+    | T
+    | {
+        app?: T;
+        view?: T;
+        action?: T;
+        sidebar?:
+          | T
+          | {
+              label?: T;
+              count?: T;
+              active?: T;
+              id?: T;
+            };
+        tabs?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        rows?:
+          | T
+          | {
+              who?: T;
+              sub?: T;
+              value?: T;
+              status?: T;
+              state?: T;
+              id?: T;
+            };
+      };
+  card?:
+    | T
+    | {
+        title?: T;
+        status?: T;
+        lines?:
+          | T
+          | {
+              text?: T;
+              strong?: T;
+              id?: T;
+            };
+      };
+  hidden?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitStatementBlock_select".
+ */
+export interface KitStatementBlockSelect<T extends boolean = true> {
+  label?: T;
+  text?: T;
+  strong?: T;
+  hidden?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitAppBlock_select".
+ */
+export interface KitAppBlockSelect<T extends boolean = true> {
+  heading?: T;
+  paragraph?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  list?:
+    | T
+    | {
+        app?: T;
+        view?: T;
+        action?: T;
+        sidebar?:
+          | T
+          | {
+              label?: T;
+              count?: T;
+              active?: T;
+              id?: T;
+            };
+        tabs?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        rows?:
+          | T
+          | {
+              who?: T;
+              sub?: T;
+              value?: T;
+              status?: T;
+              state?: T;
+              id?: T;
+            };
+      };
+  open?:
+    | T
+    | {
+        title?: T;
+        meta?: T;
+        fields?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        stepsTitle?: T;
+        steps?:
+          | T
+          | {
+              label?: T;
+              meta?: T;
+              state?: T;
+              id?: T;
+            };
+      };
+  hidden?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitFeaturesBlock_select".
+ */
+export interface KitFeaturesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  muted?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  cards?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        visual?: T;
+        items?:
+          | T
+          | {
+              label?: T;
+              meta?: T;
+              id?: T;
+            };
+        diagram?: T;
+        id?: T;
+      };
+  hidden?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitLifecycleBlock_select".
+ */
+export interface KitLifecycleBlockSelect<T extends boolean = true> {
+  heading?: T;
+  muted?: T;
+  tabs?:
+    | T
+    | {
+        label?: T;
+        stage?: T;
+        body?: T;
+        modules?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  hidden?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitStepsBlock_select".
+ */
+export interface KitStepsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  muted?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  panelTitle?: T;
+  panelItems?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  diagram?: T;
+  hidden?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitListBlock_select".
+ */
+export interface KitListBlockSelect<T extends boolean = true> {
+  heading?: T;
+  muted?: T;
+  source?: T;
+  limit?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  transition?: T;
+  hidden?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitSplitBlock_select".
+ */
+export interface KitSplitBlockSelect<T extends boolean = true> {
+  heading?: T;
+  paragraph?: T;
+  facts?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  diagram?: T;
+  hidden?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KitFaqBlock_select".
+ */
+export interface KitFaqBlockSelect<T extends boolean = true> {
+  heading?: T;
+  muted?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  panelTitle?: T;
+  panelItems?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  hidden?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services_select".
  */
 export interface ServicesSelect<T extends boolean = true> {
@@ -3236,6 +4463,15 @@ export interface ServicesSelect<T extends boolean = true> {
         'logo-strip'?: T | LogoStripBlockSelect<T>;
         'module-explorer'?: T | ModuleExplorerBlockSelect<T>;
         comparison?: T | ComparisonBlockSelect<T>;
+        'kit-hero'?: T | KitHeroBlockSelect<T>;
+        'kit-statement'?: T | KitStatementBlockSelect<T>;
+        'kit-app'?: T | KitAppBlockSelect<T>;
+        'kit-features'?: T | KitFeaturesBlockSelect<T>;
+        'kit-lifecycle'?: T | KitLifecycleBlockSelect<T>;
+        'kit-steps'?: T | KitStepsBlockSelect<T>;
+        'kit-list'?: T | KitListBlockSelect<T>;
+        'kit-split'?: T | KitSplitBlockSelect<T>;
+        'kit-faq'?: T | KitFaqBlockSelect<T>;
       };
   platforms?: T;
   industries?: T;
@@ -3331,6 +4567,15 @@ export interface PlatformsSelect<T extends boolean = true> {
         'logo-strip'?: T | LogoStripBlockSelect<T>;
         'module-explorer'?: T | ModuleExplorerBlockSelect<T>;
         comparison?: T | ComparisonBlockSelect<T>;
+        'kit-hero'?: T | KitHeroBlockSelect<T>;
+        'kit-statement'?: T | KitStatementBlockSelect<T>;
+        'kit-app'?: T | KitAppBlockSelect<T>;
+        'kit-features'?: T | KitFeaturesBlockSelect<T>;
+        'kit-lifecycle'?: T | KitLifecycleBlockSelect<T>;
+        'kit-steps'?: T | KitStepsBlockSelect<T>;
+        'kit-list'?: T | KitListBlockSelect<T>;
+        'kit-split'?: T | KitSplitBlockSelect<T>;
+        'kit-faq'?: T | KitFaqBlockSelect<T>;
       };
   services?: T;
   industries?: T;
@@ -3424,6 +4669,15 @@ export interface OdooServicesSelect<T extends boolean = true> {
         'logo-strip'?: T | LogoStripBlockSelect<T>;
         'module-explorer'?: T | ModuleExplorerBlockSelect<T>;
         comparison?: T | ComparisonBlockSelect<T>;
+        'kit-hero'?: T | KitHeroBlockSelect<T>;
+        'kit-statement'?: T | KitStatementBlockSelect<T>;
+        'kit-app'?: T | KitAppBlockSelect<T>;
+        'kit-features'?: T | KitFeaturesBlockSelect<T>;
+        'kit-lifecycle'?: T | KitLifecycleBlockSelect<T>;
+        'kit-steps'?: T | KitStepsBlockSelect<T>;
+        'kit-list'?: T | KitListBlockSelect<T>;
+        'kit-split'?: T | KitSplitBlockSelect<T>;
+        'kit-faq'?: T | KitFaqBlockSelect<T>;
       };
   industries?: T;
   caseStudies?: T;
@@ -3527,6 +4781,15 @@ export interface RealEstateModulesSelect<T extends boolean = true> {
         'logo-strip'?: T | LogoStripBlockSelect<T>;
         'module-explorer'?: T | ModuleExplorerBlockSelect<T>;
         comparison?: T | ComparisonBlockSelect<T>;
+        'kit-hero'?: T | KitHeroBlockSelect<T>;
+        'kit-statement'?: T | KitStatementBlockSelect<T>;
+        'kit-app'?: T | KitAppBlockSelect<T>;
+        'kit-features'?: T | KitFeaturesBlockSelect<T>;
+        'kit-lifecycle'?: T | KitLifecycleBlockSelect<T>;
+        'kit-steps'?: T | KitStepsBlockSelect<T>;
+        'kit-list'?: T | KitListBlockSelect<T>;
+        'kit-split'?: T | KitSplitBlockSelect<T>;
+        'kit-faq'?: T | KitFaqBlockSelect<T>;
       };
   dependsOn?: T;
   relatedModules?: T;
@@ -3618,6 +4881,15 @@ export interface IndustriesSelect<T extends boolean = true> {
         'logo-strip'?: T | LogoStripBlockSelect<T>;
         'module-explorer'?: T | ModuleExplorerBlockSelect<T>;
         comparison?: T | ComparisonBlockSelect<T>;
+        'kit-hero'?: T | KitHeroBlockSelect<T>;
+        'kit-statement'?: T | KitStatementBlockSelect<T>;
+        'kit-app'?: T | KitAppBlockSelect<T>;
+        'kit-features'?: T | KitFeaturesBlockSelect<T>;
+        'kit-lifecycle'?: T | KitLifecycleBlockSelect<T>;
+        'kit-steps'?: T | KitStepsBlockSelect<T>;
+        'kit-list'?: T | KitListBlockSelect<T>;
+        'kit-split'?: T | KitSplitBlockSelect<T>;
+        'kit-faq'?: T | KitFaqBlockSelect<T>;
       };
   platforms?: T;
   services?: T;

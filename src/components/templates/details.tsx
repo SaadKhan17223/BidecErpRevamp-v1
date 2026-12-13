@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 
 import { mediaOf } from '@/components/blocks/media'
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
@@ -21,7 +21,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { abs } from '@/lib/seo'
 import type { Article, CaseStudy, Industry, OdooService, Page, Platform, RealEstateModule, Service } from '@/payload-types'
 
-import { CheckList, ClosingCta, Callouts, Faqs, has, MissingNotes, PageHeader, Rich, RelatedIndex, relatedCount, richHasText, Sheets, Steps, Tags } from './parts'
+import { CheckList, Callouts, Faqs, has, MissingNotes, PageHeader, Rich, RelatedIndex, relatedCount, richHasText, Sheets, Steps, Tags } from './parts'
 
 type Ctx = { locale: Locale; preview: boolean }
 const texts = (list: Array<Record<string, unknown>> | null | undefined, key: string) => (list ?? []).map((x) => String(x[key] ?? '')).filter(Boolean)
@@ -49,7 +49,7 @@ async function crumbsFor(collection: RoutableCollection, title: string, { locale
 const Tail = async ({ layout, ctx }: { layout: Page['layout']; ctx: Ctx }) => (
   <>
     <RenderBlocks blocks={layout} locale={ctx.locale} preview={ctx.preview} />
-    <ClosingCta locale={ctx.locale} />
+    {/* the close lives in footer.closing */}
   </>
 )
 
@@ -188,7 +188,7 @@ export async function ModuleTemplate({ doc, ctx }: { doc: RealEstateModule; ctx:
             label: L.inputsOutputs,
             show: has(doc.inputs) || has(doc.outputs),
             content: (
-              <div className="grid gap-10 md:grid-cols-2">
+              <div className="[display:grid] gap-10 md:grid-cols-2">
                 <div>
                   <p className="label text-ink-muted">{L.inputs}</p>
                   <div className="mt-4"><CheckList items={texts(doc.inputs, 'input')} /></div>
@@ -206,7 +206,7 @@ export async function ModuleTemplate({ doc, ctx }: { doc: RealEstateModule; ctx:
       />
       {(prev || next) && (
         <Section tone="alt" compact>
-          <nav aria-label={t.modules} className="grid gap-px bg-rule-strong md:grid-cols-2">
+          <nav aria-label={t.modules} className="[display:grid] gap-px bg-rule-strong md:grid-cols-2">
             {[prev, next].map((m, k) =>
               m ? (
                 <Link key={m.slug} href={m.href} className={`group bg-canvas-alt p-8 ${k === 1 ? 'md:text-end' : ''}`}>
@@ -279,7 +279,7 @@ export async function CaseStudyTemplate({ doc, ctx }: { doc: CaseStudy; ctx: Ctx
       )}
       {has(doc.metrics) && (
         <Section tone="dark" compact>
-          <div className="grid gap-12 md:grid-cols-3">
+          <div className="[display:grid] gap-12 md:grid-cols-3">
             {(doc.metrics ?? []).map((m) => (
               <Statistic key={m.id ?? m.value} tone="dark" value={m.value} label={m.label} source={m.source} sourceLabel={t.source} />
             ))}
@@ -301,7 +301,7 @@ export async function CaseStudyTemplate({ doc, ctx }: { doc: CaseStudy; ctx: Ctx
           <PullQuote quote={quote.quote!} name={quote.name!} role={quote.role ?? undefined} />
         </Section>
       )}
-      <ClosingCta locale={ctx.locale} />
+      {/* the close lives in footer.closing */}
     </>
   )
 }
@@ -354,7 +354,7 @@ export async function ArticleTemplate({ doc, ctx }: { doc: Article; ctx: Ctx }) 
           </ul>
         </Section>
       )}
-      <ClosingCta locale={ctx.locale} />
+      {/* the close lives in footer.closing */}
     </>
   )
 }

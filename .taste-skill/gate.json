@@ -1,0 +1,510 @@
+{
+ "start": "2026-12-13T12:05:14.990Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-13T12:58:02.500Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 9,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-13T13:10:50.337Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-13T13:21:27.162Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://localhost:3100/",
+  "root": null,
+  "kind": "software",
+  "category": "ERP implementation and Real Estate ERP",
+  "primary": "Book a consultation",
+  "rounds": 3,
+  "start": "2026-12-13T12:05:14.990Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "ed78926961edb5a4:5a68083c",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "08b8a85e148697d6",
+ "page": "http://localhost:3100/",
+ "found": {
+  "fails": [
+   {
+    "check": "shader-lint",
+    "where": "chunks/2jw_ttvwptr52.js \"common\"",
+    "msg": "a shader uses \"common\" as a name (line 7: #include <common>): GLSL ES reserves it, so a strict GPU rejects the whole shader and the picture stays empty",
+    "fix": "rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "shader-lint"
+    ],
+    "wheres": [
+     "chunks/2jw_ttvwptr52.js \"common\""
+    ]
+   },
+   {
+    "check": "shader-lint",
+    "where": "chunks/2jw_ttvwptr52.js \"sampler3D\"",
+    "msg": "a shader uses \"sampler3D\" as a name (line 2: uniform highp sampler3D probesSH[ NUM_LIGHT_PROBE_GRIDS ];): GLSL ES reserves it, so a strict GPU rejects the whole shader and the picture stays empty",
+    "fix": "rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "shader-lint"
+    ],
+    "wheres": [
+     "chunks/2jw_ttvwptr52.js \"sampler3D\""
+    ]
+   },
+   {
+    "check": "shader-lint",
+    "where": "chunks/2jw_ttvwptr52.js \"sampler2DShadow\"",
+    "msg": "a shader uses \"sampler2DShadow\" as a name (line 11: uniform sampler2DShadow sunShadowMap[ NUM_SUN_LIGHT_SHADOWS ];): GLSL ES reserves it, so a strict GPU rejects the whole shader and the picture stays empty",
+    "fix": "rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "shader-lint"
+    ],
+    "wheres": [
+     "chunks/2jw_ttvwptr52.js \"sampler2DShadow\""
+    ]
+   },
+   {
+    "check": "copy-headline",
+    "where": "h1#hero-h \"Complex Operations. One Connected Intell\"",
+    "msg": "\"Complex Operations. One Connected Intelligence.\" does not name what is sold (erp implementation and real estate erp, erp, implementation, real, from flags); only the line under it does",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headline"
+    ],
+    "wheres": [
+     "h1#hero-h \"Complex Operations. One Connected Intell\""
+    ]
+   },
+   {
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 47 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 1440, 3 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-lines"
+    ],
+    "wheres": [
+     "section.hero h1"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "flush",
+    "where": "section#industries > div.mo-lc__stage > div.mo-lc__cover",
+    "msg": "its first line sits 17px under the top edge of section#industries, where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#odoo \"Odoo implementation and development\"",
+    "msg": "pictures, effects and mocks cover 15% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "button#real-estate-tab-0-b \"Build the project\"",
+    "msg": "the selected tab \"Build the project\" is drawn as a filled soft in #f7f7f2 (its sliding indicator), a fill none of the page's buttons use (#729b88, #66907c): it reads as one more button style",
+    "fix": "draw the selected tab as a line under its word, or in the primary button's fill",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "same-action",
+    "where": "div.wrap > div.grid > div.span-6.start-7 > a.link \"See the Real Estate ERP\"",
+    "msg": "\"See the Real Estate ERP\" is a button in one place and a text link in another: one action in two looks",
+    "fix": "show one action one way: the same button wherever it repeats, or a text link everywhere",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(1) > span.ui-win__st \"Booked\"",
+    "msg": "9 lines of text in drawn mocks read under 4.5:1 (2 colour pairs), the worst \"Booked\" in #7b827f on #f7f7f2 at 3.66:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#real-estate / section#approach",
+    "msg": "392px between these sections, +59% against the median 246px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#services / section#real-estate",
+    "msg": "uneven space at the edge of a band: 72px outside its edge, 113px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "h1#hero-h \"Complex Operations. One Connected Intell\"",
+    "msg": "a headline of 5 words on 4 lines at 62.1px: a paragraph set in display type",
+    "fix": "cut the heading to one short line (2 to 12 words) and move the rest into the text under it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "h2#real-estate-h \"Real Estate ERP for the whole developmen\"",
+    "msg": "a section heading of 17 words on 4 lines at 48px: a paragraph set in display type",
+    "fix": "cut the heading to one short line (2 to 12 words) and move the rest into the text under it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#questions \"Questions before an ERP project\"",
+    "msg": "2 sections over 90 words a screen outside the UI mocks (\"Questions before an ERP \" 160, \"ERP shaped for ten indus\" 138); 66 words a screen across the page (660 words in 10 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks an icon: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--tone > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"book a consultation\"",
+    "msg": "\"book a consultation\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hidden-content",
+    "where": "div.ui.ui-files > ul.ui-files__grid > li.ui-file:nth-of-type(4) > span.ui-file__name \"Suppliers.csv\"",
+    "msg": "with reduced motion asked for 2 lines stay hidden on screen 4, 0.7 s after it was scrolled to (visibility hidden) inside a drawn mock: \"CSV export\": the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "row-lines",
+    "where": "section#industries > div.wrap > div.grid.grid--top \"Real estate and property developmentDeve\"",
+    "msg": "a row of 2 items: its items are 501/477px tall, not one height (2px either way) (it is in a scroll scene: told as a WARN) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-panel:nth-of-type(1) > dl.app-record__fields > div:nth-of-type(5) > dd \"Sales team B\"",
+    "msg": "cut 12px at the bottom by the overflow of section#product > div.wrap > div.ui.app > div.app__pane.app__pane--open: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "ul.ui-toggles__list > li.ui-tg:nth-of-type(6) > span.ui-tg__text > span.ui-tg__label \"HR\"",
+    "msg": "cut 11px at the bottom by the overflow of section#odoo > div.wrap > div.grid.grid--top > div.frame.frame--split: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-panel > ul.ui-checks__list > li.ui-check:nth-of-type(4) > span.ui-check__label \"A phased roadmap\"",
+    "msg": "cut 14px at the bottom by the overflow of div.wrap > div.grid.grid--top > div.span-5.stack-4 > div.panel.faq-panel: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#approach \"Eight steps to go-live. Each one ends wi\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "div.grid.grid--top > ul.rows.span-6:nth-of-type(2) > li:nth-of-type(2) > a.rows__name.link \"Education\"",
+    "msg": "body text over a effect reads at 4.3:1 at its worst tenth (needs 4.5:1), on a busy ground (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#approach / section#industries",
+    "msg": "300px between these sections, +28% against the median 234px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#questions / footer#contact",
+    "msg": "uneven space at the edge of a band: 339px outside its edge, 92px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tab-wrap",
+    "where": "button#real-estate-tab-4-b \"Run the company\"",
+    "msg": "the row of 5 tabs wraps onto 3 lines and leaves \"Run the company\" alone on the last",
+    "fix": "fit the tabs on one line at this width (shorter labels, a scrolling row), or let them stack evenly",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui.ui-panel:nth-of-type(1) > dl.app-record__fields > div:nth-of-type(2) > dd \"Cash purchase\"",
+    "msg": "a line of div.ui.ui-panel:nth-of-type(1) fades out under its edge (\"Cash purchase\"): drawn at a fraction of #202522 on #f7f7f2, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui.ui-panel > ul.ui-checks__list > li.ui-check:nth-of-type(2) > span.ui-check__label \"Requirements specification\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"Requirements specifica\"): drawn at a fraction of #5f6764 on #fffeff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui.ui-panel > ul.ui-checks__list > li.ui-check:nth-of-type(2) > span.ui-check__label \"Prioritised by impact\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"Prioritised by impact\"): drawn at a fraction of #5f6764 on #fffeff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "ul.ui-toggles__list > li.ui-tg:nth-of-type(4) > span.ui-tg__text > span.ui-tg__sub \"Stock across warehouses\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"Stock across warehouse\"): drawn at a fraction of #535b51 on #fffeff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#contact \"Book a consultation\"",
+    "msg": "41% of the section is empty: 576px of empty rows between its content, 2% beside content that covers under half the container, in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 162,
+   "layout": 4
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "shader-lint",
+   "where": "chunks/2jw_ttvwptr52.js \"common\"",
+   "msg": "a shader uses \"common\" as a name (line 7: #include <common>): GLSL ES reserves it, so a strict GPU rejects the whole shader and the picture stays empty",
+   "fix": "rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "shader-lint"
+   ],
+   "wheres": [
+    "chunks/2jw_ttvwptr52.js \"common\""
+   ],
+   "reason": "three.js's own shader chunk include (#include <common>) resolved by its preprocessor before compiling; not a GLSL name"
+  },
+  {
+   "check": "shader-lint",
+   "where": "chunks/2jw_ttvwptr52.js \"sampler3D\"",
+   "msg": "a shader uses \"sampler3D\" as a name (line 2: uniform highp sampler3D probesSH[ NUM_LIGHT_PROBE_GRIDS ];): GLSL ES reserves it, so a strict GPU rejects the whole shader and the picture stays empty",
+   "fix": "rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "shader-lint"
+   ],
+   "wheres": [
+    "chunks/2jw_ttvwptr52.js \"sampler3D\""
+   ],
+   "reason": "three.js's WebGL2 (GLSL ES 3.00) shaders, where sampler3D is a type, not a reserved word"
+  },
+  {
+   "check": "shader-lint",
+   "where": "chunks/2jw_ttvwptr52.js \"sampler2DShadow\"",
+   "msg": "a shader uses \"sampler2DShadow\" as a name (line 11: uniform sampler2DShadow sunShadowMap[ NUM_SUN_LIGHT_SHADOWS ];): GLSL ES reserves it, so a strict GPU rejects the whole shader and the picture stays empty",
+   "fix": "rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "shader-lint"
+   ],
+   "wheres": [
+    "chunks/2jw_ttvwptr52.js \"sampler2DShadow\""
+   ],
+   "reason": "three.js's WebGL2 (GLSL ES 3.00) shaders, where sampler2DShadow is a type, not a reserved word"
+  },
+  {
+   "check": "copy-headline",
+   "where": "h1#hero-h \"Complex Operations. One Connected Intell\"",
+   "msg": "\"Complex Operations. One Connected Intelligence.\" does not name what is sold (erp implementation and real estate erp, erp, implementation, real, from flags); only the line under it does",
+   "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headline"
+   ],
+   "wheres": [
+    "h1#hero-h \"Complex Operations. One Connected Intell\""
+   ],
+   "reason": "the brief (the client's master prompt) fixes this hero headline word for word; the sub-line names the category: ERP implementation and Real Estate ERP"
+  },
+  {
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 47 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 1440, 3 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-lines"
+   ],
+   "wheres": [
+    "section.hero h1"
+   ],
+   "reason": "the brief's fixed headline set in the client's brand face (Manrope) takes four lines in the collage column at 1440; three at every other width"
+  }
+ ],
+ "warnCount": 27,
+ "at": "2026-12-13T13:21:27.163Z"
+}

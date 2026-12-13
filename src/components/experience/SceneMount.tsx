@@ -24,6 +24,7 @@ export function SceneMount({
   render,
   eager = false,
   dpr,
+  keepPoster = false,
 }: {
   poster: ReactNode
   className?: string
@@ -32,6 +33,8 @@ export function SceneMount({
   /** Start loading immediately (hero) instead of on approach. */
   eager?: boolean
   dpr?: [number, number]
+  /** Keep the drawn poster under the canvas (it shows if WebGL draws nothing). */
+  keepPoster?: boolean
 }) {
   const tier = useTier()
   const ref = useRef<HTMLDivElement>(null)
@@ -74,9 +77,9 @@ export function SceneMount({
   const active = tier !== 'poster' && near && (!eager || tier === 'full' || engaged)
   return (
     <div ref={ref} aria-hidden="true" className={cx('relative', className)}>
-      <div className={cx('absolute inset-0 transition-opacity duration-700', ready && 'opacity-0')}>{poster}</div>
+      <div className={cx('absolute inset-0 transition-opacity duration-700', ready && !keepPoster && 'opacity-0')}>{poster}</div>
       {active && (
-        <CanvasHost running={onScreen && pageVisible} ready={ready} onReady={() => setReady(true)} dpr={dpr ?? (tier === 'full' ? [1, 1.75] : [1, 1.25])}>
+        <CanvasHost fade={!keepPoster} clear={keepPoster ? '#1e2320' : undefined} running={onScreen && pageVisible} ready={ready} onReady={() => setReady(true)} dpr={dpr ?? (tier === 'full' ? [1, 1.75] : [1, 1.25])}>
           {render(tier)}
         </CanvasHost>
       )}

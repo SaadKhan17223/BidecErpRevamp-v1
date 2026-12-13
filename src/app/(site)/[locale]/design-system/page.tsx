@@ -75,7 +75,7 @@ export default async function DesignSystemPage({ params }: { params: Promise<{ l
       {/* Colour */}
       <Section tone="alt" compact labelledBy="ds-colour">
         <SectionHeading id="ds-colour" index="01" eyebrow="Colour" title="Light canvas, one cinematic dark, two accents." />
-        <ul className="mt-12 grid grid-cols-2 gap-px bg-rule-strong md:grid-cols-5">
+        <ul className="mt-12 [display:grid] grid-cols-2 gap-px bg-rule-strong md:grid-cols-5">
           {COLOURS.map((c) => (
             <li key={c.token} className="bg-canvas-alt">
               <div className="h-24 border-b border-rule-strong" style={{ background: c.hex }} />
@@ -110,7 +110,7 @@ export default async function DesignSystemPage({ params }: { params: Promise<{ l
       {/* Actions */}
       <Section tone="alt" compact labelledBy="ds-actions">
         <SectionHeading id="ds-actions" index="03" eyebrow="Actions" title="Rectangular buttons, drawn links." />
-        <div className="mt-12 grid gap-px bg-rule-strong md:grid-cols-2">
+        <div className="mt-12 [display:grid] gap-px bg-rule-strong md:grid-cols-2">
           <div className="flex flex-wrap items-center gap-6 bg-canvas p-8">
             <Button href="/design-system/">Book a consultation</Button>
             <Button href="/design-system/" variant="secondary">
@@ -144,7 +144,7 @@ export default async function DesignSystemPage({ params }: { params: Promise<{ l
         <div className="mt-12">
           <IndexList items={indexItems} />
         </div>
-        <div className="mt-16 grid gap-12 md:grid-cols-3">
+        <div className="mt-16 [display:grid] gap-12 md:grid-cols-3">
           <Callout index="1" title="Disconnected departments">
             Specimen: finance, sales and operations each keep their own version of the truth.
           </Callout>
@@ -159,7 +159,7 @@ export default async function DesignSystemPage({ params }: { params: Promise<{ l
 
       <Section tone="dark" compact guides labelledBy="ds-dark">
         <SectionHeading id="ds-dark" index="05" tone="dark" eyebrow="Cinematic surface" title="Dark sections are used sparingly, for emphasis." intro="Specimen statistic and quote. On the live site both require a verified source." />
-        <div className="mt-12 grid gap-12 md:grid-cols-2">
+        <div className="mt-12 [display:grid] gap-12 md:grid-cols-2">
           <Statistic tone="dark" value="00%" label="Specimen figure" source="Example only, not a real result" sourceLabel={t.source} />
           <PullQuote tone="dark" quote="Specimen quotation used to show the type treatment." name="Name Surname" role="Role, Company" />
         </div>
@@ -171,7 +171,7 @@ export default async function DesignSystemPage({ params }: { params: Promise<{ l
       {/* Disclosure */}
       <Section compact labelledBy="ds-disclosure">
         <SectionHeading id="ds-disclosure" index="06" eyebrow="Disclosure" title="Accordion and tabs." />
-        <div className="mt-12 grid gap-16 lg:grid-cols-2">
+        <div className="mt-12 [display:grid] gap-16 lg:grid-cols-2">
           <Accordion
             name="ds-faq"
             items={[
@@ -194,7 +194,7 @@ export default async function DesignSystemPage({ params }: { params: Promise<{ l
       {/* Forms */}
       <Section tone="alt" compact labelledBy="ds-forms">
         <SectionHeading id="ds-forms" index="07" eyebrow="Forms" title="Labelled fields with visible errors." />
-        <form className="mt-12 grid max-w-3xl gap-6 md:grid-cols-2" action="#" aria-label="Specimen form">
+        <form className="mt-12 [display:grid] max-w-3xl gap-6 md:grid-cols-2" action="#" aria-label="Specimen form">
           <Field id="ds-name" label="Full name" required requiredText={t.required} optionalText={t.optional}>
             <Input autoComplete="name" />
           </Field>
