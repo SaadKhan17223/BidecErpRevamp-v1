@@ -38,13 +38,13 @@ function layerTexture(l: (typeof LAYERS)[number], i: number) {
   g.font = '500 30px "IBM Plex Mono", ui-monospace, monospace'
   g.fillText(l.sub, 100, 84)
   g.fillStyle = '#202522'
-  g.font = '600 64px Manrope, system-ui, sans-serif'
-  g.fillText(l.name, 56, 170)
+  g.font = '600 88px Manrope, system-ui, sans-serif'
+  g.fillText(l.name, 56, 186)
   // a small, distinct drawing per layer
   const ox = 56
-  const oy = 230
+  const oy = 250
   const W = 900
-  const H = 340
+  const H = 320
   g.lineWidth = 6
   g.lineCap = 'round'
   if (l.kind === 'bars') {
@@ -164,7 +164,7 @@ export function DataStack({ lite = false }: { lite?: boolean }) {
     }
     const aspect = state.size.width / Math.max(1, state.size.height)
     const k = Math.max(1, 1.25 / aspect)
-    state.camera.position.set(0, 4.4 * k, 9.4 * k)
+    state.camera.position.set(0, 4.1 * k, 8.6 * k)
     state.camera.lookAt(0, -0.2, 0)
   })
 

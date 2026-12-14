@@ -5,6 +5,7 @@ import * as migration_20261213_121755_kit_blocks from './20261213_121755_kit_blo
 import * as migration_20261213_125133_kit_panels from './20261213_125133_kit_panels';
 import * as migration_20261213_125200_home_showcase from './20261213_125200_home_showcase';
 import * as migration_20261214_160000_production_content from './20261214_160000_production_content';
+import * as migration_20261214_170000_team_fix from './20261214_170000_team_fix';
 
 export const migrations = [
   {
@@ -41,5 +42,10 @@ export const migrations = [
     up: migration_20261214_160000_production_content.up,
     down: migration_20261214_160000_production_content.down,
     name: '20261214_160000_production_content',
+  },
+  {
+    up: migration_20261214_170000_team_fix.up,
+    down: migration_20261214_170000_team_fix.down,
+    name: '20261214_170000_team_fix',
   },
 ];

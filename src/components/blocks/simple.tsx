@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 import { Accordion } from '@/components/ui/Accordion'
 import { Button } from '@/components/ui/Button'
-import { Callout, PullQuote, Statistic } from '@/components/ui/Editorial'
+import { PullQuote, Statistic } from '@/components/ui/Editorial'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { IndexList } from '@/components/ui/IndexList'
 import { Reveal } from '@/components/ui/Reveal'
@@ -68,28 +68,16 @@ export function FeatureListSection({ block, ctx }: { block: BlockOf<'feature-lis
   return (
     <>
       <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={block.eyebrow ?? ''} title={block.heading} intro={block.intro} tone={dark(ctx)} />
-      {block.layout === 'annotated' ? (
-        <div className="relative mt-16">
-          <FracturedPlan className={cx('pointer-events-none absolute inset-0 hidden h-full w-full md:block', ctx.tone === 'dark' ? 'text-paper/10' : 'text-ink/10')} />
-          <ol className="relative [display:grid] gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {items.map((item, i) => (
-              <Reveal as="li" key={item.id ?? i} delay={(i % 3) * 90}>
-                <Callout index={String(i + 1)} title={item.title} tone={dark(ctx)}>
-                  {item.description}
-                </Callout>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      ) : block.layout === 'columns' ? (
-        <ul className="mt-16 [display:grid] gap-px bg-rule-strong md:grid-cols-2 lg:grid-cols-3">
+      {block.layout === 'annotated' || block.layout === 'columns' ? (
+        <ol className={cx('fcards', block.layout === 'columns' && 'fcards--plain', items.length === 4 && 'fcards--four')}>
           {items.map((item, i) => (
-            <li key={item.id ?? i} className={cx('p-8', ctx.tone === 'alt' ? 'bg-canvas-alt' : ctx.tone === 'dark' ? 'bg-cinema' : 'bg-canvas')}>
-              <h3 className="text-h4">{item.title}</h3>
-              {item.description && <p className="mt-3 text-small text-ink-muted">{item.description}</p>}
+            <li key={item.id ?? i} className="fcard" data-rise="" style={{ '--rise-i': i } as React.CSSProperties}>
+              {block.layout === 'annotated' && <span className="fcard__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
+              <h3 className="fcard__t">{item.title}</h3>
+              {item.description && <p className="fcard__d">{item.description}</p>}
             </li>
           ))}
-        </ul>
+        </ol>
       ) : (
         <div className="mt-16">
           <IndexList tone={dark(ctx)} items={items.map((item, i) => ({ id: item.id ?? String(i), title: item.title, description: item.description }))} />
@@ -97,16 +85,6 @@ export function FeatureListSection({ block, ctx }: { block: BlockOf<'feature-lis
       )}
       {block.aside && <p className={cx('mt-12 max-w-2xl text-lead', ctx.tone === 'dark' ? 'text-paper' : 'text-ink')}>{block.aside}</p>}
     </>
-  )
-}
-
-/** Decorative floor plan whose walls do not meet: the "fragmented" business. */
-function FracturedPlan({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="none" className={className} fill="none" stroke="currentColor" strokeWidth="1">
-      <path d="M20 20H380M420 20H780M830 20H1180M20 20V250M20 300V580M20 580H560M610 580H1180M1180 20V280M1180 330V580" />
-      <path d="M400 20V200M400 260V420M800 60V300M800 350V580M20 300H300M350 300H700M760 300H1180" strokeDasharray="6 8" />
-    </svg>
   )
 }
 
@@ -133,15 +111,13 @@ export function ProcessSection({ block, ctx }: { block: BlockOf<'process'>; ctx:
   return (
     <>
       <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={block.eyebrow ?? ''} title={block.heading} intro={block.intro} tone={t} />
-      <ol className="relative mt-20 [display:grid] gap-y-12 md:grid-cols-2 md:gap-x-8 lg:grid-cols-4 xl:[grid-template-columns:repeat(var(--steps),minmax(0,1fr))]" style={{ '--steps': steps.length } as React.CSSProperties}>
-        <span aria-hidden="true" className={cx('absolute inset-x-0 top-[0.4375rem] hidden h-px xl:block', t === 'light' ? 'bg-ink' : 'bg-paper')} />
+      <ol className="pcards" style={{ '--steps': steps.length } as React.CSSProperties}>
         {steps.map((step, i) => (
-          <Reveal as="li" key={step.id ?? i} delay={i * 70} className="relative ps-8 xl:ps-0 xl:pt-10">
-            <span aria-hidden="true" className={cx('absolute start-0 top-1 size-3.5 rotate-45 border xl:top-0', t === 'light' ? 'border-ink bg-canvas' : 'border-champagne bg-cinema')} />
-            <p className={cx('label', t === 'light' ? 'text-accent-ink' : 'text-accent')}>{String(i + 1).padStart(2, '0')}</p>
-            <h3 className="mt-3 text-h4">{step.title}</h3>
-            {step.description && <p className={cx('mt-2 text-small', t === 'light' ? 'text-ink-muted' : 'text-paper-muted')}>{step.description}</p>}
-          </Reveal>
+          <li key={step.id ?? i} className="pcard" data-rise="" style={{ '--rise-i': i } as React.CSSProperties}>
+            <span className="pcard__dot" aria-hidden="true">{i + 1}</span>
+            <h3 className="pcard__t">{step.title}</h3>
+            {step.description && <p className="pcard__d">{step.description}</p>}
+          </li>
         ))}
       </ol>
     </>
@@ -165,18 +141,15 @@ export function FaqSection({ block, ctx }: { block: BlockOf<'faq'>; ctx: BlockCo
 
 export function CtaSection({ block, ctx }: { block: BlockOf<'cta'>; ctx: BlockContext }) {
   return (
-    <div className="grid-page items-end gap-y-10 py-4">
-      <div className="col-span-full lg:col-span-8">
-        {block.eyebrow && <Eyebrow index={ctx.index} tone={dark(ctx)}>{block.eyebrow}</Eyebrow>}
-        <h2 id={ctx.headingId} className="mt-6 text-display">
+    <div className="cta-panel" data-rise="scale">
+      <div className="cta-panel__text">
+        <h2 id={ctx.headingId} className="cta-panel__h">
           {block.heading}
         </h2>
+        {block.body && <p className="cta-panel__p">{block.body}</p>}
       </div>
-      <div className="col-span-full lg:col-span-4">
-        {block.body && <p className={cx('text-lead', ctx.tone === 'dark' ? 'text-paper-muted' : 'text-ink-muted')}>{block.body}</p>}
-        <div className="mt-8">
-          <Actions primary={block.primaryCta} secondary={block.secondaryCta} ctx={ctx} size="lg" />
-        </div>
+      <div className="cta-panel__act">
+        <Actions primary={block.primaryCta} secondary={block.secondaryCta} ctx={{ ...ctx, tone: 'light' }} size="lg" />
       </div>
     </div>
   )

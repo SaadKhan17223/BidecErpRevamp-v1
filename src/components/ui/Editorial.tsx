@@ -50,7 +50,7 @@ export function PullQuote({ quote, name, role, tone = 'light' }: { quote: string
 }
 
 export function Tag({ children, tone = 'light' }: { children: ReactNode; tone?: 'light' | 'dark' }) {
-  return <span className={cx('label inline-flex items-center border px-2.5 py-1.5', tone === 'light' ? 'border-rule-strong text-ink-muted' : 'border-rule-dark text-paper-muted')}>{children}</span>
+  return <span className={cx('tag-pill inline-flex items-center rounded-full px-3 py-1.5 text-[13px] font-medium leading-none', tone === 'light' ? 'bg-[#e8efea] text-[#2f4a3d]' : 'bg-white/10 text-paper-muted')}>{children}</span>
 }
 
 /** Shown only to signed-in CMS users in preview: content still to be supplied. */

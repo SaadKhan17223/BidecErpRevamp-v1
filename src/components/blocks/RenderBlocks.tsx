@@ -23,7 +23,7 @@ import type { BlockContext, LayoutBlock, Tone } from './types'
 import { isKitBlock, KitBlock } from '@/components/kit/KitBlock'
 
 /** Blocks that default to the dark cinematic surface. */
-const DARK_BY_DEFAULT = new Set(['module-explorer', 'cta'])
+const DARK_BY_DEFAULT = new Set(['module-explorer'])
 
 /**
  * Renders a page-builder layout. Each block becomes one section with an
@@ -67,7 +67,7 @@ export async function RenderBlocks({ blocks, locale, preview }: { blocks: Layout
         const content = renderBlock(block, ctx, first)
         if (!content) return null
         return (
-          <Section key={ctx.headingId} id={block.anchor ?? undefined} tone={ctx.tone} guides={isHero || block.blockType === 'feature-list'} labelledBy={ctx.headingId} compact={isHero} className={isHero ? 'overflow-x-clip py-0! pt-8! pb-16! lg:pb-0!' : undefined}>
+          <Section key={ctx.headingId} id={block.anchor ?? undefined} tone={ctx.tone} guides={false} labelledBy={ctx.headingId} compact={isHero} className={isHero ? 'overflow-x-clip py-0! pt-8! pb-16! lg:pb-0!' : undefined}>
             {content}
           </Section>
         )

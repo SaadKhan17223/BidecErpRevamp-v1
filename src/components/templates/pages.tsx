@@ -110,11 +110,11 @@ export async function ContactTemplate({ doc, ctx }: { doc: Page; ctx: Ctx }) {
       <PageHeader path={pathFor('pages', 'contact-us', ctx.locale)} crumbs={[homeCrumb(ctx.locale), { label: doc.title }]} locale={ctx.locale} art={pageVisual('contact-us')} eyebrow={t.contact} title={doc.title} summary={doc.summary} />
       <Section tone="alt" labelledBy="form-title">
         <div className="grid-page gap-y-12">
-          <div className="col-span-full lg:col-span-7">
+          <div className="enq-wrap col-span-full lg:col-span-7" data-page="contact">
             <h2 id="form-title" className="sr-only">{FORM_TEXT[ctx.locale].submit}</h2>
             <EnquiryForm text={text} thankYouHref={pathFor('pages', 'thank-you', ctx.locale)} locale={ctx.locale} turnstileSiteKey={env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
           </div>
-          <aside className="col-span-full lg:col-start-9 lg:col-span-4">
+          <aside className="enq-aside col-span-full lg:col-start-9 lg:col-span-4">
             <address className="not-italic">
               <dl className="space-y-8 border-t border-ink pt-8">
                 {c?.email && (

@@ -14,25 +14,25 @@ type AsButton = Common & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'classNam
 
 const styles: Record<Tone, Record<Variant, string>> = {
   light: {
-    primary: 'bg-ink text-paper hover:bg-accent-ink',
-    secondary: 'text-ink shadow-[inset_0_0_0_1px_var(--color-rule-strong)] hover:shadow-[inset_0_0_0_1px_var(--color-ink)]',
+    primary: 'bg-[#66907c] text-[#111] hover:bg-[#5a8471]',
+    secondary: 'bg-white/60 text-ink shadow-[inset_0_0_0_1px_var(--color-rule-strong)] hover:shadow-[inset_0_0_0_1px_var(--color-ink)]',
     quiet: 'text-ink px-0! hover:text-accent-ink',
   },
   dark: {
-    primary: 'bg-paper text-ink hover:bg-champagne',
+    primary: 'bg-[#729b88] text-[#111] hover:bg-[#82ab98]',
     secondary: 'text-paper shadow-[inset_0_0_0_1px_var(--color-rule-dark)] hover:shadow-[inset_0_0_0_1px_var(--color-paper)]',
     quiet: 'text-paper px-0! hover:text-champagne',
   },
 }
 
 /**
- * Rectangular, architectural buttons. Renders a link when given `href`.
+ * Buttons in the site's shape (soft corners, sage primary, as in the header). Renders a link when given `href`.
  * The arrow nudges forward on hover and focus; nothing depends on hover.
  */
 export function Button(props: AsLink | AsButton) {
   const { variant = 'primary', tone = 'light', arrow = variant !== 'secondary', size = 'md', className, children } = props
   const classes = cx(
-    'group/btn inline-flex text-center items-center justify-center gap-3 rounded-[var(--radius-hair)] font-display font-semibold tracking-[-0.005em]',
+    'group/btn inline-flex text-center items-center justify-center gap-3 rounded-[10px] font-display font-semibold tracking-[-0.005em] active:scale-[.98]',
     'transition-[background-color,color,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-architect)]',
     'disabled:cursor-not-allowed disabled:opacity-50',
     size === 'lg' ? 'min-h-14 px-7 text-base' : 'min-h-12 px-5 text-[0.9375rem]',

@@ -1,4 +1,5 @@
 import Link from '@/components/ui/Link'
+import { caseVisual } from '@/components/visuals'
 
 import { ArrowLink } from '@/components/ui/ArrowLink'
 import { PlaceholderNotice, Tag } from '@/components/ui/Editorial'
@@ -154,35 +155,40 @@ export async function CaseStudySection({ block, ctx }: { block: BlockOf<'case-st
     <>
       <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={block.eyebrow ?? ''} title={block.heading} intro={block.intro} tone={t} />
       {!items.length && <Empty ctx={ctx} what="verified case studies" />}
-      <ol className="mt-16 [display:grid] gap-px bg-rule-strong md:grid-cols-2 xl:grid-cols-3">
+      <ol className="ccards">
         {items.map((cs, i) => {
           const d = cs.extra as { metrics?: Array<{ value: string; label: string }>; platforms?: unknown[]; industry?: unknown; verification?: { status?: string } }
           const platforms = (d.platforms ?? []).flatMap((p) => (p && typeof p === 'object' && 'title' in p ? [String((p as { title: string }).title)] : []))
           const industry = d.industry && typeof d.industry === 'object' && 'title' in d.industry ? String((d.industry as { title: string }).title) : null
           const metric = d.metrics?.[0]
+          const visual = caseVisual(cs.slug)
           return (
-            <li key={cs.id} className={cx(t === 'light' ? 'bg-canvas' : 'bg-cinema', ctx.tone === 'alt' && 'bg-canvas-alt')}>
-              <Link href={cs.href} className="group flex h-full flex-col p-8">
-                <div className="flex items-center justify-between gap-4">
-                  <p className="label text-ink-muted">{ui(ctx.locale).sheet} {String(i + 1).padStart(2, '0')}</p>
-                  {ctx.preview && d.verification?.status !== 'verified' && <span className="label text-[#9b3b2f]">{ui(ctx.locale).unverifiedDraft}</span>}
-                </div>
-                <p className="mt-8 font-display text-small font-semibold text-accent-ink">{cs.meta}</p>
-                <h3 className="mt-2 text-h3">{cs.title}</h3>
-                {metric && (
-                  <p className="mt-8 border-t border-ink pt-4">
-                    <span className="font-display text-h1 font-semibold tabular-nums">{metric.value}</span>
-                    <span className="mt-1 block text-small text-ink-muted">{metric.label}</span>
-                  </p>
+            <li key={cs.id} className="ccard" data-rise="" style={{ '--rise-i': i } as React.CSSProperties}>
+              <Link href={cs.href} className="ccard__link">
+                {visual && (
+                  <div className="ccard__art vz" aria-hidden="true" data-rise="">
+                    {visual}
+                  </div>
                 )}
-                {!metric && cs.summary && <p className="mt-6 text-small text-ink-muted">{cs.summary}</p>}
-                <div className="mt-auto flex flex-wrap gap-2 pt-8">
-                  {industry && <Tag tone={t}>{industry}</Tag>}
-                  {platforms.map((p) => (
-                    <Tag key={p} tone={t}>
-                      {p}
-                    </Tag>
-                  ))}
+                <div className="ccard__body">
+                  {ctx.preview && d.verification?.status !== 'verified' && <span className="label text-[#9b3b2f]">{ui(ctx.locale).unverifiedDraft}</span>}
+                  <p className="ccard__meta">{cs.meta}</p>
+                  <h3 className="ccard__t">{cs.title}</h3>
+                  {metric ? (
+                    <p className="ccard__metric">
+                      <b>{metric.value}</b> {metric.label}
+                    </p>
+                  ) : (
+                    cs.summary && <p className="ccard__d">{cs.summary}</p>
+                  )}
+                  <div className="ccard__tags">
+                    {industry && <Tag tone="light">{industry}</Tag>}
+                    {platforms.map((p) => (
+                      <Tag key={p} tone="light">
+                        {p}
+                      </Tag>
+                    ))}
+                  </div>
                 </div>
               </Link>
             </li>

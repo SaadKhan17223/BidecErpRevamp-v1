@@ -14,6 +14,9 @@ import type { Article, CaseStudy, Category, Industry, OdooService, Page, Platfor
 type Params = { params: Promise<{ locale: string; slug: string[] }> }
 type AnyDoc = { title: string; slug?: string | null; summary?: string | null; excerpt?: string | null; seo?: { title?: string | null; description?: string | null; canonical?: string | null; noIndex?: boolean | null } | null; template?: string | null }
 
+/** Unknown slugs render on request (and show the site's 404); the locale layout's `false` would skip it. */
+export const dynamicParams = true
+
 /** Pre-render every published document; anything published later renders on first request and is cached. */
 export async function generateStaticParams() {
   const out: Array<{ locale: string; slug: string[] }> = []

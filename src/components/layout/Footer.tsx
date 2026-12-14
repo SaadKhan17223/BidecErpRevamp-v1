@@ -37,7 +37,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             {close?.body && <p>{close.body}</p>}
           </div>
           {action && (
-            <a className="btn btn--primary btn--xl btn--wide" href={action.href}>
+            <a className="btn btn--primary closing__btn" href={action.href}>
               {action.label}
               <Arrow />
             </a>
@@ -62,7 +62,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               <nav className={i === 0 ? 'span-2 start-7 footer__col' : 'span-2 footer__col'} key={col.heading} aria-label={col.heading}>
                 <h3>{col.heading}</h3>
                 <ul>
-                  {col.links.slice(0, 6).map((l) => (
+                  {col.links.slice(0, 8).map((l) => (
                     <li key={l.href}>
                       <a href={l.href}>{l.label}</a>
                     </li>

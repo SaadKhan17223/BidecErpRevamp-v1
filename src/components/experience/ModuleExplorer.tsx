@@ -1,6 +1,5 @@
 'use client'
 
-import dynamic from 'next/dynamic'
 import Link from '@/components/ui/Link'
 import { LazyMotion, m as Motion, useReducedMotion } from 'motion/react'
 
@@ -11,18 +10,15 @@ import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { ArrowIcon } from '@/components/ui/icons'
 import { cx } from '@/lib/cx'
 
-import { LifecyclePoster } from './posters'
-import { SceneMount } from './SceneMount'
-import type { Stage } from './stages'
+import { MODULE_VISUALS } from '@/components/visuals/ModuleVisuals'
 
-const Lifecycle = dynamic(() => import('./scenes/Lifecycle'), { ssr: false })
+import type { Stage } from './stages'
 
 export type ExplorerModule = { id: string; title: string; summary: string; href: string; stage: Stage }
 
 /**
  * Real Estate ERP module explorer. A vertical WAI-ARIA tablist selects a
- * module; the 3D development site moves to the module's lifecycle stage and
- * the panel shows what the module covers. Every module's panel is in the HTML.
+ * module; its own product view and a panel of what it covers are shown. Every module's panel is in the HTML.
  */
 export function ModuleExplorer({ modules, labels }: { modules: ExplorerModule[]; labels: { modules: string; open: string; stage: string; stages: Record<string, string> } }) {
   // Open on the first construction-stage module: the most complete view of the site.
@@ -78,7 +74,12 @@ export function ModuleExplorer({ modules, labels }: { modules: ExplorerModule[];
       </div>
 
       <div className="col-span-full lg:col-span-8">
-        <SceneMount className="aspect-[4/3] w-full lg:aspect-[16/10]" poster={<LifecyclePoster className="size-full" />} render={(t) => <Lifecycle tier={t} stage={current.stage} />} />
+        <div className="mx-frame vz is-in" aria-hidden="true">
+          {(() => {
+            const V = MODULE_VISUALS[current.href.split('/').filter(Boolean).pop() ?? '']
+            return V ? <V key={current.id} /> : null
+          })()}
+        </div>
         <div className="relative mt-8 min-h-48">
           {modules.map((m, i) => (
             <div key={m.id} role="tabpanel" id={`${base}-panel-${i}`} aria-labelledby={`${base}-tab-${i}`} hidden={i !== active} tabIndex={0}>

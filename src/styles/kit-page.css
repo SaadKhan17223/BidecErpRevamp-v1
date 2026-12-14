@@ -162,10 +162,7 @@
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 /* footer on a phone: the close and the links as two screens (.g2m); the links screen keeps to one */
-@media (max-width: 639px) {
-  footer.closing .footer__lede:not(:has(a)) { display: none; }
-  footer.closing .footer__col li:nth-child(n+5) { display: none; }
-}
+
 @media (max-width: 639px) {
   /* the approach takes its two phone screens: more air between the steps, a taller sign-off panel */
   #approach .steps-list > li { padding-block: 16px; }

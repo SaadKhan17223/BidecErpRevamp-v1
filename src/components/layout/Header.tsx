@@ -1,6 +1,7 @@
 import { localePrefix, type Locale } from '@/i18n/config'
 import { ui } from '@/i18n/ui'
 import { getGlobal, isPreview, resolveLink } from '@/lib/cms'
+import { pageVisual } from '@/components/visuals'
 
 const Chev = () => (
   <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
@@ -65,8 +66,8 @@ export async function Header({ locale }: { locale: Locale }) {
                       </div>
                     ))}
                     <a className="menu-card span-3 start-10" href={item.href}>
-                      <div className="panel menu-card__panel" aria-hidden="true">
-                        <span className="menu-card__word">{item.label}</span>
+                      <div className="menu-card__art vz is-in" aria-hidden="true">
+                        {pageVisual(item.href.split('/').filter((x) => x && x !== 'ar').pop())}
                       </div>
                       <span className="t-card">{item.label}</span>
                       {item.description && <span className="t-small muted">{item.description}</span>}

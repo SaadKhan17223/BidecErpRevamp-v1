@@ -16,8 +16,8 @@ function BeforeAfter({ label, before, after, logo, metric, metricLabel }: { labe
       </T>
       {before.map((b, i) => (
         <g key={b} transform={`translate(${50 + (i % 2) * 120} ${84 + Math.floor(i / 2) * 70}) rotate(${(i % 3) * 3 - 3})`}>
-          <rect width="108" height="50" rx="10" fill="#fff" stroke="rgba(32,37,34,.12)" strokeDasharray="4 4" />
-          <T x={54} y={30} anchor="middle" size={10} fill={MUTED}>
+          <rect width="108" height="50" rx="10" fill="#f3f1ea" stroke="rgba(32,37,34,.28)" strokeDasharray="4 4" />
+          <T x={54} y={30} anchor="middle" size={11} fill="#3b4440" weight={600}>
             {b}
           </T>
         </g>
