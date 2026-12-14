@@ -4,7 +4,7 @@ import Link from '@/components/ui/Link'
 import { mediaOf } from '@/components/blocks/media'
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
 import { RichText } from '@/components/blocks/RichText'
-import { LifecycleScene } from '@/components/experience/LifecycleScene'
+import { LifecycleVisual } from '@/components/visuals/LifecycleVisual'
 import { STAGES, type Stage } from '@/components/experience/stages'
 import { serviceVisual } from '@/components/visuals/ServiceVisuals'
 import type { Crumb } from '@/components/ui/Breadcrumbs'
@@ -178,7 +178,7 @@ export async function ModuleTemplate({ doc, ctx }: { doc: RealEstateModule; ctx:
         title={doc.title}
         summary={doc.summary}
         meta={has(doc.userRoles) && <Tags tone="dark" items={texts(doc.userRoles, 'role')} />}
-        aside={<LifecycleScene stage={stage} className="aspect-[4/3] w-full" />}
+        aside={<LifecycleVisual stage={stage} className="lv--card aspect-[4/3] w-full" />}
       />
       <Sheets
         sections={[

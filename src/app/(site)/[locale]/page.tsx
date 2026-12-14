@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { OpeningFilm } from '@/components/experience/OpeningFilm'
+import { PlatformBand } from '@/components/experience/PlatformBand'
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
 import { PlaceholderNotice } from '@/components/ui/Editorial'
 import { isLocale } from '@/i18n/config'
@@ -43,7 +44,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <PlaceholderNotice heading={ui(locale).missingContent} notes={notes} />
         </div>
       )}
-      <RenderBlocks blocks={page.layout} locale={locale} preview={preview} />
+      <RenderBlocks blocks={(page.layout ?? []).slice(0, 1)} locale={locale} preview={preview} />
+      {locale === 'en' && <PlatformBand />}
+      <RenderBlocks blocks={(page.layout ?? []).slice(1)} locale={locale} preview={preview} />
     </>
   )
 }

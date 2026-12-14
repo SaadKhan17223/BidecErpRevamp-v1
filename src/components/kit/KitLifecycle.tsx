@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import { LifecycleScene } from '@/components/experience/LifecycleScene'
 import { STAGES, type Stage } from '@/components/experience/stages'
+import { LifecycleVisual } from '@/components/visuals/LifecycleVisual'
 
 /**
- * The page's one 3D effect: the development-site model inside the lifecycle
- * frame. It follows the section's tabs (system.js switches aria-selected on a
+ * The development site inside the lifecycle
+ * frame (an animated isometric drawing). It follows the section's tabs (system.js switches aria-selected on a
  * click or an arrow key): each stage builds the site up to that point and the
  * camera settles on it. Poster first; a still under reduced motion, on phones
  * and without WebGL (SceneMount).
@@ -30,7 +30,7 @@ export function KitLifecycle({ first }: { first: string }) {
 
   return (
     <div ref={ref} className="life__stage">
-      <LifecycleScene stage={stage} className="life__canvas" keepPoster posterSrc="/posters/lifecycle-construction.webp" />
+      <LifecycleVisual stage={stage} className="life__canvas" />
     </div>
   )
 }
