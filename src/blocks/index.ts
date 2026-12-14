@@ -44,6 +44,8 @@ const block = (slug: string, label: string, fields: Field[]): Block => ({
   fields: [...fields, ...common],
 })
 
+const verifiedField: Field = { name: 'verified', type: 'checkbox', defaultValue: false, admin: { description: 'Only figures a Publisher has verified are shown on the live site.' }, access: { create: allowField('verifyClaims'), update: allowField('verifyClaims') } }
+
 const cta = (name = 'cta', label = 'Call to action'): Field => ({ name, label, type: 'group', fields: linkFields() })
 
 export const HeroBlock = block('hero', 'Hero', [
@@ -270,6 +272,12 @@ export const KitHeroBlock = kitBlock('kit-hero', 'Showcase hero', [
   cta('primaryCta', 'Primary action'),
   cta('secondaryCta', 'Secondary action'),
   { name: 'proof', type: 'text', localized: true, admin: { description: 'One small grey fact line under the buttons.' } },
+  { name: 'facts', type: 'array', localized: true, maxRows: 4, admin: { description: 'Figures along the bottom of the hero. Each needs a source and a Publisher’s verification.' }, fields: [
+    { name: 'value', type: 'text', required: true, admin: { description: 'e.g. 73+ or 98%' } },
+    { name: 'label', type: 'text', required: true },
+    { name: 'source', type: 'text', required: true },
+    verifiedField,
+  ] },
   windowFields('window', 'Product window'),
   { name: 'card', label: 'Result card', type: 'group', fields: [
     { name: 'title', type: 'text', localized: true },
@@ -386,7 +394,6 @@ export const KitFaqBlock = kitBlock('kit-faq', 'Questions (all answers open)', [
   { name: 'panelItems', type: 'array', localized: true, maxRows: 6, fields: [{ name: 'label', type: 'text', required: true }] },
 ])
 
-const verifiedField: Field = { name: 'verified', type: 'checkbox', defaultValue: false, admin: { description: 'Only figures a Publisher has verified are shown on the live site.' }, access: { create: allowField('verifyClaims'), update: allowField('verifyClaims') } }
 
 export const ImpactStatsBlock = block('impact-stats', 'Track record (figure cards)', [
   { name: 'heading', type: 'text', localized: true, required: true },

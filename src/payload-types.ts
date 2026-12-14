@@ -2541,6 +2541,24 @@ export interface KitHeroBlock {
    * One small grey fact line under the buttons.
    */
   proof?: string | null;
+  /**
+   * Figures along the bottom of the hero. Each needs a source and a Publisher’s verification.
+   */
+  facts?:
+    | {
+        /**
+         * e.g. 73+ or 98%
+         */
+        value: string;
+        label: string;
+        source: string;
+        /**
+         * Only figures a Publisher has verified are shown on the live site.
+         */
+        verified?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   window?: {
     /**
      * Breadcrumb, e.g. "Real Estate ERP".
@@ -4294,6 +4312,15 @@ export interface KitHeroBlockSelect<T extends boolean = true> {
         label?: T;
       };
   proof?: T;
+  facts?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        source?: T;
+        verified?: T;
+        id?: T;
+      };
   window?:
     | T
     | {

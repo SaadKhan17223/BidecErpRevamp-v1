@@ -104,6 +104,36 @@ function layerTexture(l: (typeof LAYERS)[number], i: number) {
   return tex
 }
 
+const GLOW_VERT = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`
+const GLOW_FRAG = /* glsl */ `
+uniform vec3 uColor; uniform float uStrength; varying vec2 vUv;
+void main(){ float d = length(vUv - 0.5) * 2.0; gl_FragColor = vec4(uColor, pow(max(1.0 - d, 0.0), 2.2) * uStrength); }`
+
+/* Motes of light drifting up through the night around the stack. */
+const MOTE_VERT = /* glsl */ `
+attribute float aSeed;
+uniform float uTime, uSize, uPixelRatio, uSpan;
+varying float vSeed; varying float vLife;
+void main(){
+  vec3 p = position;
+  float life = fract(aSeed * 7.13 + uTime * (0.02 + aSeed * 0.03));
+  p.y = -uSpan * 0.5 + life * uSpan;
+  p.x += sin(uTime * 0.3 + aSeed * 20.0) * 0.25;
+  p.z += cos(uTime * 0.25 + aSeed * 13.0) * 0.25;
+  vSeed = aSeed; vLife = life;
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  gl_PointSize = uSize * uPixelRatio * (0.4 + aSeed) / -mv.z;
+  gl_Position = projectionMatrix * mv;
+}`
+const MOTE_FRAG = /* glsl */ `
+varying float vSeed; varying float vLife;
+void main(){
+  float d = length(gl_PointCoord - 0.5);
+  float a = smoothstep(0.5, 0.0, d) * sin(vLife * 3.14159) * (0.25 + vSeed * 0.6);
+  vec3 c = mix(vec3(0.62, 0.82, 0.72), vec3(0.89, 0.81, 0.62), step(0.72, vSeed));
+  gl_FragColor = vec4(c, a);
+}`
+
 export function DataStack({ lite = false }: { lite?: boolean }) {
   const group = useRef<THREE.Group>(null)
   const layers = useRef<Array<THREE.Group | null>>([])
@@ -129,6 +159,45 @@ export function DataStack({ lite = false }: { lite?: boolean }) {
     [COUNT],
   )
   const tmp = useMemo(() => new THREE.Object3D(), [])
+  const edges = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(3.2, 2, 0.06)), [])
+  const edgeMats = useRef<Array<THREE.LineBasicMaterial | null>>([])
+  const pulse = useRef<THREE.Mesh>(null)
+  const motesRef = useRef<THREE.Points>(null)
+  const floorMat = useMemo(
+    () => new THREE.ShaderMaterial({ vertexShader: GLOW_VERT, fragmentShader: GLOW_FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uColor: { value: new THREE.Color('#66907c') }, uStrength: { value: 0.75 } } }),
+    [],
+  )
+  const MOTES = lite ? 70 : 180
+  const motes = useMemo(() => {
+    const geo = new THREE.BufferGeometry()
+    const pos = new Float32Array(MOTES * 3)
+    const seed = new Float32Array(MOTES)
+    for (let k = 0; k < MOTES; k++) {
+      const r1 = Math.abs(Math.sin(k * 91.7) * 4375.85) % 1
+      const r2 = Math.abs(Math.sin(k * 17.3) * 9821.13) % 1
+      const a = r1 * Math.PI * 2
+      const rad = 1.4 + r2 * 3.4
+      pos.set([Math.cos(a) * rad, 0, Math.sin(a) * rad - 0.5], k * 3)
+      seed[k] = (r1 + r2 * 0.37) % 1
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+    geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1))
+    const mat = new THREE.ShaderMaterial({
+      vertexShader: MOTE_VERT,
+      fragmentShader: MOTE_FRAG,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uSize: { value: 26 }, uPixelRatio: { value: 1.5 }, uSpan: { value: 7 } },
+    })
+    return new THREE.Points(geo, mat)
+  }, [MOTES])
+  useEffect(() => () => {
+    edges.dispose()
+    floorMat.dispose()
+    motes.geometry.dispose()
+    ;(motes.material as THREE.Material).dispose()
+  }, [edges, floorMat, motes])
   const top = ((N - 1) * GAP) / 2
 
   useFrame((state, dt) => {
@@ -146,12 +215,22 @@ export function DataStack({ lite = false }: { lite?: boolean }) {
       const breathe = Math.sin(t * 0.8 + i * 0.9) * 0.05
       g.position.y += (base + lift + breathe - g.position.y) * Math.min(1, dt * 6)
     })
+    // a pulse of data climbs the core; each layer's outline lights as it passes
+    const span = N * GAP + 0.6
+    const py = -span / 2 + ((t * 0.32) % 1) * span
+    if (pulse.current) pulse.current.position.y = py
+    edgeMats.current.forEach((m, i) => {
+      if (!m) return
+      const d = Math.abs(py - (i * GAP - top))
+      m.opacity = (hover === i ? 0.9 : 0.28) + Math.exp(-d * 5) * 0.7
+    })
+    const mm = motesRef.current?.material as THREE.ShaderMaterial | undefined
+    if (mm) mm.uniforms.uTime!.value = t
     if (core.current) {
       const m = core.current.material as THREE.MeshStandardMaterial
       m.emissiveIntensity = 0.6 + Math.sin(t * 2) * 0.2
     }
     if (dots.current) {
-      const span = N * GAP + 0.6
       seeds.forEach((s, k) => {
         const p = (s.phase + t * s.speed * 0.25) % 1
         const a = s.angle + t * 0.4
@@ -170,10 +249,18 @@ export function DataStack({ lite = false }: { lite?: boolean }) {
 
   return (
     <>
-      <ambientLight intensity={1.15} />
-      <directionalLight position={[3, 6, 5]} intensity={1.1} />
-      <pointLight position={[0, 0, 0]} intensity={4} distance={6} color="#9fd0b8" />
+      <ambientLight intensity={0.95} />
+      <directionalLight position={[3, 6, 5]} intensity={1.0} />
+      <pointLight position={[0, 0, 0]} intensity={6} distance={7} color="#9fd0b8" />
+      <primitive ref={motesRef} object={motes} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -top - 0.75, 0]} material={floorMat}>
+        <planeGeometry args={[9, 9]} />
+      </mesh>
       <group ref={group}>
+        <mesh ref={pulse}>
+          <sphereGeometry args={[0.16, 16, 16]} />
+          <meshBasicMaterial color="#e3cf9e" toneMapped={false} />
+        </mesh>
         <mesh ref={core}>
           <cylinderGeometry args={[0.09, 0.09, N * GAP + 0.6, 24]} />
           <meshStandardMaterial color="#9fd0b8" emissive="#66907c" emissiveIntensity={0.6} transparent opacity={0.85} />
@@ -194,8 +281,21 @@ export function DataStack({ lite = false }: { lite?: boolean }) {
           >
             <mesh rotation={[-Math.PI / 2, 0, 0]}>
               <boxGeometry args={[3.2, 2, 0.06]} />
-              <meshStandardMaterial color="#ffffff" transparent opacity={hover === i ? 0.95 : 0.72} roughness={0.2} metalness={0.05} emissive="#66907c" emissiveIntensity={hover === i ? 0.12 : 0} />
+              <meshStandardMaterial color="#ffffff" transparent opacity={hover === i ? 0.97 : 0.86} roughness={0.2} metalness={0.05} emissive="#66907c" emissiveIntensity={hover === i ? 0.12 : 0} />
             </mesh>
+            <lineSegments rotation={[-Math.PI / 2, 0, 0]} geometry={edges}>
+              <lineBasicMaterial
+                ref={(m) => {
+                  edgeMats.current[i] = m
+                }}
+                color="#9fd0b8"
+                transparent
+                opacity={0.3}
+                blending={THREE.AdditiveBlending}
+                depthWrite={false}
+                toneMapped={false}
+              />
+            </lineSegments>
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.032, 0]}>
               <planeGeometry args={[3.2, 2]} />
               <meshBasicMaterial map={textures[i]} transparent toneMapped={false} />

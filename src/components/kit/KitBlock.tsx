@@ -5,6 +5,7 @@ import type { Locale } from '@/i18n/config'
 import { getCollectionList, resolveLink } from '@/lib/cms'
 
 import { HeroEcosystem } from '@/components/experience/HeroEcosystem'
+import { HeroGround } from '@/components/experience/HeroGround'
 
 import { KitLifecycle } from './KitLifecycle'
 
@@ -309,12 +310,22 @@ function Hero({ b, ctx }: { b: BlockOf<'kit-hero'>; ctx: Ctx }) {
   const secondary = link(b.secondaryCta as Cta, ctx.locale)
   const w = b.window ?? {}
   const rows = (w.rows ?? []).slice(0, 7)
+  // the heading in its sentences, each rising out of its own mask
+  const lines = (b.heading ?? '').split(/(?<=[.!?])\s+/).filter(Boolean)
+  const facts = (b.facts ?? []).filter((f) => f.verified)
   return (
-    <section className="hero hero--collage" data-enter="" aria-labelledby="hero-h" id={b.anchor || undefined}>
+    <section className="hero hero--collage hero--night" data-enter="" aria-labelledby="hero-h" id={b.anchor || undefined}>
+      <HeroGround />
       <div className="wrap">
         <div className="hero-text grid hero__grid">
           <div className="hero__text span-5">
-            <h1 id="hero-h">{b.heading}</h1>
+            <h1 id="hero-h" className="hn-title">
+              {lines.map((line, i) => (
+                <span key={i} className={i === lines.length - 1 && lines.length > 1 ? 'hn-line hn-line--lit' : 'hn-line'} style={css({ '--i': i })}>
+                  <span>{line}</span>{' '}
+                </span>
+              ))}
+            </h1>
             {b.lead && <p className="hero__lead">{b.lead}</p>}
             <div className="btn-row">
               {primary && (
@@ -378,6 +389,16 @@ function Hero({ b, ctx }: { b: BlockOf<'kit-hero'>; ctx: Ctx }) {
             )}
           </div>
         </div>
+        {facts.length > 0 && (
+          <ul className="hero-strip hn-facts">
+            {facts.map((f, i) => (
+              <li key={f.id ?? i} style={css({ '--i': i })}>
+                <b>{f.value}</b>
+                <span>{f.label}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   )
