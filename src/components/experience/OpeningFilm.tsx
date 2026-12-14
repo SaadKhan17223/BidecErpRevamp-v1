@@ -15,8 +15,13 @@ const CAPTIONS = [
   { at: 3.6, line: 'One connected intelligence.', sub: 'BidecERP' },
 ]
 
+/** Runs before first paint: skips the film when it already played in this tab session and the page was not reloaded. */
+const GATE = `try{var k='bidec-film',n=(performance.getEntriesByType('navigation')[0]||{}).type;if(sessionStorage.getItem(k)&&n!=='reload'){document.documentElement.classList.add('film-skip')}else{sessionStorage.setItem(k,'1')}}catch(e){}`
+
 /**
- * The homepage's opening film (plays on every homepage visit, ~5.6 s).
+ * The homepage's opening film (~5.6 s): once per browser session, and again
+ * whenever the page is reloaded; not when the visitor returns to the homepage
+ * from another page in the same session.
  * Disconnected departments drift apart, link to one core, line up around it
  * and start exchanging data; then the film lifts away into the homepage.
  * Skip ends it at once; Esc too. Reduced motion never plays it, and without
@@ -34,7 +39,7 @@ export function OpeningFilm() {
 
   useEffect(() => {
     const tier = detectTier()
-    if (tier === 'poster') {
+    if (tier === 'poster' || document.documentElement.classList.contains('film-skip')) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- the tier is only known in the browser
       setState('gone')
       return
@@ -87,7 +92,9 @@ export function OpeningFilm() {
   if (state === 'gone') return null
   const cap = CAPTIONS[caption]!
   return (
-    <div className={state === 'leaving' ? 'film is-leaving' : 'film'} role="dialog" aria-modal="false" aria-label="BidecERP opening film">
+    <>
+      <script dangerouslySetInnerHTML={{ __html: GATE }} />
+      <div className={state === 'leaving' ? 'film is-leaving' : 'film'} role="dialog" aria-modal="false" aria-label="BidecERP opening film">
       <div className="film__stage" aria-hidden="true">
         <EcosystemCanvas progress={progress} theme="dark" lite={lite} offsetY={0.7} distance={1.12} onReady={() => setReady(true)} />
       </div>
@@ -106,6 +113,7 @@ export function OpeningFilm() {
       <button type="button" className="film__skip" onClick={leave}>
         Skip intro
       </button>
-    </div>
+      </div>
+    </>
   )
 }

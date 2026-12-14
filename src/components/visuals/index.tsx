@@ -1,56 +1,72 @@
 import type { Stage } from '@/components/experience/stages'
 
-import { ContactVisual, DevelopersVisual, EcosystemVisual, OdooAppsVisual, PlatformVisual } from './BrandVisuals'
+import { ContactVisual, DevelopersVisual } from './BrandVisuals'
 import { INDUSTRY_VISUALS, SkylineVisual } from './IndustryVisuals'
-import { LifecycleVisual } from './LifecycleVisual'
-import { ConsultingVisual, CustomizationVisual, ImplementationVisual, IntegrationVisual, MigrationVisual, serviceVisual, SupportVisual } from './ServiceVisuals'
+import { MODULE_VISUALS } from './ModuleVisuals'
+import { OdooConsultingVisual, OdooDevelopmentVisual, OdooImplementationVisual, OdooIntegrationVisual, OdooMigrationVisual, OdooOverviewVisual, OdooSupportVisual, OdooUpgradeVisual } from './OdooVisuals'
+import { PLATFORM_VISUALS, PlatformsIndexVisual } from './PlatformVisuals'
+import { serviceVisual } from './ServiceVisuals'
+import { BridgeVisual, CASE_VISUALS, CasesIndexVisual, JourneyVisual, MasterPlanVisual, ServicesIndexVisual, StackingPlanVisual } from './StoryVisuals'
 
-/** The signature visual of each page, chosen by collection and slug. Undefined: a plain header. */
-const site = (stage: Stage) => <LifecycleVisual stage={stage} className="lv--fill" />
-
+/**
+ * The signature visual of each page, chosen by collection and slug. Every page
+ * has its own: no visual is shared between two pages. Undefined: a plain header.
+ */
 export function industryVisual(slug: string | null | undefined) {
   const s = slug ?? ''
-  if (/construction/.test(s)) return site('construction')
-  if (/real-estate|property/.test(s)) return site('sales')
+  if (/construction/.test(s)) return <BridgeVisual />
+  if (/real-estate|property/.test(s)) return <MasterPlanVisual />
   const hit = INDUSTRY_VISUALS.find(([re]) => re.test(s))
-  return hit ? hit[1]() : <SkylineVisual />
+  return hit ? hit[1]() : undefined
 }
 
+const ODOO: Array<[RegExp, () => React.JSX.Element]> = [
+  [/hire|developer/, DevelopersVisual],
+  [/application|development/, OdooDevelopmentVisual],
+  [/upgrade/, OdooUpgradeVisual],
+  [/migration/, OdooMigrationVisual],
+  [/integration/, OdooIntegrationVisual],
+  [/support|maintenance/, OdooSupportVisual],
+  [/consult/, OdooConsultingVisual],
+  [/implement/, OdooImplementationVisual],
+]
 export function odooVisual(slug: string | null | undefined) {
-  const s = slug ?? ''
-  if (/hire|developer/.test(s)) return <DevelopersVisual />
-  if (/application|development/.test(s)) return <CustomizationVisual />
-  if (/upgrade|migration/.test(s)) return <MigrationVisual />
-  if (/integration/.test(s)) return <IntegrationVisual />
-  if (/support|maintenance/.test(s)) return <SupportVisual />
-  if (/consult/.test(s)) return <ConsultingVisual />
-  if (/implement/.test(s)) return <ImplementationVisual />
-  return <OdooAppsVisual />
+  const hit = ODOO.find(([re]) => re.test(slug ?? ''))
+  return hit ? hit[1]() : undefined
 }
 
-export function platformVisual(slug: string | null | undefined, name: string) {
-  return <PlatformVisual slug={slug ?? ''} name={name} />
+export function platformVisual(slug: string | null | undefined) {
+  const V = PLATFORM_VISUALS[slug ?? '']
+  return V ? <V /> : undefined
 }
 
-export function moduleVisual(stage: Stage) {
-  return site(stage)
+export function moduleVisual(slug: string | null | undefined, stage?: Stage) {
+  void stage
+  const V = MODULE_VISUALS[slug ?? '']
+  return V ? <V /> : undefined
+}
+
+export function caseVisual(slug: string | null | undefined) {
+  const V = CASE_VISUALS[slug ?? '']
+  return V ? <V /> : undefined
 }
 
 export function pageVisual(slug: string | null | undefined) {
   switch (slug) {
     case 'services':
-      return <EcosystemVisual center="Your ERP" items={['Consulting', 'Implementation', 'Customization', 'Integration', 'Data migration', 'Training', 'Support']} />
+      return <ServicesIndexVisual />
     case 'odoo':
-      return <OdooAppsVisual />
+      return <OdooOverviewVisual />
     case 'real-estate-erp':
-      return site('construction')
+      return <StackingPlanVisual />
     case 'industries':
       return <SkylineVisual />
     case 'erp-platforms':
-      return <EcosystemVisual center="One team" items={['Odoo', 'SAP', 'Dynamics 365', 'NetSuite', 'Oracle', 'ERPNext', 'Acumatica', 'Sage X3']} />
-    case 'about-us':
+      return <PlatformsIndexVisual />
     case 'case-studies':
-      return <EcosystemVisual />
+      return <CasesIndexVisual />
+    case 'about-us':
+      return <JourneyVisual />
     case 'contact-us':
       return <ContactVisual />
     default:

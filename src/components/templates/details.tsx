@@ -5,7 +5,7 @@ import { mediaOf } from '@/components/blocks/media'
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
 import { RichText } from '@/components/blocks/RichText'
 import { STAGES, type Stage } from '@/components/experience/stages'
-import { industryVisual, moduleVisual, odooVisual, platformVisual, serviceVisual } from '@/components/visuals'
+import { caseVisual, industryVisual, moduleVisual, odooVisual, platformVisual, serviceVisual } from '@/components/visuals'
 import type { Crumb } from '@/components/ui/Breadcrumbs'
 import { PullQuote, Statistic } from '@/components/ui/Editorial'
 import { ArrowIcon } from '@/components/ui/icons'
@@ -125,7 +125,7 @@ export async function PlatformTemplate({ doc, ctx }: { doc: Platform; ctx: Ctx }
         eyebrow={`${L.erpPlatform} · ${doc.vendor}`}
         title={doc.title}
         summary={doc.summary}
-        art={platformVisual(doc.slug, doc.title)}
+        art={platformVisual(doc.slug)}
         meta={
           <div className="flex flex-wrap items-center gap-4">
             {has(doc.companySize) && <Tags items={(doc.companySize ?? []).map((s) => L.sizes[s] ?? s)} />}
@@ -177,7 +177,7 @@ export async function ModuleTemplate({ doc, ctx }: { doc: RealEstateModule; ctx:
         title={doc.title}
         summary={doc.summary}
         meta={has(doc.userRoles) && <Tags items={texts(doc.userRoles, 'role')} />}
-        art={moduleVisual(stage)}
+        art={moduleVisual(doc.slug, stage)}
       />
       <Sheets
         sections={[
@@ -272,7 +272,7 @@ export async function CaseStudyTemplate({ doc, ctx }: { doc: CaseStudy; ctx: Ctx
         title={doc.title}
         summary={doc.summary}
         meta={<Tags items={[...(industry ? [industry] : []), ...platforms, ...(doc.client?.location ? [doc.client.location] : [])]} />}
-        art={industryVisual(typeof doc.industry === 'object' && doc.industry ? doc.industry.slug : null)}
+        art={caseVisual(doc.slug)}
       />
       {cover && (
         <div className="container-page">

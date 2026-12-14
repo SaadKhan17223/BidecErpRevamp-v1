@@ -1,11 +1,10 @@
 import type { CSSProperties, ReactNode } from 'react'
 
-import { Box, Defs, Flow, Grid, iso, Plate, Tag, TopLabel, type Pt } from './iso'
+import { Defs, Tag } from './iso'
 
 /**
- * Visuals for the platform, Odoo and overview pages: the ecosystem ring as a
- * drawing, a platform's own logo on its module base, the Odoo apps switching
- * on, a development team at work and the consultation conversation.
+ * Visuals for the Odoo developers and contact pages: a development team at
+ * work and the consultation conversation.
  */
 const dl = (s: number): CSSProperties => ({ animationDelay: `${s}s` })
 
@@ -16,154 +15,6 @@ function Frame({ label, children, glow = true }: { label: string; children: Reac
       {glow && <ellipse cx="320" cy="290" rx="300" ry="160" fill="url(#vz-glow)" opacity=".35" />}
       {children}
     </svg>
-  )
-}
-
-const DEPTS = ['Finance', 'Inventory', 'HR', 'Projects', 'Sales & CRM', 'Procurement', 'Manufacturing', 'Real estate']
-
-/** The ecosystem ring, drawn: departments around one core with data running both ways. */
-export function EcosystemVisual({ items = DEPTS, center = 'ERP', label }: { items?: string[]; center?: string; label?: string }) {
-  const n = items.length
-  const cx = 320
-  const cy = 250
-  return (
-    <Frame label={label ?? `${items.join(', ')} connected to one ${center}`}>
-      <circle cx={cx} cy={cy} r="150" fill="none" stroke="rgba(102,144,124,.25)" strokeDasharray="3 6" className="vz-spin-slow" />
-      <circle cx={cx} cy={cy} r="96" fill="none" stroke="rgba(102,144,124,.18)" />
-      {items.map((d, i) => {
-        const a = (i / n) * Math.PI * 2 - Math.PI / 2
-        const x = cx + Math.cos(a) * 220
-        const y = cy + Math.sin(a) * 160
-        return <Flow key={`f${d}`} d={`M${x.toFixed(1)} ${y.toFixed(1)} L${cx} ${cy}`} delay={i * 0.3} reverse={i % 2 === 1} dur={2.4} />
-      })}
-      <circle cx={cx} cy={cy} r="58" fill="#66907c" />
-      <circle cx={cx} cy={cy} r="58" className="vz-ring" fill="none" stroke="#66907c" />
-      <text x={cx} y={cy + 7} textAnchor="middle" fontSize="20" fontWeight="600" fill="#f7f7f2" fontFamily="var(--font-display, Manrope)">
-        {center}
-      </text>
-      {items.map((d, i) => {
-        const a = (i / n) * Math.PI * 2 - Math.PI / 2
-        const x = cx + Math.cos(a) * 220
-        const y = cy + Math.sin(a) * 160
-        const w = d.length * 7.4 + 30
-        return (
-          <g key={d} className="vz-pop" style={dl(0.2 + i * 0.12)}>
-            <g className="vz-float" style={dl(i * 0.5)}>
-              <rect x={x - w / 2} y={y - 18} width={w} height="36" rx="10" fill="#fff" stroke="rgba(32,37,34,.1)" filter="url(#vz-shadow)" />
-              <circle cx={x - w / 2 + 14} cy={y} r="4" fill="#66907c" />
-              <text x={x - w / 2 + 24} y={y + 4.5} fontSize="12.5" fontWeight="600" fill="#202522" fontFamily="var(--font-text)">
-                {d}
-              </text>
-            </g>
-          </g>
-        )
-      })}
-    </Frame>
-  )
-}
-
-const LOGOS: Record<string, { file: string; w: number; h: number }> = {
-  odoo: { file: 'odoo', w: 299, h: 96 },
-  sap: { file: 'sap', w: 194, h: 96 },
-  'microsoft-dynamics-365': { file: 'dynamics', w: 72, h: 96 },
-  netsuite: { file: 'netsuite', w: 379, h: 96 },
-  'oracle-erp-cloud': { file: 'oracle', w: 723, h: 96 },
-  erpnext: { file: 'erpnext', w: 470, h: 96 },
-  acumatica: { file: 'acumatica', w: 378, h: 96 },
-  infor: { file: 'infor', w: 245, h: 96 },
-  ifs: { file: 'ifs', w: 207, h: 96 },
-  'sage-x3': { file: 'sage-x3', w: 274, h: 96 },
-}
-
-/** A platform: its own logo on a base, with the business modules it runs connecting in. */
-export function PlatformVisual({ slug, name }: { slug: string; name: string }) {
-  const O: Pt = [320, 300]
-  const logo = LOGOS[slug]
-  const mods = ['Finance', 'Sales', 'Inventory', 'Purchasing', 'HR', 'Projects']
-  const top = iso(0, 0, 40, O)
-  const lw = logo ? Math.min(200, (logo.w / logo.h) * 54) : 0
-  return (
-    <Frame label={`${name}: finance, sales, inventory, purchasing, HR and projects modules on one platform`}>
-      <Plate x={-200} y={-180} w={400} d={360} o={O} fill="#f1f5f2" stroke="rgba(102,144,124,.25)" />
-      <Grid x={-200} y={-180} w={400} d={360} step={36} o={O} color="rgba(102,144,124,.12)" />
-      {mods.map((m, i) => {
-        const a = (i / mods.length) * Math.PI * 2
-        const x = Math.cos(a) * 150 - 24
-        const y = Math.sin(a) * 150 - 20
-        const p = iso(x + 24, y + 20, 26, O)
-        return (
-          <g key={m}>
-            <Flow d={`M${p[0].toFixed(1)} ${p[1].toFixed(1)} L${top[0].toFixed(1)} ${top[1].toFixed(1)}`} delay={i * 0.35} reverse={i % 2 === 0} />
-          </g>
-        )
-      })}
-      {mods
-        .map((m, i) => ({ m, i, a: (i / mods.length) * Math.PI * 2 }))
-        .sort((p, q) => Math.cos(p.a) + Math.sin(p.a) - (Math.cos(q.a) + Math.sin(q.a)))
-        .map(({ m, i, a }) => {
-          const x = Math.cos(a) * 150 - 24
-          const y = Math.sin(a) * 150 - 20
-          return (
-            <g key={m} className="vz-pop" style={dl(0.3 + i * 0.15)}>
-              <Box x={x} y={y} z={0} w={48} d={40} h={26} tone={i % 3 === 0 ? 'sage' : 'paper'} o={O} />
-              <TopLabel x={x + 5} y={y + 26} z={26} o={O} size={9.5}>
-                {m}
-              </TopLabel>
-            </g>
-          )
-        })}
-      <Box x={-60} y={-60} z={0} w={120} d={120} h={40} tone="ink" o={O} />
-      <path d={`M${top[0].toFixed(1)} ${top[1].toFixed(1)} Q ${top[0] + 120} ${top[1] - 40} ${470} ${112}`} stroke="#66907c" strokeDasharray="3 4" fill="none" />
-      <g className="vz-float">
-        <rect x={470 - (lw + 48) / 2} y="28" width={lw + 48} height="84" rx="18" fill="#fff" stroke="rgba(32,37,34,.08)" filter="url(#vz-shadow)" />
-        {logo ? (
-          <image href={`/logos/platforms/${logo.file}.png`} x={470 - lw / 2} y="43" width={lw} height="54" preserveAspectRatio="xMidYMid meet" />
-        ) : (
-          <text x="470" y="78" textAnchor="middle" fontSize="22" fontWeight="600" fill="#202522" fontFamily="var(--font-display)">
-            {name}
-          </text>
-        )}
-      </g>
-      <Tag at={[520, 460]} tone="sage">
-        Configured to how you work
-      </Tag>
-    </Frame>
-  )
-}
-
-/** The Odoo apps a business needs, switching on one by one. */
-export function OdooAppsVisual({ highlight }: { highlight?: string }) {
-  const apps = ['Accounting', 'Sales', 'Inventory', 'Purchase', 'Manufacturing', 'Project', 'Employees', 'CRM', 'Website']
-  const colors = ['#714b67', '#f29648', '#21b799', '#5b899e', '#e46f78', '#6c7ec8', '#9b6bbf', '#e89a3c', '#3aadaa']
-  return (
-    <Frame label={`Odoo apps switching on for the business: ${apps.join(', ')}`}>
-      <g transform="translate(150 62)" filter="url(#vz-shadow)">
-        <rect width="340" height="380" rx="22" fill="#fff" stroke="rgba(32,37,34,.08)" />
-        <image href="/logos/platforms/odoo.png" x="24" y="22" width="80" height="26" preserveAspectRatio="xMinYMid meet" />
-        <text x="316" y="40" textAnchor="end" fontSize="11" fill="#5f6764" fontFamily="var(--font-mono)">
-          APPS
-        </text>
-        {apps.map((a, i) => {
-          const c = i % 3
-          const r = Math.floor(i / 3)
-          const x = 24 + c * 102
-          const y = 72 + r * 100
-          const on = a === highlight
-          return (
-            <g key={a} transform={`translate(${x} ${y})`} className="vz-pop" style={dl(0.2 + i * 0.18)}>
-              <rect width="88" height="86" rx="14" fill={on ? '#eef5f1' : '#f6f7f4'} stroke={on ? '#66907c' : 'rgba(32,37,34,.06)'} strokeWidth={on ? 2 : 1} />
-              <rect x="26" y="12" width="36" height="36" rx="10" fill={colors[i]} className={on ? 'vz-blink' : undefined} />
-              <text x="44" y="68" textAnchor="middle" fontSize="10" fontWeight="600" fill="#202522" fontFamily="var(--font-text)">
-                {a}
-              </text>
-            </g>
-          )
-        })}
-      </g>
-      <Tag at={[520, 466]} tone="sage">
-        Start with the apps you need
-      </Tag>
-    </Frame>
   )
 }
 

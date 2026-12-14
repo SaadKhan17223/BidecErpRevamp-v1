@@ -20,6 +20,7 @@ import type { Article, Page } from '@/payload-types'
 import { pageVisual } from '@/components/visuals'
 
 import { MissingNotes, PageHeader } from './parts'
+import { Team } from './Team'
 
 type Ctx = { locale: Locale; preview: boolean }
 
@@ -48,6 +49,12 @@ export async function PageTemplate({ doc, ctx }: { doc: Page; ctx: Ctx }) {
             </div>
           </div>
         </Section>
+      ) : doc.slug === 'about-us' ? (
+        <>
+          <RenderBlocks blocks={(doc.layout ?? []).slice(0, 1)} locale={ctx.locale} preview={ctx.preview} />
+          <Team locale={ctx.locale} />
+          <RenderBlocks blocks={(doc.layout ?? []).slice(1)} locale={ctx.locale} preview={ctx.preview} />
+        </>
       ) : (
         <RenderBlocks blocks={doc.layout} locale={ctx.locale} preview={ctx.preview} />
       )}

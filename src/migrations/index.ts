@@ -4,6 +4,7 @@ import * as migration_20261212_170037_vercel_blob from './20261212_170037_vercel
 import * as migration_20261213_121755_kit_blocks from './20261213_121755_kit_blocks';
 import * as migration_20261213_125133_kit_panels from './20261213_125133_kit_panels';
 import * as migration_20261213_125200_home_showcase from './20261213_125200_home_showcase';
+import * as migration_20261214_160000_production_content from './20261214_160000_production_content';
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261213_125200_home_showcase.up,
     down: migration_20261213_125200_home_showcase.down,
     name: '20261213_125200_home_showcase',
+  },
+  {
+    up: migration_20261214_160000_production_content.up,
+    down: migration_20261214_160000_production_content.down,
+    name: '20261214_160000_production_content',
   },
 ];
