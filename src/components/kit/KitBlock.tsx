@@ -634,7 +634,7 @@ async function List({ b, ctx }: { b: BlockOf<'kit-list'>; ctx: Ctx }) {
   const half = Math.ceil(items.length / 2)
   const cols = [items.slice(0, half), items.slice(half)]
   return (
-    <section className="section ground-surface" id={id} aria-labelledby={`${id}-h`} style={css({ '--hm': 2 })} {...(b.transition ? { 'data-moment': 'line-carries-colour', 'data-moment-opts': '{"from":"base"}' } : {})}>
+    <section className="section ground-surface" id={id} aria-labelledby={`${id}-h`} style={css({ '--hm': 2 })}>
       <div className="wrap">
         <div className="section-head section-head--row">
           <div>

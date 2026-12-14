@@ -130,3 +130,28 @@ html:not(.rise-on) .steps-rail__fill { transform: none; }
   color: transparent; -webkit-text-stroke: 1px rgb(102 144 124 / .35); user-select: none; }
 .surface-dark .sheet-num { -webkit-text-stroke-color: rgb(216 198 161 / .3); }
 @media (max-width: 1023px) { .sheet-num { display: none; } }
+
+/* ===== Layout fixes: sections grow with their content at every width =====
+   The kit fixed desktop sections at exactly one or two screens, so on shorter or wider
+   windows content spilled into the next section (the footer over the FAQ, the close
+   button over the footer logo). A section is now at least its screens and grows past them. */
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+  }
+  :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+/* the statement is a short band, not a screen of empty ground */
+main > section.statement { min-height: 0 !important; height: auto !important; padding-block: clamp(96px, 14vh, 160px); }
+main > section.statement > .wrap { justify-content: center; }
+/* the closing: words, then the button, then the footer, never on top of each other */
+footer.closing { min-height: 0 !important; }
+footer.closing > .wrap { display: flex !important; flex-direction: column; gap: clamp(56px, 8vh, 96px); }
+/* no section is padded out to a whole screen: its content and padding set its height,
+   so there are no empty grounds between sections at any window size */
+main > :is(section, .section):not(.hero, .section--hero) { min-height: 0 !important; height: auto !important; }
+main > :is(section, .section).g2 > :is(.wrap, .container) { grid-template-rows: auto auto !important; row-gap: var(--s-9, 72px) !important; }
+/* the product frame keeps a real height now that its section sizes to content */
+main > section > .wrap > .app.fill { flex: 0 0 auto; height: clamp(480px, 64vh, 660px); }
+@media (max-width: 1023px) { main > section > .wrap > .app.fill { height: 620px; } }
