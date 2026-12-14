@@ -22,6 +22,7 @@
 @import '../../public/assets/icons/icon.css' layer(kit);
 @import '../../public/assets/diagrams/diagram.css' layer(kit);
 @import './kit-page.css';
+@import './experience.css';
 
 /* ==========================================================================
    BidecERP design system — "Architecture of Intelligence"

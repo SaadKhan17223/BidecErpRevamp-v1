@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { OpeningFilm } from '@/components/experience/OpeningFilm'
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
 import { PlaceholderNotice } from '@/components/ui/Editorial'
 import { isLocale } from '@/i18n/config'
@@ -36,6 +37,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const notes = preview ? (page.contentPlaceholders ?? []).map((n) => n.note) : []
   return (
     <>
+      {!preview && <OpeningFilm />}
       {notes.length > 0 && (
         <div className="container-page pt-6">
           <PlaceholderNotice heading={ui(locale).missingContent} notes={notes} />

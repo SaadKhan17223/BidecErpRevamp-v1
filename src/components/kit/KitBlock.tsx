@@ -4,6 +4,8 @@ import type { BlockOf, LayoutBlock } from '@/components/blocks/types'
 import type { Locale } from '@/i18n/config'
 import { getCollectionList, resolveLink } from '@/lib/cms'
 
+import { HeroEcosystem } from '@/components/experience/HeroEcosystem'
+
 import { KitLifecycle } from './KitLifecycle'
 
 /**
@@ -328,8 +330,9 @@ function Hero({ b, ctx }: { b: BlockOf<'kit-hero'>; ctx: Ctx }) {
             </div>
             {b.proof && <p className="hero__proof">{b.proof}</p>}
           </div>
-          <div className="hero__art span-6 start-7" role="img" aria-label={`${w.app ?? ''} ${w.view ?? ''}: ${rows.map((r) => `${r.who} ${r.status}`).join(', ')}`}>
-            <div className="ly-piece ly-piece--main d-win" aria-hidden="true">
+          <div className="hero__art hero__art--eco span-6 start-7" role="img" aria-label={`The BidecERP ecosystem: ${'Finance, Inventory, HR, Projects, Sales and CRM, Procurement, Manufacturing and Real estate'} around one core. ${w.app ?? ''} ${w.view ?? ''}: ${rows.map((r) => `${r.who} ${r.status}`).join(', ')}`}>
+            <HeroEcosystem />
+            <div className="hero-panel d-win" aria-hidden="true" data-parallax="0.06">
               <div className="d-win__bar">
                 <span className="d-win__dots">
                   <i />
@@ -340,45 +343,19 @@ function Hero({ b, ctx }: { b: BlockOf<'kit-hero'>; ctx: Ctx }) {
                   {w.app} · {w.view}
                 </span>
               </div>
-              <div className="d-win__body">
-                <div className="d-side">
-                  {(w.sidebar ?? []).map((s, i) => (
-                    <span className={s.active ? 'is-on' : undefined} key={i}>
-                      <i />
-                      {s.label}
+              <div className="d-rows">
+                {rows.slice(0, 3).map((r, i) => (
+                  <div className="d-row" key={i}>
+                    <span className="d-thumb" data-tone={(i % 5) + 1}>
+                      {initials(r.who)}
                     </span>
-                  ))}
-                </div>
-                <div className="d-main">
-                  <div className="d-main__head">
-                    <b className="d-main__title">{w.view}</b>
-                    {w.action && <span className="d-btn">{w.action}</span>}
-                  </div>
-                  {(w.tabs ?? []).length > 0 && (
-                    <div className="d-tabs">
-                      {(w.tabs ?? []).map((t, i) => (
-                        <span className={i === 0 ? 'is-on' : undefined} key={i}>
-                          {t.label}
-                        </span>
-                      ))}
+                    <div>
+                      <b>{r.who}</b>
+                      <small>{r.sub}</small>
                     </div>
-                  )}
-                  <div className="d-rows">
-                    {rows.map((r, i) => (
-                      <div className="d-row" key={i}>
-                        <span className="d-thumb" data-tone={(i % 5) + 1}>
-                          {initials(r.who)}
-                        </span>
-                        <div>
-                          <b>{r.who}</b>
-                          <small>{r.sub}</small>
-                        </div>
-                        <span className="num">{r.value}</span>
-                        <span className={r.state === 'open' ? 'd-chip d-chip--low' : r.state === 'work' ? 'd-chip d-chip--work' : 'd-chip'}>{r.status}</span>
-                      </div>
-                    ))}
+                    <span className={r.state === 'open' ? 'd-chip d-chip--low' : r.state === 'work' ? 'd-chip d-chip--work' : 'd-chip'}>{r.status}</span>
                   </div>
-                </div>
+                ))}
               </div>
             </div>
             {b.card?.title && (

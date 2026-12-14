@@ -3,9 +3,9 @@ import type { ReactNode } from 'react'
 import { cx } from '@/lib/cx'
 
 /** Annotated callout: a numbered note joined to its subject by a leader line. */
-export function Callout({ index, title, children, tone = 'light' }: { index: string; title: string; children?: ReactNode; tone?: 'light' | 'dark' }) {
+export function Callout({ index, title, children, tone = 'light', card = false }: { index: string; title: string; children?: ReactNode; tone?: 'light' | 'dark'; card?: boolean }) {
   return (
-    <div className="relative ps-10">
+    <div className={cx('relative ps-10', card && 'depth-card')}>
       <span aria-hidden="true" className={cx('absolute start-0 top-1 [display:grid] size-6 place-items-center rounded-full border font-mono text-[0.6875rem]', tone === 'light' ? 'border-ink text-ink' : 'border-champagne text-champagne')}>
         {index}
       </span>

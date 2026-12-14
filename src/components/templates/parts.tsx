@@ -28,6 +28,7 @@ export function PageHeader({
   summary,
   meta,
   aside,
+  art,
   tone = 'light',
   path,
 }: {
@@ -39,8 +40,36 @@ export function PageHeader({
   summary?: string | null
   meta?: ReactNode
   aside?: ReactNode
+  /** A signature visual: switches the header to the cinematic split layout. */
+  art?: ReactNode
   tone?: Tone
 }) {
+  if (art)
+    return (
+      <section className="ph-feature" aria-labelledby="page-title">
+        {path && <JsonLd data={graph(breadcrumbLd(crumbs, path))} />}
+        <div aria-hidden="true" className="ph-feature__bg">
+          <i data-parallax="0.12" />
+          <i data-parallax="-0.08" />
+        </div>
+        <div className="container-page">
+          <Breadcrumbs label={ui(locale).breadcrumb} items={crumbs} tone={tone} />
+          <div className="ph-feature__grid">
+            <div className="ph-feature__copy">
+              {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
+              <h1 id="page-title" className="mt-6 text-h1">
+                {title}
+              </h1>
+              {summary && <p className="mt-8 max-w-2xl text-lead text-ink-muted">{summary}</p>}
+              {meta && <div className="mt-10">{meta}</div>}
+            </div>
+            <div className="ph-feature__art vz" data-rise="scale">
+              {art}
+            </div>
+          </div>
+        </div>
+      </section>
+    )
   return (
     <Section tone={tone} guides compact labelledBy="page-title">
       {path && <JsonLd data={graph(breadcrumbLd(crumbs, path))} />}
@@ -69,15 +98,20 @@ export function Sheet({ id, index, label, title, tone = 'light', children }: { i
   return (
     <Section tone={tone} labelledBy={`${id}-h`} compact>
       <div className="grid-page gap-y-8">
-        <div className="col-span-full lg:col-span-4">
+        <div className="col-span-full lg:col-span-4" data-rise="">
           <Eyebrow index={index} tone={dark}>
             {label}
           </Eyebrow>
           <h2 id={`${id}-h`} className="mt-5 text-h3">
             {title ?? label}
           </h2>
+          <span aria-hidden="true" className="sheet-num" data-parallax="0.06">
+            {index}
+          </span>
         </div>
-        <div className="col-span-full lg:col-start-6 lg:col-span-7">{children}</div>
+        <div className="col-span-full lg:col-start-6 lg:col-span-7" data-rise="" style={{ '--rise-i': 1 } as React.CSSProperties}>
+          {children}
+        </div>
       </div>
     </Section>
   )
@@ -131,8 +165,11 @@ export function CheckList({ items }: { items: string[] }) {
   return (
     <ul className="[display:grid] gap-x-8 border-t border-rule-strong md:grid-cols-2">
       {items.map((t, i) => (
-        <li key={`${t}-${i}`} className="flex gap-4 border-b border-rule-strong py-4">
-          <span aria-hidden="true" className="mt-2 h-px w-4 shrink-0 bg-accent-ink" />
+        <li key={`${t}-${i}`} className="check-row flex gap-4 border-b border-rule-strong py-4" data-rise="" style={{ '--rise-i': i } as React.CSSProperties}>
+          <svg aria-hidden="true" viewBox="0 0 20 20" className="check-row__tick">
+            <circle cx="10" cy="10" r="9" />
+            <path d="M5.8 10.4l2.7 2.7 5.7-6" pathLength={1} />
+          </svg>
           <span>{t}</span>
         </li>
       ))}
@@ -145,7 +182,7 @@ export function Callouts({ items }: { items: Array<{ title: string; description?
     <ol className="[display:grid] gap-x-8 gap-y-10 md:grid-cols-2">
       {items.map((p, i) => (
         <Reveal as="li" key={`${p.title}-${i}`} delay={(i % 2) * 80}>
-          <Callout index={String(i + 1)} title={p.title}>
+          <Callout index={String(i + 1)} title={p.title} card>
             {p.description}
           </Callout>
         </Reveal>
@@ -157,10 +194,11 @@ export function Callouts({ items }: { items: Array<{ title: string; description?
 /** Ordered steps on a vertical rule (detail pages); the homepage uses the horizontal construction line. */
 export function Steps({ items }: { items: Array<{ title: string; description?: string | null; steps?: Array<{ step: string }> | null }> }) {
   return (
-    <ol className="relative border-s border-ink ps-8">
+    <ol className="steps-rail relative border-s border-rule-strong ps-8" data-draw="">
+      <span aria-hidden="true" className="steps-rail__fill" />
       {items.map((s, i) => (
-        <li key={`${s.title}-${i}`} className="relative pb-10 last:pb-0">
-          <span aria-hidden="true" className="absolute -start-[2.4rem] top-1 size-3.5 rotate-45 border border-ink bg-canvas" />
+        <li key={`${s.title}-${i}`} className="relative pb-10 last:pb-0" data-rise="" style={{ '--rise-i': i } as React.CSSProperties}>
+          <span aria-hidden="true" className="steps-rail__node absolute -start-[2.4rem] top-1 size-3.5 rotate-45 border border-ink bg-canvas" />
           <p className="label text-accent-ink">{String(i + 1).padStart(2, '0')}</p>
           <h3 className="mt-2 text-h4">{s.title}</h3>
           {s.description && <p className="mt-2 text-ink-muted">{s.description}</p>}

@@ -14,6 +14,7 @@ import { getGlobal, isPreview } from '@/lib/cms'
 import { serverURL } from '@/lib/paths'
 import { graph, organizationLd, websiteLd } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { ScrollFx } from '@/components/experience/ScrollFx'
 import { KitRuntime } from '@/components/kit/KitRuntime'
 
 /**
@@ -93,6 +94,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         {settings.closingCta?.link && <ActionBar locale={locale} />}
         <JsonLd data={graph(organizationLd(settings), websiteLd(settings, locale))} />
         <KitRuntime />
+        <ScrollFx />
       </body>
     </html>
   )

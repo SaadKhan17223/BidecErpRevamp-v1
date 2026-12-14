@@ -6,6 +6,7 @@ import { RenderBlocks } from '@/components/blocks/RenderBlocks'
 import { RichText } from '@/components/blocks/RichText'
 import { LifecycleScene } from '@/components/experience/LifecycleScene'
 import { STAGES, type Stage } from '@/components/experience/stages'
+import { serviceVisual } from '@/components/visuals/ServiceVisuals'
 import type { Crumb } from '@/components/ui/Breadcrumbs'
 import { PullQuote, Statistic } from '@/components/ui/Editorial'
 import { ArrowIcon } from '@/components/ui/icons'
@@ -57,11 +58,12 @@ const Tail = async ({ layout, ctx }: { layout: Page['layout']; ctx: Ctx }) => (
 export async function ServiceTemplate({ doc, ctx }: { doc: Service; ctx: Ctx }) {
   const L = labels(ctx.locale)
   const path = pathFor('services', doc.slug ?? '', ctx.locale)
+  const visual = serviceVisual(doc.slug)
   return (
     <>
       <JsonLd data={graph(serviceLd({ name: doc.title, description: doc.summary, path, serviceType: 'ERP services' }), faqLd(doc.faqs ?? []))} />
       <MissingNotes notes={doc.contentPlaceholders} {...ctx} />
-      <PageHeader path={path} crumbs={await crumbsFor('services', doc.title, ctx)} locale={ctx.locale} eyebrow={L.service} title={doc.title} summary={doc.summary} meta={has(doc.audience) && <Tags items={texts(doc.audience, 'role')} />} />
+      <PageHeader path={path} crumbs={await crumbsFor('services', doc.title, ctx)} locale={ctx.locale} eyebrow={L.service} title={doc.title} summary={doc.summary} meta={has(doc.audience) && <Tags items={texts(doc.audience, 'role')} />} art={visual} />
       <Sheets
         sections={[
           { id: 'problems', label: L.problemsAddressed, title: L.whatThisSolves, show: has(doc.problems), content: <Callouts items={doc.problems ?? []} /> },
