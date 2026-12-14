@@ -33,6 +33,7 @@ const DB_NAMES: Record<string, string> = {
   faq: 'faq', cta: 'cta', related: 'rel', 'logo-strip': 'logos', 'module-explorer': 'modx', comparison: 'cmp', collection: 'coll',
   'kit-hero': 'khero', 'kit-statement': 'kstate', 'kit-app': 'kapp', 'kit-features': 'kfeat', 'kit-lifecycle': 'klife',
   'kit-steps': 'ksteps', 'kit-list': 'klist', 'kit-split': 'ksplit', 'kit-faq': 'kfaq',
+  'impact-stats': 'impact', 'why-partner': 'why', 'packages': 'pkgs',
 }
 
 const block = (slug: string, label: string, fields: Field[]): Block => ({
@@ -385,10 +386,63 @@ export const KitFaqBlock = kitBlock('kit-faq', 'Questions (all answers open)', [
   { name: 'panelItems', type: 'array', localized: true, maxRows: 6, fields: [{ name: 'label', type: 'text', required: true }] },
 ])
 
+const verifiedField: Field = { name: 'verified', type: 'checkbox', defaultValue: false, admin: { description: 'Only figures a Publisher has verified are shown on the live site.' }, access: { create: allowField('verifyClaims'), update: allowField('verifyClaims') } }
+
+export const ImpactStatsBlock = block('impact-stats', 'Track record (figure cards)', [
+  { name: 'heading', type: 'text', localized: true, required: true },
+  { name: 'intro', type: 'textarea', localized: true },
+  { name: 'items', type: 'array', minRows: 1, maxRows: 4, admin: { description: 'Up to four figures. Each needs a source and a Publisher’s verification.' }, fields: [
+    { name: 'value', type: 'text', required: true, admin: { description: 'The figure as shown, e.g. 73+ or 98%.' } },
+    { name: 'label', type: 'text', localized: true, required: true },
+    { name: 'description', type: 'textarea', localized: true },
+    { name: 'source', type: 'text', required: true, admin: { description: 'Where this number comes from.' } },
+    verifiedField,
+  ] },
+])
+
+export const WhyPartnerBlock = block('why-partner', 'Why choose us (panels)', [
+  { name: 'heading', type: 'text', localized: true, required: true },
+  { name: 'intro', type: 'textarea', localized: true },
+  { name: 'panels', type: 'array', localized: true, minRows: 1, maxRows: 4, fields: [
+    { name: 'title', type: 'text', required: true },
+    { name: 'text', type: 'textarea' },
+    { name: 'picture', type: 'select', required: true, defaultValue: 'team', options: [
+      { label: 'Team around the ERP (labels below)', value: 'team' },
+      { label: 'Local rules (labels below)', value: 'local' },
+      { label: 'Method figures (figures below)', value: 'method' },
+      { label: 'Lifecycle (labels below, in order)', value: 'lifecycle' },
+    ] },
+    { name: 'labels', type: 'array', maxRows: 6, fields: [{ name: 'label', type: 'text', required: true }] },
+    { name: 'figures', type: 'array', maxRows: 3, admin: { description: 'For the Method picture. Each needs a source and a Publisher’s verification.' }, fields: [
+      { name: 'value', type: 'text', required: true },
+      { name: 'label', type: 'text', required: true },
+      { name: 'source', type: 'text', required: true },
+      verifiedField,
+    ] },
+  ] },
+  { name: 'closing', type: 'text', localized: true, admin: { description: 'One line under the panels.' } },
+])
+
+export const PackagesBlock = block('packages', 'Packages', [
+  { name: 'heading', type: 'text', localized: true, required: true },
+  { name: 'intro', type: 'textarea', localized: true },
+  { name: 'packages', type: 'array', localized: true, minRows: 1, maxRows: 4, fields: [
+    { name: 'name', type: 'text', required: true },
+    { name: 'summary', type: 'textarea', required: true },
+    { name: 'includesTitle', type: 'text', defaultValue: 'It includes' },
+    { name: 'includes', type: 'array', maxRows: 8, fields: [{ name: 'item', type: 'text', required: true }] },
+    { name: 'platforms', type: 'relationship', relationTo: 'platforms', hasMany: true, admin: { description: 'Platforms supported (their logos are shown).' } },
+    { name: 'platformsNote', type: 'textarea' },
+    { name: 'featured', type: 'checkbox', defaultValue: false, admin: { description: 'Highlight this package.' } },
+    cta('link', 'Button'),
+  ] },
+])
+
 export const ALL_BLOCKS: Block[] = [
   CollectionShowcaseBlock,
   HeroBlock, RichTextBlock, ImageTextBlock, FullImageBlock, VideoBlock, SceneReferenceBlock, FeatureListBlock,
   StatisticsBlock, ProcessTimelineBlock, CaseStudyShowcaseBlock, TestimonialsBlock, FaqBlock, CtaBlock,
   RelatedContentBlock, LogoStripBlock, ModuleExplorerBlock, ComparisonTableBlock,
   KitHeroBlock, KitStatementBlock, KitAppBlock, KitFeaturesBlock, KitLifecycleBlock, KitStepsBlock, KitListBlock, KitSplitBlock, KitFaqBlock,
+  ImpactStatsBlock, WhyPartnerBlock, PackagesBlock,
 ]

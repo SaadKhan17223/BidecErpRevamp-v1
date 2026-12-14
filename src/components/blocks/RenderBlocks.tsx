@@ -21,6 +21,7 @@ import {
 } from './simple'
 import type { BlockContext, LayoutBlock, Tone } from './types'
 import { isKitBlock, KitBlock } from '@/components/kit/KitBlock'
+import { ImpactStatsSection, PackagesSection, WhyPartnerSection } from './partner'
 
 /** Blocks that default to the dark cinematic surface. */
 const DARK_BY_DEFAULT = new Set(['module-explorer'])
@@ -39,6 +40,8 @@ export async function RenderBlocks({ blocks, locale, preview }: { blocks: Layout
   const visible = shown.filter((_, i) => !empty[i])
 
   // Plan numbers and surfaces first (plain loop), then render.
+  // On kit pages (the homepage) sections carry no running numbers.
+  const numbered = !visible.some(isKitBlock)
   const plan: Array<{ block: LayoutBlock; ctx: BlockContext; isHero: boolean; first: boolean }> = []
   let number = 0
   let alternate = false
@@ -57,7 +60,7 @@ export async function RenderBlocks({ blocks, locale, preview }: { blocks: Layout
       tone = alternate ? 'alt' : 'light'
       alternate = !alternate
     }
-    plan.push({ block, isHero, first: i === 0, ctx: { locale, preview, tone, index: String(number).padStart(2, '0'), headingId: `s-${block.id ?? i}` } })
+    plan.push({ block, isHero, first: i === 0, ctx: { locale, preview, tone, index: numbered ? String(number).padStart(2, '0') : '', headingId: `s-${block.id ?? i}` } })
   })
 
   return (
@@ -96,6 +99,9 @@ function renderBlock(block: LayoutBlock, ctx: BlockContext, first: boolean) {
     case 'module-explorer': return <ModuleExplorerSection block={block} ctx={ctx} />
     case 'comparison': return <ComparisonSection block={block} ctx={ctx} />
     case 'collection': return <CollectionSection block={block} ctx={ctx} />
+    case 'impact-stats': return <ImpactStatsSection block={block} ctx={ctx} />
+    case 'why-partner': return <WhyPartnerSection block={block} ctx={ctx} />
+    case 'packages': return <PackagesSection block={block} ctx={ctx} />
     default: return null
   }
 }

@@ -213,6 +213,9 @@ export interface Page {
         | KitListBlock
         | KitSplitBlock
         | KitFaqBlock
+        | ImpactStatsBlock
+        | WhyPartnerBlock
+        | PackagesBlock
       )[]
     | null;
   /**
@@ -417,6 +420,9 @@ export interface Service {
         | KitListBlock
         | KitSplitBlock
         | KitFaqBlock
+        | ImpactStatsBlock
+        | WhyPartnerBlock
+        | PackagesBlock
       )[]
     | null;
   platforms?: (number | Platform)[] | null;
@@ -705,6 +711,9 @@ export interface Platform {
         | KitListBlock
         | KitSplitBlock
         | KitFaqBlock
+        | ImpactStatsBlock
+        | WhyPartnerBlock
+        | PackagesBlock
       )[]
     | null;
   services?: (number | Service)[] | null;
@@ -926,6 +935,9 @@ export interface OdooService {
         | KitListBlock
         | KitSplitBlock
         | KitFaqBlock
+        | ImpactStatsBlock
+        | WhyPartnerBlock
+        | PackagesBlock
       )[]
     | null;
   industries?: (number | Industry)[] | null;
@@ -1235,6 +1247,9 @@ export interface RealEstateModule {
         | KitListBlock
         | KitSplitBlock
         | KitFaqBlock
+        | ImpactStatsBlock
+        | WhyPartnerBlock
+        | PackagesBlock
       )[]
     | null;
   dependsOn?: (number | RealEstateModule)[] | null;
@@ -1654,6 +1669,9 @@ export interface Industry {
         | KitListBlock
         | KitSplitBlock
         | KitFaqBlock
+        | ImpactStatsBlock
+        | WhyPartnerBlock
+        | PackagesBlock
       )[]
     | null;
   platforms?: (number | Platform)[] | null;
@@ -3238,6 +3256,207 @@ export interface KitFaqBlock {
   blockType: 'kit-faq';
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactStatsBlock".
+ */
+export interface ImpactStatsBlock {
+  heading: string;
+  intro?: string | null;
+  /**
+   * Up to four figures. Each needs a source and a Publisher’s verification.
+   */
+  items?:
+    | {
+        /**
+         * The figure as shown, e.g. 73+ or 98%.
+         */
+        value: string;
+        label: string;
+        description?: string | null;
+        /**
+         * Where this number comes from.
+         */
+        source: string;
+        /**
+         * Only figures a Publisher has verified are shown on the live site.
+         */
+        verified?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Short section label shown above the heading, e.g. "Services".
+   */
+  eyebrow?: string | null;
+  /**
+   * Section background. Use dark sparingly.
+   */
+  tone?: ('auto' | 'light' | 'alt' | 'dark') | null;
+  /**
+   * Hide this block on the live site without deleting it.
+   */
+  hidden?: boolean | null;
+  /**
+   * Optional in-page anchor id, e.g. "pricing".
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'impact-stats';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhyPartnerBlock".
+ */
+export interface WhyPartnerBlock {
+  heading: string;
+  intro?: string | null;
+  panels?:
+    | {
+        title: string;
+        text?: string | null;
+        picture: 'team' | 'local' | 'method' | 'lifecycle';
+        labels?:
+          | {
+              label: string;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * For the Method picture. Each needs a source and a Publisher’s verification.
+         */
+        figures?:
+          | {
+              value: string;
+              label: string;
+              source: string;
+              /**
+               * Only figures a Publisher has verified are shown on the live site.
+               */
+              verified?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * One line under the panels.
+   */
+  closing?: string | null;
+  /**
+   * Short section label shown above the heading, e.g. "Services".
+   */
+  eyebrow?: string | null;
+  /**
+   * Section background. Use dark sparingly.
+   */
+  tone?: ('auto' | 'light' | 'alt' | 'dark') | null;
+  /**
+   * Hide this block on the live site without deleting it.
+   */
+  hidden?: boolean | null;
+  /**
+   * Optional in-page anchor id, e.g. "pricing".
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'why-partner';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PackagesBlock".
+ */
+export interface PackagesBlock {
+  heading: string;
+  intro?: string | null;
+  packages?:
+    | {
+        name: string;
+        summary: string;
+        includesTitle?: string | null;
+        includes?:
+          | {
+              item: string;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Platforms supported (their logos are shown).
+         */
+        platforms?: (number | Platform)[] | null;
+        platformsNote?: string | null;
+        /**
+         * Highlight this package.
+         */
+        featured?: boolean | null;
+        link?: {
+          type?: ('internal' | 'external') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: number | Service;
+              } | null)
+            | ({
+                relationTo: 'platforms';
+                value: number | Platform;
+              } | null)
+            | ({
+                relationTo: 'odoo-services';
+                value: number | OdooService;
+              } | null)
+            | ({
+                relationTo: 'real-estate-modules';
+                value: number | RealEstateModule;
+              } | null)
+            | ({
+                relationTo: 'industries';
+                value: number | Industry;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: number | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'articles';
+                value: number | Article;
+              } | null);
+          url?: string | null;
+          /**
+           * Optional for internal pages: defaults to the page title.
+           */
+          label?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Short section label shown above the heading, e.g. "Services".
+   */
+  eyebrow?: string | null;
+  /**
+   * Section background. Use dark sparingly.
+   */
+  tone?: ('auto' | 'light' | 'alt' | 'dark') | null;
+  /**
+   * Hide this block on the live site without deleting it.
+   */
+  hidden?: boolean | null;
+  /**
+   * Optional in-page anchor id, e.g. "pricing".
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'packages';
+}
+/**
  * Real people only, with their permission. Must be verified before publishing.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3619,6 +3838,9 @@ export interface PagesSelect<T extends boolean = true> {
         'kit-list'?: T | KitListBlockSelect<T>;
         'kit-split'?: T | KitSplitBlockSelect<T>;
         'kit-faq'?: T | KitFaqBlockSelect<T>;
+        'impact-stats'?: T | ImpactStatsBlockSelect<T>;
+        'why-partner'?: T | WhyPartnerBlockSelect<T>;
+        packages?: T | PackagesBlockSelect<T>;
       };
   seo?:
     | T
@@ -4400,6 +4622,108 @@ export interface KitFaqBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactStatsBlock_select".
+ */
+export interface ImpactStatsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        description?: T;
+        source?: T;
+        verified?: T;
+        id?: T;
+      };
+  eyebrow?: T;
+  tone?: T;
+  hidden?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhyPartnerBlock_select".
+ */
+export interface WhyPartnerBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  panels?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        picture?: T;
+        labels?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        figures?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              source?: T;
+              verified?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  closing?: T;
+  eyebrow?: T;
+  tone?: T;
+  hidden?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PackagesBlock_select".
+ */
+export interface PackagesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  packages?:
+    | T
+    | {
+        name?: T;
+        summary?: T;
+        includesTitle?: T;
+        includes?:
+          | T
+          | {
+              item?: T;
+              id?: T;
+            };
+        platforms?: T;
+        platformsNote?: T;
+        featured?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  eyebrow?: T;
+  tone?: T;
+  hidden?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services_select".
  */
 export interface ServicesSelect<T extends boolean = true> {
@@ -4472,6 +4796,9 @@ export interface ServicesSelect<T extends boolean = true> {
         'kit-list'?: T | KitListBlockSelect<T>;
         'kit-split'?: T | KitSplitBlockSelect<T>;
         'kit-faq'?: T | KitFaqBlockSelect<T>;
+        'impact-stats'?: T | ImpactStatsBlockSelect<T>;
+        'why-partner'?: T | WhyPartnerBlockSelect<T>;
+        packages?: T | PackagesBlockSelect<T>;
       };
   platforms?: T;
   industries?: T;
@@ -4576,6 +4903,9 @@ export interface PlatformsSelect<T extends boolean = true> {
         'kit-list'?: T | KitListBlockSelect<T>;
         'kit-split'?: T | KitSplitBlockSelect<T>;
         'kit-faq'?: T | KitFaqBlockSelect<T>;
+        'impact-stats'?: T | ImpactStatsBlockSelect<T>;
+        'why-partner'?: T | WhyPartnerBlockSelect<T>;
+        packages?: T | PackagesBlockSelect<T>;
       };
   services?: T;
   industries?: T;
@@ -4678,6 +5008,9 @@ export interface OdooServicesSelect<T extends boolean = true> {
         'kit-list'?: T | KitListBlockSelect<T>;
         'kit-split'?: T | KitSplitBlockSelect<T>;
         'kit-faq'?: T | KitFaqBlockSelect<T>;
+        'impact-stats'?: T | ImpactStatsBlockSelect<T>;
+        'why-partner'?: T | WhyPartnerBlockSelect<T>;
+        packages?: T | PackagesBlockSelect<T>;
       };
   industries?: T;
   caseStudies?: T;
@@ -4790,6 +5123,9 @@ export interface RealEstateModulesSelect<T extends boolean = true> {
         'kit-list'?: T | KitListBlockSelect<T>;
         'kit-split'?: T | KitSplitBlockSelect<T>;
         'kit-faq'?: T | KitFaqBlockSelect<T>;
+        'impact-stats'?: T | ImpactStatsBlockSelect<T>;
+        'why-partner'?: T | WhyPartnerBlockSelect<T>;
+        packages?: T | PackagesBlockSelect<T>;
       };
   dependsOn?: T;
   relatedModules?: T;
@@ -4890,6 +5226,9 @@ export interface IndustriesSelect<T extends boolean = true> {
         'kit-list'?: T | KitListBlockSelect<T>;
         'kit-split'?: T | KitSplitBlockSelect<T>;
         'kit-faq'?: T | KitFaqBlockSelect<T>;
+        'impact-stats'?: T | ImpactStatsBlockSelect<T>;
+        'why-partner'?: T | WhyPartnerBlockSelect<T>;
+        packages?: T | PackagesBlockSelect<T>;
       };
   platforms?: T;
   services?: T;

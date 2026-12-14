@@ -6,6 +6,8 @@ import * as migration_20261213_125133_kit_panels from './20261213_125133_kit_pan
 import * as migration_20261213_125200_home_showcase from './20261213_125200_home_showcase';
 import * as migration_20261214_160000_production_content from './20261214_160000_production_content';
 import * as migration_20261214_170000_team_fix from './20261214_170000_team_fix';
+import * as migration_20261214_191746_impact_why_packages from './20261214_191746_impact_why_packages';
+import * as migration_20261215_010000_partner_sections from './20261215_010000_partner_sections';
 
 export const migrations = [
   {
@@ -31,7 +33,7 @@ export const migrations = [
   {
     up: migration_20261213_125133_kit_panels.up,
     down: migration_20261213_125133_kit_panels.down,
-    name: '20261213_125133_kit_panels'
+    name: '20261213_125133_kit_panels',
   },
   {
     up: migration_20261213_125200_home_showcase.up,
@@ -47,5 +49,15 @@ export const migrations = [
     up: migration_20261214_170000_team_fix.up,
     down: migration_20261214_170000_team_fix.down,
     name: '20261214_170000_team_fix',
+  },
+  {
+    up: migration_20261214_191746_impact_why_packages.up,
+    down: migration_20261214_191746_impact_why_packages.down,
+    name: '20261214_191746_impact_why_packages'
+  },
+  {
+    up: migration_20261215_010000_partner_sections.up,
+    down: migration_20261215_010000_partner_sections.down,
+    name: '20261215_010000_partner_sections',
   },
 ];
