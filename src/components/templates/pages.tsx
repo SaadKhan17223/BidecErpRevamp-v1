@@ -17,6 +17,8 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { abs, graph, softwareLd } from '@/lib/seo'
 import type { Article, Page } from '@/payload-types'
 
+import { pageVisual } from '@/components/visuals'
+
 import { MissingNotes, PageHeader } from './parts'
 
 type Ctx = { locale: Locale; preview: boolean }
@@ -37,7 +39,7 @@ export async function PageTemplate({ doc, ctx }: { doc: Page; ctx: Ctx }) {
     <>
       {doc.slug === 'real-estate-erp' && <JsonLd data={graph(softwareLd({ name: 'BidecERP Real Estate ERP', description: doc.summary, path }))} />}
       <MissingNotes notes={doc.contentPlaceholders} {...ctx} />
-      {!startsWithHero && <PageHeader path={path} crumbs={[homeCrumb(ctx.locale), { label: doc.title }]} locale={ctx.locale} title={doc.title} summary={doc.summary} />}
+      {!startsWithHero && <PageHeader path={path} crumbs={[homeCrumb(ctx.locale), { label: doc.title }]} locale={ctx.locale} title={doc.title} summary={doc.summary} art={doc.template === 'legal' ? undefined : pageVisual(doc.slug)} />}
       {doc.template === 'legal' ? (
         <Section compact>
           <div className="grid-page">
@@ -98,7 +100,7 @@ export async function ContactTemplate({ doc, ctx }: { doc: Page; ctx: Ctx }) {
     <>
       <JsonLd data={graph({ '@type': 'ContactPage', '@id': `${abs(pathFor('pages', 'contact-us', ctx.locale))}#page`, name: doc.title, url: abs(pathFor('pages', 'contact-us', ctx.locale)), about: { '@id': abs('/#organization') } })} />
       <MissingNotes notes={doc.contentPlaceholders} {...ctx} />
-      <PageHeader path={pathFor('pages', 'contact-us', ctx.locale)} crumbs={[homeCrumb(ctx.locale), { label: doc.title }]} locale={ctx.locale} eyebrow={t.contact} title={doc.title} summary={doc.summary} />
+      <PageHeader path={pathFor('pages', 'contact-us', ctx.locale)} crumbs={[homeCrumb(ctx.locale), { label: doc.title }]} locale={ctx.locale} art={pageVisual('contact-us')} eyebrow={t.contact} title={doc.title} summary={doc.summary} />
       <Section tone="alt" labelledBy="form-title">
         <div className="grid-page gap-y-12">
           <div className="col-span-full lg:col-span-7">

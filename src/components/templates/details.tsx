@@ -4,9 +4,8 @@ import Link from '@/components/ui/Link'
 import { mediaOf } from '@/components/blocks/media'
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
 import { RichText } from '@/components/blocks/RichText'
-import { LifecycleVisual } from '@/components/visuals/LifecycleVisual'
 import { STAGES, type Stage } from '@/components/experience/stages'
-import { serviceVisual } from '@/components/visuals/ServiceVisuals'
+import { industryVisual, moduleVisual, odooVisual, platformVisual, serviceVisual } from '@/components/visuals'
 import type { Crumb } from '@/components/ui/Breadcrumbs'
 import { PullQuote, Statistic } from '@/components/ui/Editorial'
 import { ArrowIcon } from '@/components/ui/icons'
@@ -89,7 +88,7 @@ export async function OdooServiceTemplate({ doc, ctx }: { doc: OdooService; ctx:
     <>
       <JsonLd data={graph(serviceLd({ name: doc.title, description: doc.summary, path, serviceType: 'Odoo services' }), faqLd(doc.faqs ?? []))} />
       <MissingNotes notes={doc.contentPlaceholders} {...ctx} />
-      <PageHeader path={path} crumbs={await crumbsFor('odoo-services', doc.title, ctx)} locale={ctx.locale} eyebrow={L.odoo} title={doc.title} summary={doc.summary} />
+      <PageHeader path={path} crumbs={await crumbsFor('odoo-services', doc.title, ctx)} locale={ctx.locale} eyebrow={L.odoo} title={doc.title} summary={doc.summary} art={odooVisual(doc.slug)} />
       <Sheets
         sections={[
           { id: 'scope', label: L.scope, title: L.whatIsIncluded, show: richHasText(doc.scope), content: <Rich data={doc.scope} lead /> },
@@ -126,6 +125,7 @@ export async function PlatformTemplate({ doc, ctx }: { doc: Platform; ctx: Ctx }
         eyebrow={`${L.erpPlatform} · ${doc.vendor}`}
         title={doc.title}
         summary={doc.summary}
+        art={platformVisual(doc.slug, doc.title)}
         meta={
           <div className="flex flex-wrap items-center gap-4">
             {has(doc.companySize) && <Tags items={(doc.companySize ?? []).map((s) => L.sizes[s] ?? s)} />}
@@ -171,14 +171,13 @@ export async function ModuleTemplate({ doc, ctx }: { doc: RealEstateModule; ctx:
       <MissingNotes notes={doc.contentPlaceholders} {...ctx} />
       <PageHeader
         path={path}
-        tone="dark"
         crumbs={await crumbsFor('real-estate-modules', doc.title, ctx)}
         locale={ctx.locale}
         eyebrow={`${L.realEstateErp} · ${t.stages[stage]}`}
         title={doc.title}
         summary={doc.summary}
-        meta={has(doc.userRoles) && <Tags tone="dark" items={texts(doc.userRoles, 'role')} />}
-        aside={<LifecycleVisual stage={stage} className="lv--card aspect-[4/3] w-full" />}
+        meta={has(doc.userRoles) && <Tags items={texts(doc.userRoles, 'role')} />}
+        art={moduleVisual(stage)}
       />
       <Sheets
         sections={[
@@ -235,7 +234,7 @@ export async function IndustryTemplate({ doc, ctx }: { doc: Industry; ctx: Ctx }
     <>
       <JsonLd data={graph({ '@type': 'WebPage', '@id': `${abs(path)}#page`, name: doc.title, description: doc.summary, url: abs(path), about: { '@type': 'Thing', name: doc.title } })} />
       <MissingNotes notes={doc.contentPlaceholders} {...ctx} />
-      <PageHeader path={path} crumbs={await crumbsFor('industries', doc.title, ctx)} locale={ctx.locale} eyebrow={L.industry} title={doc.title} summary={doc.summary} />
+      <PageHeader path={path} crumbs={await crumbsFor('industries', doc.title, ctx)} locale={ctx.locale} eyebrow={L.industry} title={doc.title} summary={doc.summary} art={industryVisual(doc.slug)} />
       <Sheets
         sections={[
           { id: 'challenges', label: L.challenges, title: L.whatMakesItHard, show: has(doc.challenges), content: <Callouts items={doc.challenges ?? []} /> },
@@ -273,6 +272,7 @@ export async function CaseStudyTemplate({ doc, ctx }: { doc: CaseStudy; ctx: Ctx
         title={doc.title}
         summary={doc.summary}
         meta={<Tags items={[...(industry ? [industry] : []), ...platforms, ...(doc.client?.location ? [doc.client.location] : [])]} />}
+        art={industryVisual(typeof doc.industry === 'object' && doc.industry ? doc.industry.slug : null)}
       />
       {cover && (
         <div className="container-page">

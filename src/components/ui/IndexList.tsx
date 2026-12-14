@@ -37,7 +37,7 @@ export function IndexList({ items, tone = 'light', start = 1 }: { items: IndexIt
           </div>
         )
         return (
-          <li key={item.id} className={cx('relative border-b', line)}>
+          <li key={item.id} className={cx('index-row relative border-b', line)} data-rise="" style={{ '--rise-i': i % 8 } as React.CSSProperties}>
             {item.href ? (
               <Link href={item.href} className="group/row block focus-visible:outline-offset-[-2px]">
                 <span aria-hidden="true" className={cx('absolute inset-x-0 -bottom-px h-px origin-left rtl:origin-right scale-x-0 transition-transform duration-[var(--duration-slow)] ease-[var(--ease-architect)] group-hover/row:scale-x-100 group-focus-visible/row:scale-x-100', tone === 'light' ? 'bg-ink' : 'bg-champagne')} />

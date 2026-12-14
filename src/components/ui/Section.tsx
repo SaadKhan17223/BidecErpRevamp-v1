@@ -62,7 +62,7 @@ export function SectionHeading({
   as?: 'h1' | 'h2'
 }) {
   return (
-    <header className="grid-page gap-y-6">
+    <header className="grid-page gap-y-6" data-rise="">
       <div className="col-span-full">
         <Eyebrow index={index} tone={tone}>{eyebrow}</Eyebrow>
       </div>

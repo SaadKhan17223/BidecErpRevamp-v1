@@ -190,3 +190,21 @@ main > section.pband { min-height: 0 !important; height: auto !important; paddin
 .pband__item img[src*="oracle"] { height: 19px; }
 .pband__item img[src*="erpnext"], .pband__item img[src*="netsuite"] { height: 26px; }
 .pband__item img[src*="ifs"], .pband__item img[src*="sage"] { height: 34px; }
+.vz-spin-slow { animation: vz-spin 60s linear infinite; }
+.vz-smoke { animation: vz-smoke 4s ease-out infinite; }
+@keyframes vz-smoke { from { opacity: .9; translate: 0 0; } to { opacity: 0; translate: 6px -30px; } }
+.vz-wave { transform-origin: left center !important; animation: vz-wave 1.6s ease-in-out infinite alternate; }
+@keyframes vz-wave { to { transform: scaleX(.8) skewY(4deg); } }
+.vz-type-in { transform-origin: left !important; animation: vz-type-in 5s cubic-bezier(.2,.7,.2,1) infinite both; }
+@keyframes vz-type-in { 0% { transform: scaleX(0); } 20%, 90% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+.lv--fill { position: absolute; inset: 0; background: radial-gradient(80% 70% at 30% 20%, #2c312e, #1a1e1c); }
+
+/* ===== Index lists, section heads and bands on the main pages ===== */
+.index-row > a { position: relative; isolation: isolate; }
+.index-row > a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(114 155 136 / .12), rgb(114 155 136 / 0) 70%); opacity: 0; transition: opacity .35s; }
+.index-row > a:hover::before, .index-row > a:focus-visible::before { opacity: 1; }
+.index-row > a h3 { transition: transform .35s cubic-bezier(.2,.7,.2,1), color .35s; }
+.index-row > a:hover h3 { transform: translateX(8px); color: #2f6a52; }
+.surface-dark .index-row > a:hover h3 { color: #d8c6a1; }
+main section.surface-dark { background: radial-gradient(70% 90% at 85% 10%, rgb(114 155 136 / .22), transparent 60%), radial-gradient(50% 70% at 5% 100%, rgb(216 198 161 / .1), transparent 60%), #171d1a; }
+main section.surface-alt { background: linear-gradient(180deg, #eceee8, #f2f3ee); }
