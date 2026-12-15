@@ -202,3 +202,37 @@ html[dir="rtl"] :is(.btn--arrow, .link)::after { content: "\2190"; }
 html[dir="rtl"][data-buttons] .btn:hover::after, html[dir="rtl"] :is(.btn--arrow, .link):is(:hover, :focus-visible)::after { transform: translateX(-3px) !important; }
 /* Arabic letters join: tracking pulls words apart, so Arabic pages set none */
 html[lang="ar"] body :not(svg, svg *) { letter-spacing: 0 !important; }
+/* Arabic words inside drawings use the Arabic face, whatever the drawing names */
+html[lang="ar"] svg :is(text, tspan) { font-family: var(--font-plex-arabic), var(--font-manrope), system-ui, sans-serif; }
+
+/* ---------- Odoo apps toggles: rows keep their inner padding (the kit's list reset wiped it) */
+.ui .ui-tg { padding: 8px 18px; }
+@media (max-width: 639px) { .ui .ui-tg { padding: 8px 14px; } }
+
+/* ---------- desktop drop-downs: the phone menu's look, a dark sheet with a bulleted list */
+@media (min-width: 1024px) {
+  header.nav .nav__menu {
+    --bg: #202522; --ink: #eef2ee; --muted: #9ea09c; --line: rgb(255 255 255 / .08);
+    background: #202522; color: #eef2ee; border-top: 1px solid rgb(255 255 255 / .08); border-bottom: 0;
+    padding: 26px 0 32px; box-shadow: 0 28px 48px -12px rgb(0 0 0 / .45);
+  }
+  header.nav .nav__menu .menu-col > .t-label { color: #8fbea8; font-size: 13px; margin-block-end: 10px; }
+  header.nav .nav__menu .menu-col a {
+    position: relative; display: flex; align-items: center; min-height: 40px; padding-block: 4px; padding-inline: 22px 0;
+    margin-inline-start: 4px; border-inline-start: 1px solid rgb(255 255 255 / .1);
+    font-size: 16px; font-weight: 400; line-height: 1.3; color: #c9d5ce; background: none;
+  }
+  header.nav .nav__menu .menu-col a::before {
+    content: ""; position: absolute; inset-inline-start: -4px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px;
+    border-radius: 50%; background: #5d7a6c; transition: background-color .15s, box-shadow .15s;
+  }
+  header.nav .nav__menu .menu-col a span { display: none; }
+  header.nav .nav__menu .menu-col a:is(:hover, :focus-visible, [aria-current="page"]) { color: #fff; }
+  header.nav .nav__menu .menu-col a:is(:hover, :focus-visible, [aria-current="page"])::before { background: #8fbea8; box-shadow: 0 0 0 3px rgb(143 190 168 / .2); }
+  header.nav .nav__menu .menu-card { display: flex; align-items: flex-start; align-self: start; padding: 0; background: none; border: 0; box-shadow: none; }
+  header.nav .nav__menu .menu-card > :not(.t-card) { display: none; }
+  header.nav .nav__menu .menu-card .t-card { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  header.nav .nav__menu .menu-card::before { content: "See all  →"; white-space: pre; font-size: 15px; font-weight: 600; color: #8fbea8; padding-block-start: 30px; }
+  html[lang="ar"] header.nav .nav__menu .menu-card::before { content: "عرض الكل  ←"; }
+  header.nav .nav__menu .menu-card:is(:hover, :focus-visible)::before { color: #fff; }
+}

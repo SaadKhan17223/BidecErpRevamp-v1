@@ -165,7 +165,7 @@ function Construction() {
         <path d={`M${hook[0]} ${hook[1] + 70} v24`} stroke="#d8c6a1" strokeWidth="1" />
         <rect x={hook[0] - 16} y={hook[1] + 94} width="32" height="10" fill="#66907c" />
       </g>
-      <Tag at={[140, 110]}>{`Floor ${built + 1} of ${FLOORS + 1}`}</Tag>
+      <Tag at={[140, 110]}>{al('of') === 'من' ? `الطابق ${built + 1} من ${FLOORS + 1}` : `Floor ${built + 1} of ${FLOORS + 1}`}</Tag>
       <Tag at={[520, 420]} tone="sage">
         Materials issued to site
       </Tag>

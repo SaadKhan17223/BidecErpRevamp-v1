@@ -11,7 +11,8 @@ export async function Team({ locale }: { locale: Locale }) {
   const preview = await isPreview()
   const payload = await getPayloadClient()
   const { docs } = await payload.find({ collection: 'team-members', locale, fallbackLocale: 'en', depth: 1, sort: 'order', limit: 12, draft: preview, overrideAccess: preview })
-  const people = docs as TeamMember[]
+  // a card shows only once its portrait is uploaded in the CMS: no empty photo frames
+  const people = (docs as TeamMember[]).filter((p) => mediaOf(p.photo))
   if (!people.length) return null
   const ar = locale === 'ar'
   return (

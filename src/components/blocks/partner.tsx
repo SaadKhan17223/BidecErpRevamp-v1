@@ -147,16 +147,19 @@ function TeamArt({ labels }: { labels: string[] }) {
       </g>
       {labels.map((l, i) => {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / n
-        const x = 210 + Math.cos(a) * 128
+        // wider orbit and a smaller face for long names, so the two lower labels never meet
+        const x = 210 + Math.cos(a) * 150
         const y = 130 + Math.sin(a) * 92
-        const w = Math.max(86, l.length * 9.2 + 30)
+        const long = l.length > 12
+        const fs = long ? 13 : 15.5
+        const w = Math.max(86, l.length * (long ? 7.6 : 9.2) + 30)
         return (
           <g key={i}>
             <path d={`M${x} ${y}L210 130`} stroke={C.line} strokeWidth="1.2" fill="none" />
             <path className="vz-flow" style={{ animationDelay: `${i * 0.5}s` }} pathLength={100} d={`M${x} ${y}L210 130`} stroke={C.sage} strokeWidth="1.4" fill="none" />
             <rect x={x - w / 2} y={y - 17} width={w} height="34" rx="17" fill="#fff" stroke={C.line} />
             <circle cx={x - w / 2 + 16} cy={y} r="4.5" fill={i % 2 ? C.gold : C.sage} />
-            <text x={x - w / 2 + 28} y={y + 5.5} fontSize="15.5" fontWeight="500" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{trs(l)}</text>
+            <text x={x - w / 2 + 28} y={y + 5} fontSize={fs} fontWeight="500" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{trs(l)}</text>
           </g>
         )
       })}
