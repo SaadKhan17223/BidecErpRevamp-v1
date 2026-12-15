@@ -42,7 +42,8 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
       }
     }
   }
-  for (const g of payload.config.globals) {
+  // the globals that exist at this point in the migration history (later ones have no table yet)
+  for (const g of payload.config.globals.filter((x) => ['navigation', 'footer', 'site-settings'].includes(x.slug))) {
     const d = (await payload.findGlobal({ slug: g.slug as never, depth: 0, locale: 'en', draft: true, overrideAccess: true, req })) as Record<string, unknown>
     const { id: _id, createdAt: _c, updatedAt: _u, globalType: _g, ...rest } = d
     const data = walkForCopy(g.fields, rest, visit) as Record<string, unknown>

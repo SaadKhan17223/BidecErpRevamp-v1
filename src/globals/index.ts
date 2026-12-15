@@ -1,8 +1,10 @@
 import type { Field, GlobalConfig } from 'payload'
 
-import { allow, anyone } from '@/access'
+import { allow, allowField, anyone } from '@/access'
 import { linkFields } from '@/fields'
 import { revalidateGlobal } from '@/hooks'
+
+import { EmailSettings } from './EmailSettings'
 
 const linkGroup = (name: string, label?: string): Field => ({ name, label, type: 'group', fields: linkFields({ required: true }) })
 
@@ -97,6 +99,7 @@ export const SiteSettings: GlobalConfig = {
     { name: 'socials', type: 'array', fields: [{ name: 'platform', type: 'select', required: true, options: ['linkedin', 'x', 'facebook', 'instagram', 'youtube'] }, { name: 'url', type: 'text', required: true }] },
     {
       name: 'enquiries',
+      access: { read: allowField('manageSettings') },
       type: 'group',
       fields: [
         { name: 'notifyEmails', type: 'array', fields: [{ name: 'email', type: 'email', required: true }] },
@@ -136,4 +139,4 @@ export const SiteSettings: GlobalConfig = {
   hooks: { afterChange: [revalidateGlobal] },
 }
 
-export const GLOBALS = [Navigation, Footer, SiteSettings]
+export const GLOBALS = [Navigation, Footer, SiteSettings, EmailSettings]

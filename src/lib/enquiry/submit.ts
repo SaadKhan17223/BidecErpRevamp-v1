@@ -82,21 +82,38 @@ async function notify(payload: Payload, doc: Record<string, unknown>, fetchImpl:
   const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })
   const recipients = (settings.enquiries?.notifyEmails ?? []).map((r) => r.email).filter(Boolean)
   const webhook = settings.enquiries?.crmWebhookUrl
-  const summary = ['fullName', 'email', 'phone', 'company', 'country', 'industry', 'currentErp', 'users', 'timeline', 'solutionInterest', 'kind', 'objectives', 'sourcePath']
+  const summary = ['fullName', 'email', 'phone', 'company', 'country', 'industry', 'currentErp', 'users', 'timeline', 'solutionInterest', 'kind', 'objectives', 'sourcePath', 'locale']
     .map((k) => `${k}: ${doc[k] ?? '—'}`)
     .join('\n')
   let delivered = false
-  try {
-    if (recipients.length && payload.email) {
-      await payload.sendEmail({ to: recipients, subject: `New ${doc.kind} enquiry: ${doc.company}`, text: summary })
+  const { mailSettings, sendMail } = await import('@/lib/mail')
+  const mail = await mailSettings(payload)
+  if (mail.enabled && recipients.length) {
+    try {
+      await sendMail(payload, { to: recipients, subject: `New ${doc.kind} enquiry: ${doc.company}`, text: summary, replyTo: String(doc.email ?? '') || undefined }, mail)
       delivered = true
+    } catch (err) {
+      payload.logger.error({ err }, 'Enquiry email failed; enquiry is stored and flagged notified=false')
     }
-    if (webhook && /^https:\/\//.test(webhook)) {
+    // the visitor's confirmation, in the language they wrote in
+    try {
+      const locale = doc.locale === 'ar' ? 'ar' : 'en'
+      const reply = (await payload.findGlobal({ slug: 'email-settings', depth: 0, locale, overrideAccess: true })) as unknown as Record<string, unknown>
+      if (reply.autoReply && doc.email) {
+        const body = String(reply.autoReplyBody ?? '').replaceAll('{name}', String(doc.fullName ?? ''))
+        await sendMail(payload, { to: String(doc.email), subject: String(reply.autoReplySubject ?? 'BidecERP'), text: body, replyTo: recipients[0] }, mail)
+      }
+    } catch (err) {
+      payload.logger.warn({ err }, 'Enquiry confirmation to the visitor failed')
+    }
+  }
+  if (webhook && /^https:\/\//.test(webhook)) {
+    try {
       const res = await fetchImpl(webhook, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: doc.id, ...doc, ipHash: undefined }) })
       delivered = delivered || res.ok
+    } catch (err) {
+      payload.logger.error({ err }, 'Enquiry webhook failed')
     }
-  } catch (err) {
-    payload.logger.error({ err }, 'Enquiry notification failed; enquiry is stored and flagged notified=false')
   }
   return delivered
 }

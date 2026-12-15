@@ -8,10 +8,12 @@ import * as migration_20261214_160000_production_content from './20261214_160000
 import * as migration_20261214_170000_team_fix from './20261214_170000_team_fix';
 import * as migration_20261214_191746_impact_why_packages from './20261214_191746_impact_why_packages';
 import * as migration_20261214_192956_hero_facts from './20261214_192956_hero_facts';
+import * as migration_20261215_010000_partner_sections from './20261215_010000_partner_sections';
 import * as migration_20261215_020000_hero_facts_data from './20261215_020000_hero_facts_data';
 import * as migration_20261215_030000_simpler_menu from './20261215_030000_simpler_menu';
 import * as migration_20261215_040000_arabic_content from './20261215_040000_arabic_content';
-import * as migration_20261215_010000_partner_sections from './20261215_010000_partner_sections';
+import * as migration_20261215_160945_email_settings from './20261215_160945_email_settings';
+import * as migration_20261215_170000_arabic_content_refresh from './20261215_170000_arabic_content_refresh';
 
 export const migrations = [
   {
@@ -67,7 +69,7 @@ export const migrations = [
   {
     up: migration_20261215_010000_partner_sections.up,
     down: migration_20261215_010000_partner_sections.down,
-    name: '20261215_010000_partner_sections'
+    name: '20261215_010000_partner_sections',
   },
   {
     up: migration_20261215_020000_hero_facts_data.up,
@@ -83,5 +85,15 @@ export const migrations = [
     up: migration_20261215_040000_arabic_content.up,
     down: migration_20261215_040000_arabic_content.down,
     name: '20261215_040000_arabic_content',
+  },
+  {
+    up: migration_20261215_160945_email_settings.up,
+    down: migration_20261215_160945_email_settings.down,
+    name: '20261215_160945_email_settings'
+  },
+  {
+    up: migration_20261215_170000_arabic_content_refresh.up,
+    down: migration_20261215_170000_arabic_content_refresh.down,
+    name: '20261215_170000_arabic_content_refresh',
   },
 ];

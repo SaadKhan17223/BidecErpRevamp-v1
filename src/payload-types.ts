@@ -125,11 +125,13 @@ export interface Config {
     navigation: Navigation;
     footer: Footer;
     'site-settings': SiteSetting;
+    'email-settings': EmailSetting;
   };
   globalsSelect: {
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'email-settings': EmailSettingsSelect<false> | EmailSettingsSelect<true>;
   };
   locale: 'en' | 'ar';
   widgets: {
@@ -6111,6 +6113,75 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
+ * Where contact-form enquiries are emailed, the mailbox that sends them, the reply visitors receive and the spam check. Recipients are set in Site settings → Enquiries.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-settings".
+ */
+export interface EmailSetting {
+  id: number;
+  /**
+   * Off: enquiries are still saved in Enquiries, but no email is sent.
+   */
+  enabled?: boolean | null;
+  /**
+   * e.g. smtp.gmail.com, smtp.office365.com, smtp.zoho.com, smtp.hostinger.com, smtp-relay.brevo.com
+   */
+  smtpHost?: string | null;
+  /**
+   * 587 (STARTTLS) or 465 (SSL)
+   */
+  smtpPort?: number | null;
+  smtpSecurity?: ('auto' | 'ssl' | 'starttls') | null;
+  /**
+   * Usually the full mailbox address.
+   */
+  smtpUser?: string | null;
+  smtpPassword?: string | null;
+  /**
+   * Ticked when a value is stored (it is never shown).
+   */
+  smtpPasswordSet?: boolean | null;
+  /**
+   * Type to set or change it. For Gmail and Microsoft 365 use an app password. Leave empty to keep the saved one.
+   */
+  smtpPasswordNew?: string | null;
+  smtpPasswordClear?: boolean | null;
+  fromName?: string | null;
+  /**
+   * Must be the mailbox above or an alias it may send as.
+   */
+  fromAddress?: string | null;
+  autoReply?: boolean | null;
+  autoReplySubject?: string | null;
+  /**
+   * {name} is replaced with the visitor’s name. Write it in each language (switch the language at the top).
+   */
+  autoReplyBody?: string | null;
+  /**
+   * Free at dash.cloudflare.com → Turnstile → Add site. Leave empty to turn the check off (the hidden honeypot and rate limit still apply).
+   */
+  turnstileSiteKey?: string | null;
+  turnstileSecretKey?: string | null;
+  /**
+   * Ticked when a value is stored (it is never shown).
+   */
+  turnstileSecretKeySet?: boolean | null;
+  /**
+   * From the same Turnstile widget. Leave empty to keep the saved one.
+   */
+  turnstileSecretKeyNew?: string | null;
+  turnstileSecretKeyClear?: boolean | null;
+  /**
+   * Empty: your own CMS email.
+   */
+  testTo?: string | null;
+  sendTest?: boolean | null;
+  lastTest?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "navigation_select".
  */
@@ -6259,6 +6330,37 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-settings_select".
+ */
+export interface EmailSettingsSelect<T extends boolean = true> {
+  enabled?: T;
+  smtpHost?: T;
+  smtpPort?: T;
+  smtpSecurity?: T;
+  smtpUser?: T;
+  smtpPassword?: T;
+  smtpPasswordSet?: T;
+  smtpPasswordNew?: T;
+  smtpPasswordClear?: T;
+  fromName?: T;
+  fromAddress?: T;
+  autoReply?: T;
+  autoReplySubject?: T;
+  autoReplyBody?: T;
+  turnstileSiteKey?: T;
+  turnstileSecretKey?: T;
+  turnstileSecretKeySet?: T;
+  turnstileSecretKeyNew?: T;
+  turnstileSecretKeyClear?: T;
+  testTo?: T;
+  sendTest?: T;
+  lastTest?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

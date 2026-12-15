@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 
 import { allowedOrigins, env } from '@/env'
 import { submitEnquiry } from '@/lib/enquiry/submit'
+import { mailSettings } from '@/lib/mail'
 
 const MAX_BYTES = 20_000
 
@@ -29,7 +30,7 @@ export async function POST(req: NextRequest) {
       payload,
       ip: ip ?? null,
       salt: env.IP_HASH_SALT ?? 'development-salt-only',
-      turnstileSecret: env.TURNSTILE_SECRET_KEY,
+      turnstileSecret: (await mailSettings(payload)).turnstileSecret,
     })
     const { status, ...rest } = result
     return NextResponse.json(rest, { status })

@@ -6,12 +6,12 @@ import { Button } from '@/components/ui/Button'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { IndexList } from '@/components/ui/IndexList'
 import { Section } from '@/components/ui/Section'
-import { env } from '@/env'
 import type { Locale } from '@/i18n/config'
 import { localePrefix } from '@/i18n/config'
 import { labels } from '@/i18n/labels'
 import { ui } from '@/i18n/ui'
 import { tl } from '@/i18n/builtin'
+import { mailSettings } from '@/lib/mail'
 import { getArticles, getDoc, getGlobal, getPayloadClient } from '@/lib/cms'
 import { pathFor } from '@/lib/paths'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -113,7 +113,7 @@ export async function ContactTemplate({ doc, ctx }: { doc: Page; ctx: Ctx }) {
         <div className="grid-page gap-y-12">
           <div className="enq-wrap col-span-full lg:col-span-7" data-page="contact">
             <h2 id="form-title" className="sr-only">{FORM_TEXT[ctx.locale].submit}</h2>
-            <EnquiryForm text={text} thankYouHref={pathFor('pages', 'thank-you', ctx.locale)} locale={ctx.locale} turnstileSiteKey={env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
+            <EnquiryForm text={text} thankYouHref={pathFor('pages', 'thank-you', ctx.locale)} locale={ctx.locale} turnstileSiteKey={(await mailSettings(await getPayloadClient())).turnstileSiteKey} />
           </div>
           <aside className="enq-aside col-span-full lg:col-start-9 lg:col-span-4">
             <address className="not-italic">
