@@ -1,3 +1,4 @@
+import { VisualDefs } from '@/components/visuals/iso'
 import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
@@ -86,6 +87,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <link rel="modulepreload" href="/assets/moments/lib.js" />
       </head>
       <body>
+        <VisualDefs />
         <Header locale={locale} />
         {preview && <PreviewBar t={t} />}
         <main id="top">{children}</main>

@@ -88,10 +88,20 @@ export function Tag({ at, children, tone = 'paper', w = 0 }: { at: Pt; children:
   )
 }
 
-/** Shared defs every visual uses (shadow, glows). */
+/**
+ * Shared defs every visual uses (shadow, glows), rendered once per page by
+ * <VisualDefs /> in the layout. A copy per drawing gave the page many elements
+ * with the same id, and the first one could sit in a hidden menu; on phones the
+ * browser then dropped every shape that pointed at it.
+ */
 export function Defs() {
+  return null
+}
+
+export function VisualDefs() {
   return (
-    <defs>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }}>
+      <defs>
       <filter id="vz-shadow" x="-30%" y="-30%" width="160%" height="180%">
         <feDropShadow dx="0" dy="6" stdDeviation="7" floodColor="#1b2a22" floodOpacity=".14" />
       </filter>
@@ -103,7 +113,8 @@ export function Defs() {
         <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
         <stop offset="1" stopColor="#dfe9e4" stopOpacity=".55" />
       </linearGradient>
-    </defs>
+      </defs>
+    </svg>
   )
 }
 

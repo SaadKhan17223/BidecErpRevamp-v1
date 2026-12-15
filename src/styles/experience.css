@@ -492,9 +492,10 @@ body.nf { margin: 0; min-height: 100vh; background: radial-gradient(70% 60% at 8
 
 .hero--night .hero__art { background: none !important; box-shadow: none !important; overflow: visible; }
 .hero--night .hero__art--eco { overflow: visible; }
-.hero--night .eco { -webkit-mask-image: radial-gradient(75% 70% at 50% 48%, #000 55%, transparent 100%); mask-image: radial-gradient(75% 70% at 50% 48%, #000 55%, transparent 100%); }
+.hero--night .eco { inset: -14% -12% -12% -22%; -webkit-mask-image: radial-gradient(62% 60% at 54% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(62% 60% at 54% 50%, #000 62%, transparent 100%); }
+.hero--night .hero__text { position: relative; z-index: 2; }
+.hero--night .hero__art--eco > .ly-piece--note { z-index: 3; }
 .hero--night .hero__art--eco > .ly-piece--note { left: -28px !important; bottom: 34px !important; }
-.hero--night .eco__poster path { fill: rgb(255 255 255 / .9); }
 .hero--night h1.hn-title { color: #f4f3ec; font-size: clamp(44px, 4.9vw, 74px); line-height: .98; letter-spacing: -.045em; }
 .hn-line { display: block; overflow: clip; padding-bottom: .2em; margin-bottom: -.2em; }
 .hn-line > span { display: block; width: fit-content; animation: hn-rise 1.1s calc(.15s + var(--i) * .16s) cubic-bezier(.2,.75,.15,1) both; }
@@ -555,3 +556,4 @@ html.film-on .hero--night :is(.hn-line > span, .hero__lead, .btn-row, .hero__pro
   .hero--night h1.hn-title { font-size: clamp(40px, 4.4vw, 64px); }
   .hero--night .hero__lead { font-size: 17px; }
 }
+@media (min-width: 1024px) and (max-width: 1279px) { .hero--night .hero__art--eco > .ly-piece--note { bottom: -6px !important; left: -48px !important; width: 250px !important; } }
