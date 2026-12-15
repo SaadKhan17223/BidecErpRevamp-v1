@@ -18,6 +18,18 @@ type Deps = {
   fetchImpl?: typeof fetch
 }
 
+/** The visitor's language for the form's messages (the schema's words are English). */
+const AR: Record<string, string> = {
+  'Please enter your name': 'يرجى إدخال اسمك',
+  'Please enter a valid business email': 'يرجى إدخال بريد إلكتروني صحيح للعمل',
+  'Please enter a valid phone number': 'يرجى إدخال رقم هاتف صحيح',
+  'Please enter your company': 'يرجى إدخال اسم شركتك',
+  'Please agree to the privacy policy so we can reply': 'يرجى الموافقة على سياسة الخصوصية لنتمكن من الرد عليك',
+  'Spam check failed. Please reload the page and try again.': 'لم يجتز الطلب فحص الحماية. يرجى إعادة تحميل الصفحة والمحاولة مرة أخرى.',
+  'Too many submissions. Please try again in a few minutes or email us.': 'عدد كبير من الطلبات. يرجى المحاولة بعد بضع دقائق أو مراسلتنا بالبريد الإلكتروني.',
+}
+export const say = (raw: unknown, msg: string) => ((raw as { locale?: unknown } | null)?.locale === 'ar' ? (AR[msg] ?? 'يرجى مراجعة هذا الحقل') : msg)
+
 export const hashIp = (ip: string, salt: string) => createHash('sha256').update(`${salt}:${ip}`).digest('hex')
 
 const verifyTurnstile = async (token: string | undefined, secret: string, ip: string | null, fetchImpl: typeof fetch) => {
@@ -38,7 +50,7 @@ export async function submitEnquiry(raw: unknown, deps: Deps): Promise<SubmitRes
   const parsed = enquirySchema.safeParse(raw)
   if (!parsed.success) {
     const errors: Record<string, string> = {}
-    for (const issue of parsed.error.issues) errors[String(issue.path[0] ?? 'form')] ??= issue.message
+    for (const issue of parsed.error.issues) errors[String(issue.path[0] ?? 'form')] ??= say(raw, issue.message)
     return { ok: false, status: 400, errors }
   }
   const data = parsed.data
@@ -48,7 +60,7 @@ export async function submitEnquiry(raw: unknown, deps: Deps): Promise<SubmitRes
 
   const fetchImpl = deps.fetchImpl ?? fetch
   if (deps.turnstileSecret && !(await verifyTurnstile(data.turnstileToken, deps.turnstileSecret, deps.ip, fetchImpl))) {
-    return { ok: false, status: 403, message: 'Spam check failed. Please reload the page and try again.' }
+    return { ok: false, status: 403, message: say(raw, 'Spam check failed. Please reload the page and try again.') }
   }
 
   const ipHash = deps.ip ? hashIp(deps.ip, deps.salt) : null
@@ -60,7 +72,7 @@ export async function submitEnquiry(raw: unknown, deps: Deps): Promise<SubmitRes
       overrideAccess: true,
     })
     if (totalDocs >= RATE_LIMIT.max) {
-      return { ok: false, status: 429, message: 'Too many submissions. Please try again in a few minutes or email us.' }
+      return { ok: false, status: 429, message: say(raw, 'Too many submissions. Please try again in a few minutes or email us.') }
     }
   }
 

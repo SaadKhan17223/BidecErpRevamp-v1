@@ -9,10 +9,16 @@ const PRIORITY: Record<string, number> = { pages: 0.8, services: 0.8, 'real-esta
 /** XML sitemap of published, indexable pages; regenerated when content is published. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [entries, settings] = await Promise.all([getPublishedEntries(), getGlobal('site-settings', 'en')])
-  return entries.map((e) => ({
-    url: abs(e.path),
-    lastModified: e.updatedAt,
-    priority: e.path === '/' ? 1 : PRIORITY[e.collection],
-    alternates: settings.arabicPublic ? { languages: { en: abs(e.path), ar: abs(alternatePath(e.path, 'en')) } } : undefined,
-  }))
+  return entries.flatMap((e) => {
+    const en = abs(e.path)
+    const ar = abs(alternatePath(e.path, 'en'))
+    const base = { lastModified: e.updatedAt, priority: e.path === '/' ? 1 : PRIORITY[e.collection] }
+    if (!settings.arabicPublic) return [{ url: en, ...base }]
+    // each language is its own entry, both naming the pair (Google's hreflang rule)
+    const alternates = { languages: { en, ar } }
+    return [
+      { url: en, ...base, alternates },
+      { url: ar, ...base, alternates },
+    ]
+  })
 }

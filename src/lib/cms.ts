@@ -175,7 +175,14 @@ export async function getDoc<T = Record<string, unknown>>(collection: DocCollect
       draft: preview && collection !== 'categories' && collection !== 'tags',
       overrideAccess: preview,
     })
-    return (res.docs[0] as T | undefined) ?? null
+    if (res.docs[0] || locale === 'en') return (res.docs[0] as T | undefined) ?? null
+    // Arabic not written yet (a new page has only its English slug): find it by the English
+    // slug and show it with English as the fallback, rather than a 404.
+    const en = await payload.find({ collection, where: { slug: { equals: slug } }, locale: 'en', depth: 0, limit: 1, draft: preview && collection !== 'categories' && collection !== 'tags', overrideAccess: preview, select: { slug: true } as never })
+    const id = (en.docs[0] as { id?: number } | undefined)?.id
+    if (!id) return null
+    const doc = await payload.findByID({ collection, id, locale, fallbackLocale: 'en', depth: 2, draft: preview && collection !== 'categories' && collection !== 'tags', overrideAccess: preview, disableErrors: true })
+    return (doc as T | null) ?? null
   })
 }
 

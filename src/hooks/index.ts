@@ -95,7 +95,8 @@ export const auditDelete: CollectionAfterDeleteHook = async ({ collection, doc, 
 export const revalidateTags = async (tags: string[], log?: (msg: string) => void) => {
   try {
     const { revalidateTag } = await import('next/cache')
-    for (const tag of tags) revalidateTag(tag, 'max')
+    // expire: 0 — the next visit renders fresh, so an editor sees a publish at once (no stale first view)
+    for (const tag of tags) revalidateTag(tag, { expire: 0 })
   } catch {
     log?.(`Skipped revalidation outside Next.js runtime: ${tags.join(', ')}`)
   }

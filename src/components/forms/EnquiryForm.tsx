@@ -106,7 +106,7 @@ export function EnquiryForm({ text, thankYouHref, kind = 'consultation', locale,
       )}
       <div className="md:col-span-2">{f('objectives', <Textarea name="objectives" rows={5} />)}</div>
       {/* Honeypot: hidden from people and assistive technology. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+      <div aria-hidden="true" className="absolute h-px w-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)] opacity-0">
         <label htmlFor="enq-website">{locale === 'ar' ? 'الموقع الإلكتروني' : 'Website'}</label>
         <input id="enq-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>

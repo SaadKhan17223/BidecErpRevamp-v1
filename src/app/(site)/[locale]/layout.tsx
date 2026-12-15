@@ -30,7 +30,8 @@ import { KitRuntime } from "@/components/kit/KitRuntime";
 const KIT_TOKENS = `:root{--p-bg:#f7f7f2;--p-surface:#ecede8;--p-ink:#202522;--p-muted:#5f6764;--p-accent:#66907c;--p-accent-ink:#111111;--p-action:#66907c;--p-action-ink:#111111;--p-inv-bg:#202522;--p-inv-surface:#2c312e;--p-inv-ink:#f7f7f2;--p-inv-muted:#9ea09c;--p-inv-accent:#729b88;--p-inv-accent-ink:#111111;--p-inv-action:#729b88;--p-inv-action-ink:#111111;--font-display:var(--font-manrope),system-ui,sans-serif;--font-text:var(--font-manrope),system-ui,sans-serif;--font-mono:var(--font-plex-mono),ui-monospace,Menlo,monospace;--display-weight:500;--display-tracking:-0.035em;--display-tracking-xl:-0.045em;--ly-scale:0.97}@media (max-width:639px){:root{--ly-scale:0.86}}`;
 const HEAD = `document.documentElement.classList.add('m-enter','mo-js');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500)`;
 
-export const dynamicParams = false;
+// No `dynamicParams = false` here: it also applies to every page below, so content published after a build would 404 until the next build. Unknown locales are refused in the layout (isLocale → notFound).
+export const dynamicParams = true;
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
 
 export const viewport: Viewport = {

@@ -200,3 +200,5 @@ html[dir="rtl"] .m-arrow { transform: scaleX(-1); }
 html[dir="rtl"] .steps-list__n { display: inline-block; }
 html[dir="rtl"] :is(.btn--arrow, .link)::after { content: "\2190"; }
 html[dir="rtl"][data-buttons] .btn:hover::after, html[dir="rtl"] :is(.btn--arrow, .link):is(:hover, :focus-visible)::after { transform: translateX(-3px) !important; }
+/* Arabic letters join: tracking pulls words apart, so Arabic pages set none */
+html[lang="ar"] body :not(svg, svg *) { letter-spacing: 0 !important; }
