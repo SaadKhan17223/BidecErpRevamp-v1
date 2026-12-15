@@ -114,7 +114,7 @@ export function ImpactStatsSection({ block, ctx }: { block: BlockOf<'impact-stat
   if (!items.length) return null
   return (
     <>
-      <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow="" title={block.heading} intro={block.intro} tone={dark(ctx)} />
+      <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={ctx.index ? 'Track record' : ''} title={block.heading} intro={block.intro} tone={dark(ctx)} />
       <ul className={cx('imp', items.length === 3 && 'imp--three')}>
         {items.map((s, i) => (
           <li key={s.id ?? i} className="imp__card" data-rise="" style={rise(i)}>
@@ -148,14 +148,14 @@ function TeamArt({ labels }: { labels: string[] }) {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / n
         const x = 210 + Math.cos(a) * 128
         const y = 130 + Math.sin(a) * 92
-        const w = Math.max(70, l.length * 7.4 + 22)
+        const w = Math.max(86, l.length * 9.2 + 30)
         return (
           <g key={i}>
             <path d={`M${x} ${y}L210 130`} stroke={C.line} strokeWidth="1.2" fill="none" />
             <path className="vz-flow" style={{ animationDelay: `${i * 0.5}s` }} pathLength={100} d={`M${x} ${y}L210 130`} stroke={C.sage} strokeWidth="1.4" fill="none" />
-            <rect x={x - w / 2} y={y - 14} width={w} height="28" rx="14" fill="#fff" stroke={C.line} />
-            <circle cx={x - w / 2 + 14} cy={y} r="4" fill={i % 2 ? C.gold : C.sage} />
-            <text x={x - w / 2 + 24} y={y + 4.5} fontSize="12.5" fontWeight="500" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{l}</text>
+            <rect x={x - w / 2} y={y - 17} width={w} height="34" rx="17" fill="#fff" stroke={C.line} />
+            <circle cx={x - w / 2 + 16} cy={y} r="4.5" fill={i % 2 ? C.gold : C.sage} />
+            <text x={x - w / 2 + 28} y={y + 5.5} fontSize="15.5" fontWeight="500" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{l}</text>
           </g>
         )
       })}
@@ -180,7 +180,7 @@ function LocalArt({ labels }: { labels: string[] }) {
           <rect x="112" y={76 + i * 36} width="196" height="26" rx="8" fill={C.sageSoft} opacity=".55" />
           <circle className="why-check__dot" cx="128" cy={89 + i * 36} r="8" fill={C.sage} />
           <path className="why-check__dot" d={`M124 ${89 + i * 36}l3 3 5-6`} fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          <text x="144" y={93.5 + i * 36} fontSize="12.5" fontWeight="500" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{l}</text>
+          <text x="144" y={94.5 + i * 36} fontSize="15" fontWeight="500" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{l}</text>
         </g>
       ))}
       <g transform="translate(270 186)">
@@ -226,7 +226,7 @@ function LifecycleArt({ labels }: { labels: string[] }) {
       {labels.map((l, i) => (
         <g key={i}>
           <circle cx={xs[i]} cy="100" r="11" fill={i === labels.length - 1 ? C.gold : '#fff'} stroke={i === labels.length - 1 ? C.gold : C.sage} strokeWidth="2.5" />
-          <text x={xs[i]} y={i % 2 ? 150 : 62} textAnchor="middle" fontSize="13" fontWeight="600" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{l}</text>
+          <text x={xs[i]} y={i % 2 ? 152 : 60} textAnchor="middle" fontSize="16" fontWeight="600" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{l}</text>
         </g>
       ))}
     </svg>
@@ -248,7 +248,7 @@ export function WhyPartnerSection({ block, ctx }: { block: BlockOf<'why-partner'
   const panels = block.panels ?? []
   return (
     <>
-      <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow="" title={block.heading} intro={block.intro} tone={dark(ctx)} />
+      <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={ctx.index ? 'Why BidecERP' : ''} title={block.heading} intro={block.intro} tone={dark(ctx)} />
       <ul className="why">
         {panels.map((p, i) => (
           <li key={p.id ?? i} className={cx('why__panel', `why__panel--${p.picture}`)} data-rise="" style={rise(i)}>
@@ -297,7 +297,7 @@ export function PackagesSection({ block, ctx }: { block: BlockOf<'packages'>; ct
   const pkgs = block.packages ?? []
   return (
     <>
-      <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow="" title={block.heading} intro={block.intro} tone={dark(ctx)} />
+      <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={ctx.index ? 'Packages' : ''} title={block.heading} intro={block.intro} tone={dark(ctx)} />
       <ul className={cx('pkg', pkgs.length === 2 && 'pkg--two')}>
         {pkgs.map((p, i) => {
           const l = resolveLink(p.link as CMSLink, ctx.locale)

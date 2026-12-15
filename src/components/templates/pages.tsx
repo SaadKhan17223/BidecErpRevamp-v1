@@ -187,6 +187,7 @@ export async function BlogTemplate({ doc, ctx, archive }: { doc: Page; ctx: Ctx;
         </div>
       )}
       <Section compact>
+        <h2 className="sr-only">Articles</h2>
         {articles.length ? (
           <IndexList
             items={articles.map((a) => ({

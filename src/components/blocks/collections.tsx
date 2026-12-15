@@ -36,6 +36,8 @@ export async function CollectionSection({ block, ctx }: { block: BlockOf<'collec
   return (
     <>
       <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={block.eyebrow ?? ''} title={block.heading} intro={block.intro} tone={t} />
+      {/* a list with no visible heading still needs one for screen readers (no jump from h1 to h3) */}
+      {!block.heading && <h2 className="sr-only">{block.source.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())}</h2>}
       {!items.length ? (
         <Empty ctx={ctx} what={`published ${block.source.replace('-', ' ')}`} />
       ) : block.layout === 'rail' ? (
