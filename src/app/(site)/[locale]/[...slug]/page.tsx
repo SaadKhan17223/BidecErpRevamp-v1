@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
+import { setRenderLocale } from '@/i18n/render-locale'
 import { notFound } from 'next/navigation'
 
 import { ArticleTemplate, CaseStudyTemplate, IndustryTemplate, ModuleTemplate, OdooServiceTemplate, PlatformTemplate, ServiceTemplate } from '@/components/templates/details'
 import { BlogTemplate, PageTemplate } from '@/components/templates/pages'
-import { isLocale, type Locale } from '@/i18n/config'
+import { isLocale, LOCALES, type Locale } from '@/i18n/config'
 import { getDoc, getGlobal, isPreview, publishedSlugs } from '@/lib/cms'
 import { pathFor, type RoutableCollection } from '@/lib/paths'
 import { buildMetadata } from '@/lib/seo'
@@ -20,7 +21,10 @@ export const dynamicParams = true
 /** Pre-render every published document; anything published later renders on first request and is cached. */
 export async function generateStaticParams() {
   const out: Array<{ locale: string; slug: string[] }> = []
-  const add = (path: string) => out.push({ locale: 'en', slug: path.split('/').filter(Boolean) })
+  // Both languages share one slug per document, so every page is built in English and Arabic.
+  const add = (path: string) => {
+    for (const locale of LOCALES) out.push({ locale, slug: path.split('/').filter(Boolean) })
+  }
   try {
     for (const c of ['pages', 'services', 'platforms', 'odoo-services', 'real-estate-modules', 'industries', 'case-studies', 'articles'] as const) {
       for (const slug of await publishedSlugs(c)) if (!(c === 'pages' && slug === 'home')) add(pathFor(c, slug))
@@ -48,6 +52,7 @@ async function load(locale: Locale, segments: string[]): Promise<{ collection: R
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params
+  if (isLocale(locale)) setRenderLocale(locale)
   if (!isLocale(locale)) return {}
   const hit = await load(locale, slug)
   if (!hit) return {}
@@ -90,6 +95,7 @@ export default async function CatchAll(props: Params) {
 
 async function CatchAllInner({ params }: Params) {
   const { locale, slug } = await params
+  if (isLocale(locale)) setRenderLocale(locale)
   if (!isLocale(locale)) notFound()
   const [hit, preview] = await Promise.all([load(locale, slug), isPreview()])
   if (!hit) notFound()

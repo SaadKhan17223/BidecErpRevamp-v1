@@ -1,7 +1,9 @@
 import { localePrefix, type Locale } from '@/i18n/config'
+import { LanguageSwitch } from './LanguageSwitch'
 import { ui } from '@/i18n/ui'
 import { getGlobal, isPreview, resolveLink } from '@/lib/cms'
 import { pageVisual } from '@/components/visuals'
+import { al } from '@/i18n/builtin'
 
 const Chev = () => (
   <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
@@ -31,7 +33,6 @@ export async function Header({ locale }: { locale: Locale }) {
   })
   const cta = resolveLink(nav.primaryCta, locale)
   const arabicVisible = Boolean(settings.arabicPublic) || preview
-  const otherLocale = locale === 'en' ? 'ar' : 'en'
 
   return (
     <header className="nav nav--tone">
@@ -39,7 +40,7 @@ export async function Header({ locale }: { locale: Locale }) {
         <a className="skip-link" href="#top">
           {t.skipToContent}
         </a>
-        <a className="nav__logo" href={home} aria-label="BidecERP home">
+        <a className="nav__logo" href={home} aria-label={al('BidecERP home')}>
           {/* The supplied logo, unaltered; white artwork, so it only sits on dark grounds. */}
           <img src="/brand/bidecerp-logo-white.png" alt="BidecERP" width={1167} height={208} />
         </a>
@@ -80,9 +81,7 @@ export async function Header({ locale }: { locale: Locale }) {
         </nav>
         <div className="nav__actions">
           {arabicVisible && (
-            <a className="nav__link" href={localePrefix(otherLocale) || '/'} hrefLang={otherLocale} lang={otherLocale} aria-label={t.switchLanguageLabel}>
-              {t.switchLanguage}
-            </a>
+            <LanguageSwitch locale={locale} label={t.switchLanguage} ariaLabel={t.switchLanguageLabel} />
           )}
           {cta && (
             <a className="btn btn--primary" href={cta.href}>

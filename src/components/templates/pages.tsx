@@ -11,6 +11,7 @@ import type { Locale } from '@/i18n/config'
 import { localePrefix } from '@/i18n/config'
 import { labels } from '@/i18n/labels'
 import { ui } from '@/i18n/ui'
+import { tl } from '@/i18n/builtin'
 import { getArticles, getDoc, getGlobal, getPayloadClient } from '@/lib/cms'
 import { pathFor } from '@/lib/paths'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -77,7 +78,7 @@ const FORM_TEXT: Record<Locale, EnquiryFormText> = {
   },
   ar: {
     labels: { fullName: 'الاسم الكامل', email: 'البريد الإلكتروني للعمل', phone: 'الهاتف', company: 'الشركة', country: 'الدولة', industry: 'القطاع', currentErp: 'نظام ERP أو البرنامج الحالي', users: 'عدد المستخدمين التقريبي', timeline: 'الإطار الزمني', solutionInterest: 'الحل المطلوب', objectives: 'ما الذي تريد تحقيقه؟' },
-    interests: { 'erp-consulting': 'استشارات ERP', 'erp-implementation': 'تطبيق ERP', odoo: 'أودو', 'real-estate-erp': 'نظام ERP العقاري', integration: 'التكامل', migration: 'ترحيل البيانات', support: 'الدعم والتحسين', other: 'أخرى' },
+    interests: { 'erp-consulting': 'استشارات ERP', 'erp-implementation': 'تطبيق ERP', odoo: 'Odoo', 'real-estate-erp': 'نظام ERP العقاري', integration: 'التكامل', migration: 'ترحيل البيانات', support: 'الدعم والتحسين', other: 'أخرى' },
     consent: null,
     submit: 'احجز استشارة',
     sending: 'جارٍ الإرسال…',
@@ -187,7 +188,7 @@ export async function BlogTemplate({ doc, ctx, archive }: { doc: Page; ctx: Ctx;
         </div>
       )}
       <Section compact>
-        <h2 className="sr-only">Articles</h2>
+        <h2 className="sr-only">{tl(ctx.locale, 'Articles')}</h2>
         {articles.length ? (
           <IndexList
             items={articles.map((a) => ({

@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 import { Box, C, Defs, Flow, Grid, iso, pathOf, Plate, S, SideLabel, Tag, type Pt } from './iso'
+import { al, trs } from '@/i18n/builtin'
 
 /**
  * One animated isometric scene per industry: the trade's own place (a
@@ -13,7 +14,7 @@ const tr = (d: number, s = 0): CSSProperties => ({ ['--tx' as string]: `${(d * C
 
 function Frame({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <svg className="vz__svg" viewBox="0 0 640 500" role="img" aria-label={label}>
+    <svg className="vz__svg" viewBox="0 0 640 500" role="img" aria-label={al(label)}>
       <Defs />
       <ellipse cx="320" cy="300" rx="300" ry="150" fill="url(#vz-glow)" opacity=".35" />
       <Plate x={-190} y={-170} w={380} d={340} o={O} fill="#f1f5f2" stroke="rgba(102,144,124,.25)" />
@@ -48,16 +49,16 @@ function Card({ at, title, rows, w = 170 }: { at: Pt; title: string; rows: Array
     <g transform={`translate(${at[0]} ${at[1]})`} filter="url(#vz-shadow)" className="vz-float">
       <rect width={w} height={34 + rows.length * 22} rx="12" fill="#fff" stroke="rgba(32,37,34,.08)" />
       <text x="14" y="23" fontSize="11" fontWeight="600" fill="#202522" fontFamily="var(--font-text)">
-        {title}
+        {trs(title)}
       </text>
       {rows.map(([a, b], i) => (
         <g key={a} transform={`translate(14 ${44 + i * 22})`}>
           <text y="0" fontSize="10" fill="#3b4440" fontFamily="var(--font-text)">
-            {a}
+            {trs(a)}
           </text>
           {b && (
             <text x={w - 28} y="0" textAnchor="end" fontSize="10" fontWeight="600" fill="#2f6a52" fontFamily="var(--font-text)">
-              {b}
+              {trs(b)}
             </text>
           )}
         </g>
@@ -279,7 +280,7 @@ export function EcommerceVisual() {
         <rect width="120" height="200" rx="20" fill="#202522" />
         <rect x="8" y="10" width="104" height="180" rx="14" fill="#f7f7f2" />
         <text x="20" y="38" fontSize="10" fontWeight="600" fill="#202522" fontFamily="var(--font-text)">
-          New order
+          {trs('New order')}
         </text>
         <text x="20" y="54" fontSize="9" fill="#5f6764" fontFamily="var(--font-mono)">
           #10482

@@ -7,6 +7,7 @@ import { cx } from '@/lib/cx'
 import type { Platform } from '@/payload-types'
 
 import type { BlockContext, BlockOf } from './types'
+import { tl, trs } from '@/i18n/builtin'
 
 /**
  * Three sections carried over from bidecerp.com: the Odoo track record
@@ -114,7 +115,7 @@ export function ImpactStatsSection({ block, ctx }: { block: BlockOf<'impact-stat
   if (!items.length) return null
   return (
     <>
-      <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={ctx.index ? 'Track record' : ''} title={block.heading} intro={block.intro} tone={dark(ctx)} />
+      <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={ctx.index ? tl(ctx.locale, 'Track record') : ''} title={block.heading} intro={block.intro} tone={dark(ctx)} />
       <ul className={cx('imp', items.length === 3 && 'imp--three')}>
         {items.map((s, i) => (
           <li key={s.id ?? i} className="imp__card" data-rise="" style={rise(i)}>
@@ -155,13 +156,13 @@ function TeamArt({ labels }: { labels: string[] }) {
             <path className="vz-flow" style={{ animationDelay: `${i * 0.5}s` }} pathLength={100} d={`M${x} ${y}L210 130`} stroke={C.sage} strokeWidth="1.4" fill="none" />
             <rect x={x - w / 2} y={y - 17} width={w} height="34" rx="17" fill="#fff" stroke={C.line} />
             <circle cx={x - w / 2 + 16} cy={y} r="4.5" fill={i % 2 ? C.gold : C.sage} />
-            <text x={x - w / 2 + 28} y={y + 5.5} fontSize="15.5" fontWeight="500" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{l}</text>
+            <text x={x - w / 2 + 28} y={y + 5.5} fontSize="15.5" fontWeight="500" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{trs(l)}</text>
           </g>
         )
       })}
       <circle className="vz-ring" cx="210" cy="130" r="30" fill="none" stroke={C.sage} />
       <circle cx="210" cy="130" r="30" fill={C.ink} />
-      <text x="210" y="135" textAnchor="middle" fontSize="15" fontWeight="700" fill="#fff" fontFamily="var(--font-display, Manrope), system-ui" letterSpacing="1">ERP</text>
+      <text x="210" y="135" textAnchor="middle" fontSize="15" fontWeight="700" fill="#fff" fontFamily="var(--font-display, Manrope), system-ui" letterSpacing="1">{trs('ERP')}</text>
     </svg>
   )
 }
@@ -180,7 +181,7 @@ function LocalArt({ labels }: { labels: string[] }) {
           <rect x="112" y={76 + i * 36} width="196" height="26" rx="8" fill={C.sageSoft} opacity=".55" />
           <circle className="why-check__dot" cx="128" cy={89 + i * 36} r="8" fill={C.sage} />
           <path className="why-check__dot" d={`M124 ${89 + i * 36}l3 3 5-6`} fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          <text x="144" y={94.5 + i * 36} fontSize="15" fontWeight="500" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{l}</text>
+          <text x="144" y={94.5 + i * 36} fontSize="15" fontWeight="500" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{trs(l)}</text>
         </g>
       ))}
       <g transform="translate(270 186)">
@@ -226,7 +227,7 @@ function LifecycleArt({ labels }: { labels: string[] }) {
       {labels.map((l, i) => (
         <g key={i}>
           <circle cx={xs[i]} cy="100" r="11" fill={i === labels.length - 1 ? C.gold : '#fff'} stroke={i === labels.length - 1 ? C.gold : C.sage} strokeWidth="2.5" />
-          <text x={xs[i]} y={i % 2 ? 152 : 60} textAnchor="middle" fontSize="16" fontWeight="600" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{l}</text>
+          <text x={xs[i]} y={i % 2 ? 152 : 60} textAnchor="middle" fontSize="16" fontWeight="600" fill={C.ink} fontFamily="var(--font-text, Inter), system-ui">{trs(l)}</text>
         </g>
       ))}
     </svg>
@@ -248,7 +249,7 @@ export function WhyPartnerSection({ block, ctx }: { block: BlockOf<'why-partner'
   const panels = block.panels ?? []
   return (
     <>
-      <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={ctx.index ? 'Why BidecERP' : ''} title={block.heading} intro={block.intro} tone={dark(ctx)} />
+      <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={ctx.index ? tl(ctx.locale, 'Why BidecERP') : ''} title={block.heading} intro={block.intro} tone={dark(ctx)} />
       <ul className="why">
         {panels.map((p, i) => (
           <li key={p.id ?? i} className={cx('why__panel', `why__panel--${p.picture}`)} data-rise="" style={rise(i)}>
@@ -297,7 +298,7 @@ export function PackagesSection({ block, ctx }: { block: BlockOf<'packages'>; ct
   const pkgs = block.packages ?? []
   return (
     <>
-      <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={ctx.index ? 'Packages' : ''} title={block.heading} intro={block.intro} tone={dark(ctx)} />
+      <SectionHeading id={ctx.headingId} index={ctx.index} eyebrow={ctx.index ? tl(ctx.locale, 'Packages') : ''} title={block.heading} intro={block.intro} tone={dark(ctx)} />
       <ul className={cx('pkg', pkgs.length === 2 && 'pkg--two')}>
         {pkgs.map((p, i) => {
           const l = resolveLink(p.link as CMSLink, ctx.locale)

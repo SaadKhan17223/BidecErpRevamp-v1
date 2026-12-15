@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { setRenderLocale } from '@/i18n/render-locale'
 import { notFound } from 'next/navigation'
 
 import { Accordion } from '@/components/ui/Accordion'
@@ -48,6 +49,7 @@ const TYPE = [
 
 export default async function DesignSystemPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
+  if (isLocale(locale)) setRenderLocale(locale)
   if (!isLocale(locale)) notFound()
   if (process.env.NODE_ENV === 'production' && !(await isPreview())) notFound()
   const t = ui(locale)

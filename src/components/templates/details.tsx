@@ -14,6 +14,7 @@ import type { Locale } from '@/i18n/config'
 import { localePrefix } from '@/i18n/config'
 import { labels } from '@/i18n/labels'
 import { ui } from '@/i18n/ui'
+import { al } from '@/i18n/builtin'
 import { getCollectionList, getDoc } from '@/lib/cms'
 import { pathFor, type RoutableCollection } from '@/lib/paths'
 import { articleLd, caseStudyLd, faqLd, graph, serviceLd, softwareLd } from '@/lib/seo'
@@ -283,7 +284,7 @@ export async function CaseStudyTemplate({ doc, ctx }: { doc: CaseStudy; ctx: Ctx
         <Section tone="dark" compact>
           <div className="[display:grid] gap-12 md:grid-cols-3">
             {(doc.metrics ?? []).map((m) => (
-              <Statistic key={m.id ?? m.value} tone="dark" value={m.value} label={m.label} source={m.source} sourceLabel={t.source} />
+              <Statistic key={m.id ?? m.value} tone="dark" value={m.value} label={m.label} source={m.source ? al(m.source) : m.source} sourceLabel={t.source} />
             ))}
           </div>
         </Section>
@@ -329,7 +330,7 @@ export async function ArticleTemplate({ doc, ctx }: { doc: Article; ctx: Ctx }) 
         summary={doc.excerpt}
         meta={
           <p className="label text-ink-muted">
-            {[date && <time key="d" dateTime={doc.publishedAt ?? undefined}>{date}</time>, authors.length ? authors.join(', ') : null, doc.readingMinutes ? `${doc.readingMinutes} ${L.minRead}` : null]
+            {[date && <time key="d" dateTime={doc.publishedAt ?? undefined}>{date}</time>, authors.length ? authors.map((a) => al(a)).join(ctx.locale === 'ar' ? '، ' : ', ') : null, doc.readingMinutes ? `${doc.readingMinutes} ${L.minRead}` : null]
               .filter(Boolean)
               .reduce<React.ReactNode[]>((acc, x, i) => (i ? [...acc, ' · ', x] : [x]), [])}
           </p>

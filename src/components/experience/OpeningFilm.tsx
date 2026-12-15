@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { detectTier } from './quality'
 import { FILM } from './scenes/OpeningScene'
+import { al } from '@/i18n/builtin'
 
 const OpeningCanvas = dynamic(() => import('./OpeningCanvas'), { ssr: false })
 
@@ -107,14 +108,14 @@ export function OpeningFilm() {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: GATE }} />
-      <div className={state === 'skipping' ? 'film is-skipping' : 'film'} data-act={act} data-ready={ready ? '' : undefined} role="dialog" aria-modal="false" aria-label="BidecERP opening film">
+      <div className={state === 'skipping' ? 'film is-skipping' : 'film'} data-act={act} data-ready={ready ? '' : undefined} role="dialog" aria-modal="false" aria-label={al('BidecERP opening film')}>
         <div className="film__stage" aria-hidden="true">
           <OpeningCanvas clock={clock} lite={lite} onReady={() => setReady(true)} />
         </div>
         <ul className="film__words" aria-hidden="true">
           {WORDS.map(([w, x, y], i) => (
             <li key={w} style={{ ['--x' as string]: `${x}%`, ['--y' as string]: `${y}%`, ['--i' as string]: i }}>
-              {w}
+              {al(w)}
             </li>
           ))}
         </ul>
@@ -124,13 +125,13 @@ export function OpeningFilm() {
           <i />
         </div>
         <div className="film__copy" aria-live="polite">
-          <p className="film__line film__line--1">Finance, sales, stock and projects, each in its own system.</p>
-          <p className="film__line film__line--2">BidecERP brings them into one.</p>
+          <p className="film__line film__line--1">{al('Finance, sales, stock and projects, each in its own system.')}</p>
+          <p className="film__line film__line--2">{al('BidecERP brings them into one.')}</p>
         </div>
         <div className="film__title">
           <img src="/brand/bidecerp-logo-white.png" alt="BidecERP" width={1167} height={208} className="film__logo" />
           <p className="film__headline">
-            <span>Complex Operations.</span> <span>One Connected Intelligence.</span>
+            <span>{al('Complex Operations.')}</span> <span>{al('One Connected Intelligence.')}</span>
           </p>
         </div>
         <div className="film__ui">
@@ -138,7 +139,7 @@ export function OpeningFilm() {
             <i style={{ animationDuration: `${FILM.end}s` }} />
           </div>
           <button type="button" className="film__skip" onClick={skip}>
-            Skip intro
+            {al('Skip intro')}
           </button>
         </div>
       </div>

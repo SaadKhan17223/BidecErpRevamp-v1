@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 import { Defs } from './iso'
+import { al, trs } from '@/i18n/builtin'
 
 /** A small 2D kit for the product-style visuals: frames, panels, bars, chips. */
 export const dl = (s: number): CSSProperties => ({ animationDelay: `${s}s` })
@@ -16,7 +17,7 @@ const MONO = 'var(--font-mono, ui-monospace)'
 
 export function Frame({ label, children, glow = true }: { label: string; children: ReactNode; glow?: boolean }) {
   return (
-    <svg className="vz__svg" viewBox="0 0 640 500" role="img" aria-label={label}>
+    <svg className="vz__svg" viewBox="0 0 640 500" role="img" aria-label={al(label)}>
       <Defs />
       {glow && <ellipse cx="320" cy="290" rx="300" ry="170" fill="url(#vz-glow)" opacity=".3" />}
       {children}
@@ -30,12 +31,12 @@ export function Panel({ x, y, w, h, title, meta, dark = false, children, classNa
       <rect width={w} height={h} rx="16" fill={dark ? '#1b211e' : '#fff'} stroke={dark ? 'none' : LINE} filter="url(#vz-shadow)" />
       {title && (
         <text x="18" y="28" fontSize="12" fontWeight="600" fill={dark ? '#e8efe9' : INK} fontFamily={FONT}>
-          {title}
+          {trs(title)}
         </text>
       )}
       {meta && (
         <text x={w - 18} y="28" textAnchor="end" fontSize="10" fill={dark ? '#9fb3a8' : MUTED} fontFamily={MONO}>
-          {meta}
+          {trs(meta)}
         </text>
       )}
       {children}
@@ -46,7 +47,7 @@ export function Panel({ x, y, w, h, title, meta, dark = false, children, classNa
 export function T({ x, y, children, size = 10.5, fill = '#3b4440', weight = 400, anchor, mono = false }: { x: number; y: number; children: ReactNode; size?: number; fill?: string; weight?: number; anchor?: 'start' | 'middle' | 'end'; mono?: boolean }) {
   return (
     <text x={x} y={y} fontSize={size} fill={fill} fontWeight={weight} textAnchor={anchor} fontFamily={mono ? MONO : FONT} letterSpacing={mono ? '.04em' : undefined}>
-      {children}
+      {trs(children)}
     </text>
   )
 }
@@ -58,7 +59,7 @@ export function Chip({ x, y, children, tone = 'sage', w }: { x: number; y: numbe
     <g transform={`translate(${x} ${y})`}>
       <rect width={width} height="18" rx="9" fill={c[0]} />
       <text x={width / 2} y="12.5" textAnchor="middle" fontSize="9.5" fontWeight="600" fill={c[1]} fontFamily={FONT}>
-        {children}
+        {trs(children)}
       </text>
     </g>
   )
@@ -107,7 +108,7 @@ export function Label({ at, children, tone = 'paper' }: { at: [number, number]; 
     <g transform={`translate(${at[0] - width / 2} ${at[1] - 12})`}>
       <rect width={width} height="24" rx="12" fill={bg} stroke={tone === 'paper' ? 'rgba(32,37,34,.12)' : 'none'} filter="url(#vz-shadow)" />
       <text x={width / 2} y="16" textAnchor="middle" fontSize="11" fontWeight="600" fill={fg} fontFamily={FONT}>
-        {children}
+        {trs(children)}
       </text>
     </g>
   )

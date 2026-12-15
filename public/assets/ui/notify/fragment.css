@@ -13,9 +13,9 @@
 .ui-note__ico svg { width: 16px; height: 16px; }
 .ui-note__text { display: grid; flex: 1; min-width: 0; }
 .ui-note__title { display: flex; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 500; line-height: 20px; white-space: nowrap; }
-.ui-note__title time { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--u-soft); }
+.ui-note__title time { margin-inline-start: auto; font-size: 13px; font-weight: 400; color: var(--u-soft); }
 .ui-note__body { font-size: 13px; line-height: 16px; color: var(--u-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ui-note__btn { margin-left: 4px; }
+.ui-note__btn { margin-inline-start: 4px; }
 .ui-note:has(.ui-note__btn) .ui-note__title time { display: none; }
 .ui-note.is-enter { opacity: 0; transform: translateY(-14px) scale(0.98); }
 .ui-note.is-leave { opacity: 0; transform: translateY(8px) scale(0.98); }

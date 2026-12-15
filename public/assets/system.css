@@ -406,7 +406,7 @@ main > :is(.hero, .section--hero) {
 .section-head { max-width: 760px; margin-bottom: var(--head-gap); display: grid; gap: var(--s-4); }
 /* every heading starts on the left line (a centred head among left ones reads as a mistake): the
    old centred head is left-aligned too */
-.section-head--center { text-align: left; justify-items: start; }
+.section-head--center { text-align: start; justify-items: start; }
 /* a head row: the h2 (and its line) left, one link or the section's button at the right line */
 .section-head--split { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
 .section-head--split > div { display: grid; gap: var(--s-4); max-width: 760px; }
@@ -451,7 +451,7 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .btn--secondary:hover { 
 /* the glyph after a label: a chevron (pill) or an arrow (arrow), drawn so every font shows the same */
 html[data-buttons="pill"] .btn--primary::after,
 html[data-buttons="arrow"] :is(.btn--primary, .btn--secondary)::after {
-  content: ""; flex: none; width: 12px; height: 12px; margin-right: -2px; background: currentColor;
+  content: ""; flex: none; width: 12px; height: 12px; margin-inline-end: -2px; background: currentColor;
   -webkit-mask: var(--btn-glyph) center / contain no-repeat; mask: var(--btn-glyph) center / contain no-repeat;
   transition: transform var(--dur) var(--ease);
 }
@@ -465,7 +465,7 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
    a primary button, a pill or a link: <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
    <path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>.
    It replaces the dealt glyph, so a button never shows two */
-.m-arrow { flex: none; width: 12px; height: 12px; margin-right: -2px; overflow: visible;
+.m-arrow { flex: none; width: 12px; height: 12px; margin-inline-end: -2px; overflow: visible;
            fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .btn--xl .m-arrow { width: 0.62em; height: 0.62em; stroke-width: 1.4; }
 :is(.btn, .link, .pill):has(> .m-arrow)::after { content: none; display: none; }
@@ -566,7 +566,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .frame--photo:has(> .card) { padding: clamp(var(--s-5), 5vw, var(--s-8)) clamp(var(--s-4), 4vw, var(--s-7)); }
 .frame--photo > .card { position: relative; z-index: 1; width: min(100%, 480px); }   /* flat: no shadow at rest (ST-97) */
 .frame--cta > .frame__fx { opacity: .85; }
-.frame--lit > .frame__text { z-index: 2; align-self: flex-end; margin-right: auto; width: min(100%, 360px); display: grid; gap: var(--s-5); }
+.frame--lit > .frame__text { z-index: 2; align-self: flex-end; margin-inline-end: auto; width: min(100%, 360px); display: grid; gap: var(--s-5); }
 /* 2:1 on a desktop; a phone gets 2:3, the words at the top and the object smaller and low under
    them (its hero preset), so the facts never touch the object */
 .frame--lit { --ratio: 50%; }
@@ -659,7 +659,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
    wordmark: no mark, the name alone */
 .mark.mark--initial { -webkit-mask: none; mask: none; display: inline-grid; place-items: center; border-radius: calc(var(--r-sm) * 0.75);
   color: var(--accent-ink); font: var(--display-weight, 400) 13px/1 var(--font-display); letter-spacing: 0; }
-.footer__mark .mark, .footer .nav__logo .mark { width: 0.8em; height: 0.8em; margin-right: 0.18em; vertical-align: -0.04em; }
+.footer__mark .mark, .footer .nav__logo .mark { width: 0.8em; height: 0.8em; margin-inline-end: 0.18em; vertical-align: -0.04em; }
 .footer__mark .mark--initial, .footer .nav__logo .mark--initial { width: 1em; height: 1em; font-size: 0.6em; }
 .nav--split .nav__logo .mark--initial { width: 26px; height: 26px; font-size: 15px; }
 .nav__links { display: flex; align-self: stretch; gap: var(--s-1); flex: 1; min-width: 0; }
@@ -715,7 +715,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   .nav__links, .nav__actions { display: none; }
   /* the menu button takes the secondary button's look on a 44px tap area */
   .nav__toggle {
-    display: inline-grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border-radius: var(--r-btn);
+    display: inline-grid; place-items: center; margin-inline-start: auto; width: 44px; height: 44px; border-radius: var(--r-btn);
     border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; flex: none;
   }
   .nav.is-open .nav__links {
@@ -755,9 +755,9 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
    with the menu button 12px after it; the plain words go to the sheet */
 @media (max-width: 1023px) {
   .nav__bar { gap: var(--s-3); }
-  .nav:not(.is-open) .nav__actions { display: flex; margin-left: auto; }
+  .nav:not(.is-open) .nav__actions { display: flex; margin-inline-start: auto; }
   .nav:not(.is-open) .nav__actions > :not(.btn--primary) { display: none; }
-  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: 0; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-inline-start: 0; }
 }
 @media (max-width: 639px) {
   /* a long name (15 characters, "Verdigris Works"), the main button and the menu button fit 342px (390 wide) on
@@ -771,11 +771,11 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
      the first screen shows it once, the hero's (the bar waits until that has scrolled away; without script, twice
      at most, the hero's and the bar's; copy.md rule 5, action-repeat) */
   :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__actions { display: none; }
-  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__toggle { margin-left: auto; }
+  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__toggle { margin-inline-start: auto; }
 }
 /* no script: the sheet cannot open, so the words stay in the bar (it scrolls sideways) and the dead menu button goes */
 @media (scripting: none) and (max-width: 1023px) {
-  .nav__links { display: flex; overflow-x: auto; scrollbar-width: none; margin-right: var(--s-3); padding-right: var(--s-2); border-right: 1px solid var(--line); }   /* stops short of the button, and a hairline marks where the row is cut (it scrolls) */
+  .nav__links { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline-end: var(--s-3); padding-inline-end: var(--s-2); border-right: 1px solid var(--line); }   /* stops short of the button, and a hairline marks where the row is cut (it scrolls) */
   .nav__toggle { display: none; }
 }
 /* a phone leaves the words under 80px of bar ("Bre" at 320): they stay in the footer's columns, the bar keeps the name
@@ -797,7 +797,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   .nav--split .nav__logo { grid-column: 2; grid-row: 1; font-size: 26px; }
   .nav--split .nav__links { grid-column: 1; grid-row: 1; }
   /* the first word starts on the left line (its box, its letters and its underline) */
-  .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link { padding-left: 0; }
+  .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link { padding-inline-start: 0; }
   .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link::before,
   .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link[aria-current="page"]::after { left: 0; }
   .nav--split .nav__actions, .nav--centre .nav__actions { grid-column: 3; grid-row: 1; justify-self: end; }
@@ -866,7 +866,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .card--plan .checks { margin-top: var(--s-2); }
 .badge { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--s-3); border-radius: 999px; vertical-align: middle;
          background: var(--action); color: var(--action-ink); font: 500 var(--t-label)/1 var(--font-text); letter-spacing: 0; }
-.card--plan h3 .badge { margin-left: var(--s-2); }
+.card--plan h3 .badge { margin-inline-start: var(--s-2); }
 
 /* ---------------------------------------------------------------- FAQ
    Every answer is open, always (ST-47, MO-70): no accordion, no +/- marker, nothing changes height.
@@ -922,7 +922,7 @@ html[data-tone="dark"] .footer--dark {
 .footer__address { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); letter-spacing: var(--display-tracking); font-style: normal; }
 .footer__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); font-weight: 500; }
 .footer__nav a:hover { color: var(--action); }
-.footer__nav .socials { margin-left: auto; }
+.footer__nav .socials { margin-inline-start: auto; }
 .footer--visit .footer__legal { margin-top: var(--s-5); border-top: 0; padding-top: 0; }
 /* .footer--statement: the close and the footer in one inset slab on the page's lit ground (sand,
    sky, sage or painting): one big line, one full-width button, then the columns */
@@ -941,7 +941,7 @@ html[data-tone="dark"] .footer--dark {
 .hours { display: grid; grid-template-columns: auto 1fr; gap: var(--s-2) var(--s-5); font-variant-numeric: tabular-nums; }
 .hours dt { color: var(--ink); } .hours dd { margin: 0; }
 .hours .is-today { font-weight: 500; }
-.hours dt.is-today::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: var(--s-2); border-radius: 999px; background: var(--accent); vertical-align: 0.2em; }
+.hours dt.is-today::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-start: var(--s-2); border-radius: 999px; background: var(--accent); vertical-align: 0.2em; }
 /* the visit block (a place, sections.md), on the container's lines. Open by default: the words on the page ground,
    no box (a box as wide as the section on a ground of its own reads as a band to the rhythm check, and a phone's
    padding moves its words off the left line). .visit--card is the panel on --g-alt for the full page, where it
@@ -970,7 +970,7 @@ html[data-tone="dark"] .footer--dark {
 .visit__rows { display: grid; margin: 0; padding: 0; list-style: none; }
 .visit__rows > li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 44px; border-top: 1px solid var(--line); }
 .visit__rows > li > :first-child { color: var(--muted); }
-.visit__rows > li > :last-child { text-align: right; }
+.visit__rows > li > :last-child { text-align: end; }
 @media (min-width: 1024px) {
   .visit--card { --bg: var(--p-surface); --surface: var(--p-bg); --card: var(--p-bg); background: var(--bg); border-radius: var(--r-lg); padding: var(--s-7); }
 }
@@ -979,7 +979,7 @@ html[data-tone="dark"] .footer--dark {
   .visit__cols, .visit--cols .visit__cols { grid-template-columns: minmax(0, 1fr); }
   .visit__address { font-size: 18px; line-height: 28px; }
   .visit__rows > li { align-items: flex-start; flex-direction: column; justify-content: center; gap: 0; padding-block: var(--s-2); }
-  .visit__rows > li > :last-child { text-align: left; }
+  .visit__rows > li > :last-child { text-align: start; }
 }
 /* photo credits: one short line that opens the full list (copy.md), at the end of the legal row:
    <details class="credits"><summary>Photographs via Unsplash and Wikimedia Commons</summary>
@@ -987,7 +987,7 @@ html[data-tone="dark"] .footer--dark {
 .credits { flex-basis: 100%; font-size: var(--t-label); color: var(--muted); }
 .credits > summary { display: inline; cursor: pointer; list-style: none; }
 .credits > summary::-webkit-details-marker { display: none; }
-.credits > summary::after { content: "Credits"; margin-left: var(--s-2); color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.credits > summary::after { content: "Credits"; margin-inline-start: var(--s-2); color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .credits[open] > summary::after { content: "Hide"; }
 .credits > :not(summary) { margin-top: var(--s-2); max-width: 110ch; }
 .credits a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
@@ -1054,7 +1054,7 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 
 /* ---------------------------------------------------------------- the big close (closing-type) */
 /* the close starts on the left line like every other heading; the big button runs across the .wrap */
-.cta-type { display: grid; justify-items: start; gap: var(--s-6); text-align: left; }
+.cta-type { display: grid; justify-items: start; gap: var(--s-6); text-align: start; }
 .cta-type h2 { max-width: 22ch; }
 /* the primary button at its one large size, once a page: 640px wide and centred; .btn--wide runs it
    across the container (Figma's close), on a software page only (system.md) */
@@ -1123,7 +1123,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
   height: min(calc(100cqw / var(--pl-r, 1.3333)), var(--pl-cap, calc(var(--pl-room) - var(--pl-head, 0px))));
   object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: var(--r-lg);
 }
-.pl-photo--end > img, .pl-photo--end > picture > img { margin-left: auto; }
+.pl-photo--end > img, .pl-photo--end > picture > img { margin-inline-start: auto; }
 @media (max-width: 1023px) { .pl-photo > img, .pl-photo > picture > img { width: 100%; height: auto; } }
 /* the visit screen on a phone ends in its photograph: the .pl-photo after the words (the last in its row of the
    split) takes what they leave of the screen, from its own ratio to 4:5 at most, so the screen never ends in an
@@ -1214,7 +1214,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 [data-peek] > .rows { align-self: stretch; }
 [data-peek-to] { cursor: default; transition: border-color var(--dur) var(--ease); }
 [data-peek-to].is-on { border-bottom-color: var(--ink); }
-[data-peek-to] .rows__name::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: var(--s-2); vertical-align: .1em;
+[data-peek-to] .rows__name::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-start: var(--s-2); vertical-align: .1em;
   border-radius: 999px; background: var(--accent); opacity: 0; }
 [data-peek-to].is-on .rows__name::after { opacity: 1; }
 @media (max-width: 1023px) { [data-peek-to] .rows__name::after { display: none; } }
@@ -1228,7 +1228,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 /* no rule above the first row, so no padding either: its words start on the line beside it (a photograph's top) */
 .rows > li:first-child { padding-top: 0; }
 .rows__name { font-weight: 500; }
-.rows__value { grid-column: 2; grid-row: 1; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rows__value { grid-column: 2; grid-row: 1; text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* a narrow phone: a long value ("14 to 22 months") wraps in its own column instead of squeezing the name to a word a line */
 @media (max-width: 479px) { .rows__value { white-space: normal; max-width: 11ch; text-wrap: balance; } }
 .rows > li > p { grid-column: 1; color: var(--ink); max-width: 56ch; }
@@ -1250,7 +1250,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .field :is(input, select, textarea)[aria-invalid="true"] { border: 2px solid var(--error); }
 .field__error { font: 500 var(--t-small)/1.4 var(--font-text); color: var(--error); }
 .field__error[hidden] { display: none; }
-.field__error::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: var(--s-2);
+.field__error::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-inline-end: var(--s-2);
   border-radius: 50%; background: var(--error); color: var(--bg); font-size: 12px; line-height: 1; vertical-align: -2px; }
 /* the status line under the button (role="status"): sending, sent or not sent, in words */
 .form__status { grid-column: 1 / -1; min-height: 1.5em; font-size: var(--t-small); color: var(--ink); }

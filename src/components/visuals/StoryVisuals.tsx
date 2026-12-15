@@ -1,5 +1,6 @@
 import { Box, Defs, Grid, iso, Plate, Tag, type Pt } from './iso'
 import { Bar, Check, Chip, dl, Frame, INK, Logo, MUTED, Panel, SAGE, SAND, T } from './ui'
+import { al } from '@/i18n/builtin'
 
 /**
  * Case studies (before and after for each project), the case-study and
@@ -165,7 +166,7 @@ export function StackingPlanVisual() {
 export function BridgeVisual() {
   const O: Pt = [320, 290]
   return (
-    <svg className="vz__svg" viewBox="0 0 640 500" role="img" aria-label="An infrastructure project being built span by span, with progress billed against each completed stage">
+    <svg className="vz__svg" viewBox="0 0 640 500" role="img" aria-label={al('An infrastructure project being built span by span, with progress billed against each completed stage')}>
       <Defs />
       <ellipse cx="320" cy="300" rx="300" ry="150" fill="url(#vz-glow)" opacity=".35" />
       <Plate x={-220} y={-80} w={440} d={160} o={O} fill="#cfe1ea" stroke="none" />
@@ -212,7 +213,7 @@ export function MasterPlanVisual() {
   const villas: Array<[number, number, string]> = []
   for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) villas.push([-180 + c * 46, -40 + r * 46, (r * 4 + c) % 3 === 0 ? 'sand' : (r * 4 + c) % 4 === 1 ? 'sage' : 'paper'])
   return (
-    <svg className="vz__svg" viewBox="0 0 640 500" role="img" aria-label="A community master plan with villas and towers, each plot shown as sold, reserved or available">
+    <svg className="vz__svg" viewBox="0 0 640 500" role="img" aria-label={al('A community master plan with villas and towers, each plot shown as sold, reserved or available')}>
       <Defs />
       <ellipse cx="320" cy="300" rx="300" ry="150" fill="url(#vz-glow)" opacity=".35" />
       <Plate x={-200} y={-170} w={400} d={340} o={O} fill="#eef3ef" stroke="rgba(102,144,124,.25)" />

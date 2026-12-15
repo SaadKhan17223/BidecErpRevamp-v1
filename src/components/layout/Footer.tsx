@@ -1,6 +1,7 @@
 import type { Locale } from '@/i18n/config'
 import { localePrefix } from '@/i18n/config'
 import { getGlobal, resolveLink, resolveLinks } from '@/lib/cms'
+import { al, tl } from '@/i18n/builtin'
 
 const Arrow = () => (
   <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
@@ -46,7 +47,7 @@ export async function Footer({ locale }: { locale: Locale }) {
         <div className="closing__links">
           <div className="grid">
             <div className="span-4 stack-4">
-              <a className="nav__logo" href={localePrefix(locale) || '/'} aria-label="BidecERP home">
+              <a className="nav__logo" href={localePrefix(locale) || '/'} aria-label={al('BidecERP home')}>
                 <img src="/brand/bidecerp-logo-white.png" alt="BidecERP" width={1167} height={208} />
               </a>
               {footer.statement && <p className="footer__lede">{footer.statement}</p>}
@@ -79,7 +80,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                   &nbsp; <a href={l.href}>{l.label}</a>
                 </span>
               ))}
-              &nbsp; Product names and logos are trademarks of their owners.
+              &nbsp; {tl(locale, 'Product names and logos are trademarks of their owners.')}
             </span>
             <div className="socials">
               {(settings.socials ?? []).map((s) => (

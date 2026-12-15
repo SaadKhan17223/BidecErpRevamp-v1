@@ -229,3 +229,9 @@
 
 @utility text-balance { text-wrap: balance; }
 
+
+/* Built-in text in both languages (src/i18n/builtin.tsx): the page language shows one. */
+html[lang="ar"] .l-en, html:not([lang="ar"]) .l-ar { display: none !important; }
+/* Drawings keep their geometry in either language; Arabic runs still read right to left. */
+.vz__svg, .vz svg, svg.vz__svg { direction: ltr; }
+.l-ar { unicode-bidi: plaintext; }

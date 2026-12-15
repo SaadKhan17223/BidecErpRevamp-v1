@@ -3,6 +3,7 @@
 import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { tlDoc } from '@/i18n/builtin'
 
 /**
  * The homepage hero's 3D: the business as a city at night. Every block is a
@@ -148,12 +149,20 @@ const BEAM_FRAG = /* glsl */ `uniform float uClock; uniform float uOn; varying f
 void main(){ float a = pow(1.0 - vY, 1.6) * (0.55 + 0.25 * sin(uClock * 3.0 - vY * 12.0)) * uOn; gl_FragColor = vec4(vec3(0.85, 0.95, 0.88), a); }`
 
 /** A department's name on a small dark-glass tag that floats over its tower. */
-function tagTexture(name: string) {
+function tagTexture(english: string) {
+  const ar = document.documentElement.lang === 'ar'
+  const name = tlDoc(english)
   const c = document.createElement('canvas')
   c.width = 512
   c.height = 128
   const g = c.getContext('2d')!
-  g.font = '600 52px Manrope, system-ui, sans-serif'
+  // the page's own face, so Arabic tags use the Arabic font
+  const face = getComputedStyle(document.body).fontFamily || 'system-ui, sans-serif'
+  if (ar) g.direction = 'rtl'
+  // the longest names (Arabic runs longer) step down until the tag fits
+  let px = 52
+  do g.font = `600 ${px}px ${face}`
+  while (g.measureText(name).width > 390 && (px -= 2) > 30)
   const w = Math.min(500, g.measureText(name).width + 110)
   const x = (512 - w) / 2
   g.fillStyle = 'rgba(14,28,22,0.82)'
@@ -165,11 +174,12 @@ function tagTexture(name: string) {
   g.stroke()
   g.fillStyle = '#e3cf9e'
   g.beginPath()
-  g.arc(x + 46, 64, 11, 0, Math.PI * 2)
+  g.arc(ar ? x + w - 46 : x + 46, 64, 11, 0, Math.PI * 2)
   g.fill()
   g.fillStyle = '#f4f3ec'
   g.textBaseline = 'middle'
-  g.fillText(name, x + 72, 66)
+  g.textAlign = ar ? 'right' : 'left'
+  g.fillText(name, ar ? x + w - 72 : x + 72, 66)
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   t.anisotropy = 4

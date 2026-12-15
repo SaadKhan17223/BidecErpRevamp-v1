@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import type { Stage } from '@/components/experience/stages'
 
 import { Box, Defs, Flow, Grid, iso, pathOf, Plate, Tag, TopLabel, type Pt } from './iso'
+import { al, trs } from '@/i18n/builtin'
 
 /**
  * The development lifecycle as one site that grows with the chosen stage:
@@ -120,7 +121,7 @@ function Design() {
       <g transform="translate(470 250)" filter="url(#vz-shadow)" className="vz-float">
         <rect width="150" height="96" rx="10" fill="#f7f7f2" />
         <text x="14" y="24" fontSize="11" fontWeight="600" fill="#202522" fontFamily="var(--font-text)">
-          Unit mix
+          {trs('Unit mix')}
         </text>
         {[
           ['1 bed', 46],
@@ -129,7 +130,7 @@ function Design() {
         ].map(([l, v], i) => (
           <g key={String(l)} transform={`translate(14 ${38 + i * 18})`}>
             <text y="9" fontSize="9" fill="#5f6764" fontFamily="var(--font-text)">
-              {l}
+              {trs(l)}
             </text>
             <rect x="40" y="2" width={Number(v)} height="8" rx="4" fill="#66907c" className="vz-grow-x" style={dl(0.8 + i * 0.2)} />
           </g>
@@ -188,7 +189,7 @@ function Sales() {
       <g transform="translate(456 300)" filter="url(#vz-shadow)" className="vz-float">
         <rect width="164" height="70" rx="10" fill="#f7f7f2" />
         <text x="14" y="24" fontSize="11" fontWeight="600" fill="#202522" fontFamily="var(--font-text)">
-          Units sold
+          {trs('Units sold')}
         </text>
         <rect x="14" y="38" width="136" height="8" rx="4" fill="#e2eae6" />
         <rect x="14" y="38" width="88" height="8" rx="4" fill="#b48f4c" className="vz-grow-x" style={dl(0.6)} />
@@ -210,14 +211,14 @@ function Handover() {
       <g transform={`translate(24 ${at[1] - 170})`} filter="url(#vz-shadow)">
         <rect width="176" height="112" rx="12" fill="#f7f7f2" />
         <text x="14" y="24" fontSize="11" fontWeight="600" fill="#202522" fontFamily="var(--font-text)">
-          Unit 0403 handover
+          {trs('Unit 0403 handover')}
         </text>
         {['Snags closed', 'Payments cleared', 'Keys issued'].map((t, i) => (
           <g key={t} transform={`translate(14 ${42 + i * 22})`} className="vz-pop" style={dl(0.6 + i * 0.5)}>
             <circle cx="7" cy="0" r="7" fill="#e2f1e8" />
             <path d="M3.5 0.2l2.4 2.4 4.4-4.6" stroke="#1f6b45" strokeWidth="1.8" fill="none" strokeLinecap="round" />
             <text x="22" y="4" fontSize="10" fill="#3b4440" fontFamily="var(--font-text)">
-              {t}
+              {trs(t)}
             </text>
           </g>
         ))}
@@ -248,7 +249,7 @@ function Operations() {
       <g transform="translate(440 70)" filter="url(#vz-shadow)">
         <rect width="180" height="118" rx="12" fill="#f7f7f2" />
         <text x="14" y="24" fontSize="11" fontWeight="600" fill="#202522" fontFamily="var(--font-text)">
-          Service requests
+          {trs('Service requests')}
         </text>
         {[
           ['Lift, Tower B', 'Open'],
@@ -257,11 +258,11 @@ function Operations() {
         ].map(([a, b], i) => (
           <g key={a} transform={`translate(14 ${44 + i * 24})`}>
             <text y="4" fontSize="10" fill="#3b4440" fontFamily="var(--font-text)">
-              {a}
+              {trs(a)}
             </text>
             <rect x="100" y="-8" width="56" height="16" rx="8" fill={i === 2 ? '#e2f1e8' : i === 1 ? '#e6eef6' : '#f6ecd5'} />
             <text x="128" y="3.5" textAnchor="middle" fontSize="9" fontWeight="600" fill={i === 2 ? '#1f6b45' : i === 1 ? '#23507a' : '#8a6a2c'} fontFamily="var(--font-text)">
-              {b}
+              {trs(b)}
             </text>
           </g>
         ))}
@@ -288,7 +289,7 @@ function Company() {
       <g transform="translate(24 60)" filter="url(#vz-shadow)">
         <rect width="190" height="120" rx="12" fill="#f7f7f2" />
         <text x="14" y="24" fontSize="11" fontWeight="600" fill="#202522" fontFamily="var(--font-text)">
-          Project cost vs budget
+          {trs('Project cost vs budget')}
         </text>
         {[62, 88, 74, 96, 80].map((v, i) => (
           <g key={i}>
@@ -317,7 +318,7 @@ export function LifecycleVisual({ stage, className }: { stage: Stage; className?
   const Draw = scene.draw
   return (
     <div className={className ? `lv ${className}` : 'lv'}>
-      <svg key={stage} className="lv__svg" viewBox="0 0 640 520" role="img" aria-label={scene.label}>
+      <svg key={stage} className="lv__svg" viewBox="0 0 640 520" role="img" aria-label={al(scene.label)}>
         <Defs />
         <ellipse cx="320" cy="320" rx="320" ry="170" fill="url(#vz-glow)" opacity=".16" />
         <Draw />

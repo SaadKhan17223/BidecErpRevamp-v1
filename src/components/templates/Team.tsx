@@ -1,6 +1,7 @@
 import Image from 'next/image'
 
 import { mediaOf } from '@/components/blocks/media'
+import { tl } from '@/i18n/builtin'
 import type { Locale } from '@/i18n/config'
 import { getPayloadClient, isPreview } from '@/lib/cms'
 import type { TeamMember } from '@/payload-types'
@@ -27,10 +28,10 @@ export async function Team({ locale }: { locale: Locale }) {
               <li key={p.id} className="team__card" data-rise="" style={{ '--rise-i': i } as React.CSSProperties}>
                 <div className="team__photo">
                   <span className="team__ground" aria-hidden="true" />
-                  {photo && <Image src={photo.src} alt={photo.alt || p.title} width={photo.width} height={photo.height} sizes="(min-width: 1024px) 34vw, 90vw" className="team__img" unoptimized />}
+                  {photo && <Image src={photo.src} alt={photo.alt || tl(locale, p.title)} width={photo.width} height={photo.height} sizes="(min-width: 1024px) 34vw, 90vw" className="team__img" unoptimized />}
                 </div>
                 <div className="team__text">
-                  <h3 className="team__name">{p.title}</h3>
+                  <h3 className="team__name">{tl(locale, p.title)}</h3>
                   <p className="team__role">{p.jobTitle}</p>
                   {p.bio && <p className="team__bio">{p.bio}</p>}
                 </div>

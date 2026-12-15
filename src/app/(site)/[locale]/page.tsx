@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { setRenderLocale } from '@/i18n/render-locale'
 import { notFound } from 'next/navigation'
 
 import { OpeningFilm } from '@/components/experience/OpeningFilm'
@@ -12,6 +13,7 @@ import { buildMetadata } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
+  if (isLocale(locale)) setRenderLocale(locale)
   if (!isLocale(locale)) return {}
   const [page, settings] = await Promise.all([getPage('home', locale), getGlobal('site-settings', locale)])
   if (!page) return {}
@@ -32,6 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 /** Homepage: the CMS page-builder layout of the "home" page (the showcase sections). */
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
+  if (isLocale(locale)) setRenderLocale(locale)
   if (!isLocale(locale)) notFound()
   const [page, preview] = await Promise.all([getPage('home', locale), isPreview()])
   if (!page) notFound()

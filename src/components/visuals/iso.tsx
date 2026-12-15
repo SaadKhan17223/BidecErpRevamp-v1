@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { trs } from '@/i18n/builtin'
 
 /**
  * A tiny isometric kit for the service and module visuals: plain SVG, drawn
@@ -58,7 +59,7 @@ export function TopLabel({ x, y, z, children, size = 11, o, weight = 600, fill =
   const [tx, ty] = iso(x, y, z, o)
   return (
     <text transform={`matrix(${C} ${S} ${-C} ${S} ${tx.toFixed(1)} ${ty.toFixed(1)})`} fontSize={size} fontWeight={weight} fill={fill} fontFamily={mono ? 'var(--font-mono, ui-monospace)' : 'var(--font-text, Manrope), system-ui'} letterSpacing={mono ? '.06em' : '-.01em'}>
-      {children}
+      {trs(children)}
     </text>
   )
 }
@@ -68,7 +69,7 @@ export function SideLabel({ x, y, z, children, size = 10, o, fill = '#3b4440' }:
   const [tx, ty] = iso(x, y, z, o)
   return (
     <text transform={`matrix(${C} ${S} 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})`} fontSize={size} fontWeight={600} fill={fill} fontFamily="var(--font-mono, ui-monospace)" letterSpacing=".08em">
-      {children}
+      {trs(children)}
     </text>
   )
 }
@@ -82,7 +83,7 @@ export function Tag({ at, children, tone = 'paper', w = 0 }: { at: Pt; children:
     <g transform={`translate(${at[0] - width / 2} ${at[1] - 12})`}>
       <rect width={width} height="24" rx="12" fill={bg} stroke={tone === 'paper' ? 'rgba(32,37,34,.12)' : 'none'} filter="url(#vz-shadow)" />
       <text x={width / 2} y="16" textAnchor="middle" fontSize="11" fontWeight="600" fill={fg} fontFamily="var(--font-text, Manrope), system-ui">
-        {children}
+        {trs(children)}
       </text>
     </g>
   )

@@ -8,6 +8,8 @@ import { HeroEcosystem } from '@/components/experience/HeroEcosystem'
 import { HeroGround } from '@/components/experience/HeroGround'
 
 import { KitLifecycle } from './KitLifecycle'
+import { renderLocale } from '@/i18n/render-locale'
+import { al } from '@/i18n/builtin'
 
 /**
  * The homepage's showcase sections, written in the design kit's markup
@@ -103,7 +105,7 @@ const CHECK = (
 /** The kit's `files` fragment: each file read in turn and checked (real file marks). */
 function FilesFragment({ spec }: { spec: FileSpec }) {
   return (
-    <div className="ui ui-files" data-ui="files" data-reading={spec.reading ?? 'Reconciling {n} of {total}'}>
+    <div className="ui ui-files" data-ui="files" data-reading={al(spec.reading ?? 'Reconciling {n} of {total}')}>
       <div className="ui-files__status">
         <span className="ui-dot" />
         <span data-files-status="">{spec.status}</span>
@@ -144,7 +146,7 @@ function TogglesFragment({ spec }: { spec: ToggleSpec }) {
         <div className="ui-title">{spec.title}</div>
         <span className="ui-spacer" />
         <div className="ui-meta" data-tg-count="">
-          {spec.count ?? `${on} of ${(spec.items ?? []).length} on`}
+          {spec.count ? al(spec.count) : renderLocale() === 'ar' ? `${on} من ${(spec.items ?? []).length} مفعّلة` : `${on} of ${(spec.items ?? []).length} on`}
         </div>
       </div>
       <ul className="ui-toggles__list">
@@ -185,11 +187,11 @@ function SpecVisual({ spec, loop, place }: { spec: unknown; loop?: boolean; plac
 
 /** The kit's `window` fragment, rewritten to the product's own records. */
 function WindowFragment({ w, compact }: { w: Win; compact?: boolean }) {
-  const states = { open: 'Reserved', work: 'Processing', done: 'Booked' }
+  const states = { open: al('Reserved'), work: al('Processing'), done: al('Booked') }
   const openWord = w.rows?.find((r) => r.state === 'open')?.status ?? states.open
   const doneWord = w.rows?.find((r) => r.state === 'done')?.status ?? states.done
   return (
-    <div className="ui ui-panel ui-win" data-ui="window" data-open={openWord} data-work="Processing" data-done={doneWord} {...(compact ? { 'data-ui-opts': '{"compact":true}' } : {})}>
+    <div className="ui ui-panel ui-win" data-ui="window" data-open={openWord} data-work={states.work} data-done={doneWord} {...(compact ? { 'data-ui-opts': '{"compact":true}' } : {})}>
       <div className="ui-win__bar">
         <span className="ui-dots" aria-hidden="true">
           <i />
@@ -205,7 +207,7 @@ function WindowFragment({ w, compact }: { w: Win; compact?: boolean }) {
             <circle cx="7" cy="7" r="4.5" />
             <path d="m10.5 10.5 3 3" />
           </svg>
-          <span className="ui-win__ph">Search</span>
+          <span className="ui-win__ph">{al('Search')}</span>
           <span className="ui-kbd">/</span>
         </span>
       </div>
@@ -263,7 +265,7 @@ function Checklist({ title, items }: { title: string; items: Array<{ label: stri
         <div className="ui-title">{title}</div>
         <span className="ui-spacer" />
         <div className="ui-meta" data-checks-count="">
-          {done} of {items.length}
+          {done} {al('of')} {items.length}
         </div>
       </div>
       <div className="ui-checks__bar">
@@ -341,7 +343,7 @@ function Hero({ b, ctx }: { b: BlockOf<'kit-hero'>; ctx: Ctx }) {
             </div>
             {b.proof && <p className="hero__proof">{b.proof}</p>}
           </div>
-          <div className="hero__art hero__art--eco span-6 start-7" role="img" aria-label={`The BidecERP ecosystem: ${'Finance, Inventory, HR, Projects, Sales and CRM, Procurement, Manufacturing and Real estate'} around one core. ${w.app ?? ''} ${w.view ?? ''}: ${rows.map((r) => `${r.who} ${r.status}`).join(', ')}`}>
+          <div className="hero__art hero__art--eco span-6 start-7" role="img" aria-label={`${al('The BidecERP ecosystem: Finance, Inventory, HR, Projects, Sales and CRM, Procurement, Manufacturing and Real estate around one core.')} ${w.app ?? ''} ${w.view ?? ''}: ${rows.map((r) => `${r.who} ${r.status}`).join(', ')}`}>
             <HeroEcosystem />
             <div className="hero-panel d-win" aria-hidden="true" data-parallax="0.06">
               <div className="d-win__bar">
@@ -421,7 +423,7 @@ function emphasise(text: string, strong?: string | null): ReactNode {
 function Statement({ b }: { b: BlockOf<'kit-statement'> }) {
   const id = idOf(b, 'statement')
   return (
-    <section className="section statement" id={id} data-moment="word-highlight" aria-label={b.label || 'Statement'}>
+    <section className="section statement" id={id} data-moment="word-highlight" aria-label={b.label || al('Statement')}>
       <div className="wrap">
         {b.label && <p className="t-label">{b.label}</p>}
         <p className="mo-wh__text">
@@ -466,7 +468,7 @@ function AppFrame({ b, ctx }: { b: BlockOf<'kit-app'>; ctx: Ctx }) {
             )}
           </div>
         </div>
-        <div className="ui app fill" role="img" aria-label={`${b.list?.app ?? ''}: ${b.list?.view ?? ''} list beside ${o.title ?? 'the open record'}`} data-ui-pause-host="">
+        <div className="ui app fill" role="img" aria-label={`${b.list?.app ?? ''}: ${b.list?.view ?? ''} ${al('list beside')} ${o.title ?? al('the open record')}`} data-ui-pause-host="">
           <div className="app__pane app__pane--list">{b.list && <WindowFragment w={b.list} />}</div>
           <div className="app__pane app__pane--open" data-ui-loop="">
             <div className="ui ui-panel app-record">
@@ -592,7 +594,7 @@ function Lifecycle({ b, ctx }: { b: BlockOf<'kit-lifecycle'>; ctx: Ctx }) {
               ))}
             </div>
           </div>
-          <div className="frame frame--split span-6 start-7 life__frame" data-visual="" role="img" aria-label="A development site that builds up stage by stage as each tab is chosen">
+          <div className="frame frame--split span-6 start-7 life__frame" data-visual="" role="img" aria-label={al('A development site that builds up stage by stage as each tab is chosen')}>
             <KitLifecycle first={tabs[0]?.stage ?? 'construction'} />
           </div>
         </div>

@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 import { Box, C, Defs, Flow, Grid, iso, pathOf, Plate, S, SideLabel, Tag, TopLabel, type Pt } from './iso'
+import { al, trs } from '@/i18n/builtin'
 
 /**
  * One animated isometric illustration per service. Each draws the service's
@@ -12,7 +13,7 @@ const d = (s: number): CSSProperties => ({ animationDelay: `${s}s` }) as CSSProp
 
 function Frame({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <svg className="vz__svg" viewBox="0 0 640 500" role="img" aria-label={label}>
+    <svg className="vz__svg" viewBox="0 0 640 500" role="img" aria-label={al(label)}>
       <Defs />
       <ellipse cx="320" cy="300" rx="300" ry="150" fill="url(#vz-glow)" opacity=".35" />
       {children}
@@ -62,7 +63,7 @@ export function ConsultingVisual() {
         <g key={i} className="vz-pop" style={d(0.8 + i * 0.35)}>
           <circle cx={p[0]} cy={p[1]} r="11" fill="#fff" stroke="#b48f4c" strokeWidth="2" />
           <text x={p[0]} y={p[1] + 4} textAnchor="middle" fontSize="10" fontWeight="700" fill="#202522" fontFamily="var(--font-mono)">
-            {i + 1}
+            {trs(i + 1)}
           </text>
           {i === 4 && <circle cx={p[0]} cy={p[1]} r="11" className="vz-ring" fill="none" stroke="#b48f4c" />}
         </g>
@@ -309,7 +310,7 @@ export function TrainingVisual() {
       <g transform="translate(430 60)" filter="url(#vz-shadow)">
         <rect width="190" height="116" rx="12" fill="#fff" stroke="rgba(32,37,34,.1)" />
         <text x="14" y="24" fontSize="11" fontWeight="600" fill="#202522" fontFamily="var(--font-text)">
-          Adoption after go-live
+          {trs('Adoption after go-live')}
         </text>
         <g transform="translate(14 32)">
           <path d="M0 74 H162" stroke="#e2eae6" />
@@ -352,7 +353,7 @@ export function SupportVisual() {
       <g transform="translate(22 34)" filter="url(#vz-shadow)">
         <rect width="320" height="132" rx="14" fill="#1b211e" />
         <text x="16" y="26" fontSize="11" fontWeight="600" fill="#e8efe9" fontFamily="var(--font-text)">
-          System health
+          {trs('System health')}
         </text>
         <circle cx="300" cy="22" r="4" fill="#5fd39a" className="vz-blink" />
         <svg x="0" y="44" width="320" height="70" viewBox="0 0 160 60" preserveAspectRatio="none">
@@ -368,19 +369,19 @@ export function SupportVisual() {
             <rect width="220" height="48" rx="10" fill="#fff" stroke="rgba(32,37,34,.1)" />
           </g>
           <text x="14" y="29" fontSize="12" fontWeight="600" fill="#202522" fontFamily="var(--font-text)">
-            {t.id}
+            {trs(t.id)}
           </text>
           <g className="vz-swap" style={d(i * 1.2)}>
             <g className="vz-swap__a">
               <rect x="122" y="14" width="86" height="20" rx="10" fill="#f6ecd5" />
               <text x="165" y="28" textAnchor="middle" fontSize="10" fontWeight="600" fill="#8a6a2c" fontFamily="var(--font-text)">
-                {t.from}
+                {trs(t.from)}
               </text>
             </g>
             <g className="vz-swap__b">
               <rect x="122" y="14" width="86" height="20" rx="10" fill="#e2f1e8" />
               <text x="165" y="28" textAnchor="middle" fontSize="10" fontWeight="600" fill="#1f6b45" fontFamily="var(--font-text)">
-                {t.to}
+                {trs(t.to)}
               </text>
             </g>
           </g>
