@@ -9,6 +9,7 @@ import * as migration_20261214_170000_team_fix from './20261214_170000_team_fix'
 import * as migration_20261214_191746_impact_why_packages from './20261214_191746_impact_why_packages';
 import * as migration_20261214_192956_hero_facts from './20261214_192956_hero_facts';
 import * as migration_20261215_020000_hero_facts_data from './20261215_020000_hero_facts_data';
+import * as migration_20261215_030000_simpler_menu from './20261215_030000_simpler_menu';
 import * as migration_20261215_010000_partner_sections from './20261215_010000_partner_sections';
 
 export const migrations = [
@@ -71,5 +72,10 @@ export const migrations = [
     up: migration_20261215_020000_hero_facts_data.up,
     down: migration_20261215_020000_hero_facts_data.down,
     name: '20261215_020000_hero_facts_data',
+  },
+  {
+    up: migration_20261215_030000_simpler_menu.up,
+    down: migration_20261215_030000_simpler_menu.down,
+    name: '20261215_030000_simpler_menu',
   },
 ];
