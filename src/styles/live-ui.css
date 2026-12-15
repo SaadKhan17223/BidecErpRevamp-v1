@@ -158,3 +158,38 @@ footer.closing .footer__col a { padding-block: 8px; line-height: 1.3; }
 /* ---------- why-choose drawings: a steady size, so labels read the same on a phone and a wide screen */
 .why__art > .vz__svg { width: 100%; max-width: 440px; margin-inline: auto; }
 .why__panel--lifecycle .why__art > .vz__svg { max-width: 480px; }
+
+/* ---------- breathing room for every tick and mark.
+   The kit's list reset (.ui :where(li) { padding: 0 }) loads after the
+   fragments and wiped the rows' left padding, so ticks sat on the card edge.
+   Same rules, one step more specific. */
+.ui .ui-checks__list { padding: 0 10px; }
+.ui .ui-check { padding: 0 10px; }
+.ui .ui-notify .ui-note, .ui .ui-note { padding: 0 16px; }
+@media (max-width: 639px) { .ui .ui-note { padding: 12px 14px; } }
+.ui .ui-checks__head { padding: 0 20px; }
+.ui .ui-checks__bar { margin: 0 20px 10px; }
+
+/* ---------- booking app: aligned columns, nothing under the pause button */
+.app .ui-win__side { padding: 10px; }                       /* the same reset removed it */
+@media (min-width: 1280px) { .app.ui .ui-win__body { grid-template-columns: 164px minmax(0, 1fr) !important; } }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .app.ui .ui-win__side { display: none; }
+  .app.ui .ui-win__body { grid-template-columns: minmax(0, 1fr) !important; }
+  .app .app-record__fields > div:nth-child(n + 5) { display: none; }
+}
+.app .ui-win__nav { min-width: 0; }
+.app .ui-win__nav { padding: 0 10px; gap: 8px; }
+.app .ui-win__nav em { padding-left: 6px; font-variant-numeric: tabular-nums; }
+.app .ui-win__st { min-width: 100px; justify-content: center; justify-self: end; }
+.app .ui-win--compact .ui-win__row { padding: 0 16px; column-gap: 12px; }
+/* the open booking: one ground, compact tiles, the handover card ends above the pause button */
+.app .app-record { background: transparent; box-shadow: none; padding: 20px 24px 0; }
+.app .app-record__head { margin-bottom: 14px; }
+.app .app-record__fields { gap: 8px; }
+.app .app-record__fields > div { padding: 8px 12px; }
+.app .app-record__fields dt { font-size: 12.5px; }
+.app .app-record__fields dd { font-size: 14.5px; margin-top: 2px; }
+.app > .app__pane--open > .ui-checks { margin: 16px 24px 64px; }
+.app > .app__pane--open > .ui-checks .ui-check { height: 36px; }
+.app .loop-pause { z-index: 3; }
