@@ -59,8 +59,8 @@ const secret = (name: (typeof SECRET_FIELDS)[number], label: string, description
     admin: { readOnly: true, description: 'Ticked when a value is stored (it is never shown).' },
     hooks: { beforeChange: [async ({ siblingData, req }) => !siblingData[`${name}Clear`] && Boolean(typedOf(siblingData, name) || (await stored(req, name)))] },
   },
-  { name: `${name}New`, label: `New ${label.toLowerCase()}`, type: 'text', admin: { description, autoComplete: 'off' }, hooks: { beforeChange: [() => ''] } },
-  { name: `${name}Clear`, label: `Remove the saved ${label.toLowerCase()}`, type: 'checkbox', hooks: { beforeChange: [() => false] } },
+  { name: `${name}New`, label: `New ${label.charAt(0).toLowerCase() + label.slice(1)}`, type: 'text', admin: { description, autoComplete: 'off' }, hooks: { beforeChange: [() => ''] } },
+  { name: `${name}Clear`, label: `Remove the saved ${label.charAt(0).toLowerCase() + label.slice(1)}`, type: 'checkbox', hooks: { beforeChange: [() => false] } },
 ]
 
 export const EmailSettings: GlobalConfig = {
